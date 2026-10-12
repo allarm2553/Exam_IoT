@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "1791820516462",
+    "timestamp": "2026-10-12T15:55:16.462Z",
+    "formattedTime": "12/10/2569 22:55:16",
+    "examType": "exam_wifi",
+    "studentId": "1984567",
+    "studentName": "ttt",
+    "studentRoom": "1",
+    "actionType": "สลับหน้าจอ/เปิดแอปอื่น (ครั้งที่ 1)",
+    "count": 1
+  }
+]

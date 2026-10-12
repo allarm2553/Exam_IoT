@@ -1,1 +1,382 @@
-[]
+[
+  {
+    "id": "1791822042715",
+    "timestamp": "2026-10-12T16:20:42.715Z",
+    "formattedTime": "12/10/2569 23:20:42",
+    "examType": "exam_wifi",
+    "examMode": "pre",
+    "examModeTitle": "ก่อนเรียน (Pre-Test)",
+    "examTitle": "แบบทดสอบ: การใช้งาน Wi-Fi บน ESP32",
+    "studentId": "567483",
+    "studentName": "Tr",
+    "studentRoom": "41",
+    "score": 6,
+    "total": 15,
+    "scoreString": "6 / 15",
+    "preScore": null,
+    "diffScore": null,
+    "gainPercent": null,
+    "answersDetail": {
+      "ข้อ 1": {
+        "studentAnswer": "Web Server",
+        "correctAnswer": "Station (STA)",
+        "isCorrect": false
+      },
+      "ข้อ 2": {
+        "studentAnswer": "10.0.0.1",
+        "correctAnswer": "192.168.4.1",
+        "isCorrect": false
+      },
+      "ข้อ 3": {
+        "studentAnswer": "WiFi.softAP(ssid, password)",
+        "correctAnswer": "WiFi.begin(ssid, password)",
+        "isCorrect": false
+      },
+      "ข้อ 4": {
+        "studentAnswer": "ความเร็วในการรับส่งข้อมูล",
+        "correctAnswer": "ความเข้มของสัญญาณวิทยุที่ได้รับ",
+        "isCorrect": false
+      },
+      "ข้อ 5": {
+        "studentAnswer": "-70 dBm",
+        "correctAnswer": "-30 dBm",
+        "isCorrect": false
+      },
+      "ข้อ 6": {
+        "studentAnswer": "เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน",
+        "correctAnswer": "เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน",
+        "isCorrect": true
+      },
+      "ข้อ 7": {
+        "studentAnswer": "esp32-device",
+        "correctAnswer": "espressif",
+        "isCorrect": false
+      },
+      "ข้อ 8": {
+        "studentAnswer": "WiFi.config()",
+        "correctAnswer": "WiFi.config()",
+        "isCorrect": true
+      },
+      "ข้อ 9": {
+        "studentAnswer": "WL_DISCONNECTED",
+        "correctAnswer": "WL_CONNECTED",
+        "isCorrect": false
+      },
+      "ข้อ 10": {
+        "studentAnswer": "ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา",
+        "correctAnswer": "ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา",
+        "isCorrect": true
+      },
+      "ข้อ 11": {
+        "studentAnswer": "WiFi.retry()",
+        "correctAnswer": "WiFi.reconnect()",
+        "isCorrect": false
+      },
+      "ข้อ 12": {
+        "studentAnswer": "ARDUINO_EVENT_WIFI_STA_CONNECTED",
+        "correctAnswer": "ARDUINO_EVENT_WIFI_STA_DISCONNECTED",
+        "isCorrect": false
+      },
+      "ข้อ 13": {
+        "studentAnswer": "8 ตัวอักษร",
+        "correctAnswer": "8 ตัวอักษร",
+        "isCorrect": true
+      },
+      "ข้อ 14": {
+        "studentAnswer": "WiFi.h",
+        "correctAnswer": "WiFi.h",
+        "isCorrect": true
+      },
+      "ข้อ 15": {
+        "studentAnswer": "อ่านค่า IP Address ที่ได้รับจาก Router",
+        "correctAnswer": "อ่านค่า IP Address ที่ได้รับจาก Router",
+        "isCorrect": true
+      }
+    }
+  },
+  {
+    "id": "1791822177189",
+    "timestamp": "2026-10-12T16:22:57.189Z",
+    "formattedTime": "12/10/2569 23:22:57",
+    "examType": "exam_websocket",
+    "examMode": "pre",
+    "examModeTitle": "ก่อนเรียน (Pre-Test)",
+    "examTitle": "แบบทดสอบ: ESP32 Web Server & WebSocket",
+    "studentId": "1234567",
+    "studentName": "test",
+    "studentRoom": "4/1",
+    "score": 7,
+    "total": 15,
+    "scoreString": "7 / 15",
+    "preScore": null,
+    "diffScore": null,
+    "gainPercent": null,
+    "answersDetail": {
+      "ข้อ 1": {
+        "studentAnswer": "เป็นการส่งอีเมลผ่าน ESP32",
+        "correctAnswer": "เป็นการสื่อสารที่ค้างไว้ตลอดเวลา ทำให้ส่งข้อมูลสวนกันได้สองทาง",
+        "isCorrect": false
+      },
+      "ข้อ 2": {
+        "studentAnswer": "HTTP อัปเดตอัตโนมัติ แต่ WebSocket ต้องรีเฟรช",
+        "correctAnswer": "WebSocket อัปเดตข้อมูลได้เรียลไทม์โดยไม่ต้องรีเฟรชหน้าจอ",
+        "isCorrect": false
+      },
+      "ข้อ 3": {
+        "studentAnswer": "HTTP",
+        "correctAnswer": "HTTP",
+        "isCorrect": true
+      },
+      "ข้อ 4": {
+        "studentAnswer": "การส่งข้อมูลด้วยความเร็วสองเท่า",
+        "correctAnswer": "ทั้ง Client และ Server รับส่งข้อมูลพร้อมกันได้ทุกเมื่อ",
+        "isCorrect": false
+      },
+      "ข้อ 5": {
+        "studentAnswer": "EEPROM",
+        "correctAnswer": "Flash Memory (PROGMEM)",
+        "isCorrect": false
+      },
+      "ข้อ 6": {
+        "studentAnswer": "LiquidCrystal_I2C.h",
+        "correctAnswer": "AsyncTCP.h",
+        "isCorrect": false
+      },
+      "ข้อ 7": {
+        "studentAnswer": "ws://",
+        "correctAnswer": "ws://",
+        "isCorrect": true
+      },
+      "ข้อ 8": {
+        "studentAnswer": "สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน",
+        "correctAnswer": "สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน",
+        "isCorrect": true
+      },
+      "ข้อ 9": {
+        "studentAnswer": "ล้างหน้าจอ Serial Monitor",
+        "correctAnswer": "ลบ Client ที่ไม่ทำงานแล้วเพื่อคืนทรัพยากร",
+        "isCorrect": false
+      },
+      "ข้อ 10": {
+        "studentAnswer": "WS_EVT_CONNECT",
+        "correctAnswer": "WS_EVT_CONNECT",
+        "isCorrect": true
+      },
+      "ข้อ 11": {
+        "studentAnswer": "<meta http-equiv='refresh' content='1'>",
+        "correctAnswer": "<meta http-equiv='refresh' content='1'>",
+        "isCorrect": true
+      },
+      "ข้อ 12": {
+        "studentAnswer": "ทำให้ ESP32 ทำงานเร็วขึ้น",
+        "correctAnswer": "อัปเดตเฉพาะส่วนที่ต้องการโดยไม่ต้องโหลดหน้าใหม่ทั้งหมด",
+        "isCorrect": false
+      },
+      "ข้อ 13": {
+        "studentAnswer": "JSON String",
+        "correctAnswer": "JSON String",
+        "isCorrect": true
+      },
+      "ข้อ 14": {
+        "studentAnswer": "80",
+        "correctAnswer": "80",
+        "isCorrect": true
+      },
+      "ข้อ 15": {
+        "studentAnswer": "หน้าข้อความคู่มือ",
+        "correctAnswer": "การแสดงข้อมูลเซนเซอร์แบบกราฟเรียลไทม์",
+        "isCorrect": false
+      }
+    }
+  },
+  {
+    "id": "1791822270660",
+    "timestamp": "2026-10-12T16:24:30.660Z",
+    "formattedTime": "12/10/2569 23:24:30",
+    "examType": "exam_display",
+    "examMode": "pre",
+    "examModeTitle": "ก่อนเรียน (Pre-Test)",
+    "examTitle": "แบบทดสอบเรื่อง OLED, LCD, Library, คำสั่ง และการเชื่อมต่อ",
+    "studentId": "6545333",
+    "studentName": "test",
+    "studentRoom": "4/1",
+    "score": 8,
+    "total": 15,
+    "scoreString": "8 / 15",
+    "preScore": null,
+    "diffScore": null,
+    "gainPercent": null,
+    "answersDetail": {
+      "ข้อ 1": {
+        "studentAnswer": "128x64 พิกเซล",
+        "correctAnswer": "128x64 พิกเซล",
+        "isCorrect": true
+      },
+      "ข้อ 2": {
+        "studentAnswer": "บริโภคพลังงานสูงกว่าจอ LCD ทุกกรณี",
+        "correctAnswer": "พิกเซลสามารถเปล่งแสงได้เองโดยไม่ต้องมีหลอด Backlight",
+        "isCorrect": false
+      },
+      "ข้อ 3": {
+        "studentAnswer": "GPIO 23 (SDA), GPIO 5 (SCL)",
+        "correctAnswer": "GPIO 21 (SDA), GPIO 22 (SCL)",
+        "isCorrect": false
+      },
+      "ข้อ 4": {
+        "studentAnswer": "0x3C และ 0x27",
+        "correctAnswer": "0x3C และ 0x27",
+        "isCorrect": true
+      },
+      "ข้อ 5": {
+        "studentAnswer": "Adafruit_SSD1306 และ Adafruit_GFX",
+        "correctAnswer": "Adafruit_SSD1306 และ Adafruit_GFX",
+        "isCorrect": true
+      },
+      "ข้อ 6": {
+        "studentAnswer": "จอแสดงผลไม่มีขา Reset แยกต่างหาก (ใช้ขารีเซ็ตร่วมกับไมโครคอนโทรลเลอร์)",
+        "correctAnswer": "จอแสดงผลไม่มีขา Reset แยกต่างหาก (ใช้ขารีเซ็ตร่วมกับไมโครคอนโทรลเลอร์)",
+        "isCorrect": true
+      },
+      "ข้อ 7": {
+        "studentAnswer": "display.display();",
+        "correctAnswer": "display.display();",
+        "isCorrect": true
+      },
+      "ข้อ 8": {
+        "studentAnswer": "lcd.clear();",
+        "correctAnswer": "lcd.backlight();",
+        "isCorrect": false
+      },
+      "ข้อ 9": {
+        "studentAnswer": "ย้ายเคอร์เซอร์ไปที่คอลัมน์แรก แถวแรก",
+        "correctAnswer": "ย้ายเคอร์เซอร์ไปที่คอลัมน์แรก แถวที่สอง",
+        "isCorrect": false
+      },
+      "ข้อ 10": {
+        "studentAnswer": "16 ตัว",
+        "correctAnswer": "8 ตัว",
+        "isCorrect": false
+      },
+      "ข้อ 11": {
+        "studentAnswer": "display.startscrollright(0x00, 0x0F);",
+        "correctAnswer": "display.startscrollright(0x00, 0x0F);",
+        "isCorrect": true
+      },
+      "ข้อ 12": {
+        "studentAnswer": "ตัวต้านทานปรับค่าได้ (Potentiometer / Trimpot)",
+        "correctAnswer": "ตัวต้านทานปรับค่าได้ (Potentiometer / Trimpot)",
+        "isCorrect": true
+      },
+      "ข้อ 13": {
+        "studentAnswer": "display.reset();",
+        "correctAnswer": "display.clearDisplay();",
+        "isCorrect": false
+      },
+      "ข้อ 14": {
+        "studentAnswer": "Adobe Illustrator",
+        "correctAnswer": "LCD Image Converter",
+        "isCorrect": false
+      },
+      "ข้อ 15": {
+        "studentAnswer": "I2C_Scanner",
+        "correctAnswer": "I2C_Scanner",
+        "isCorrect": true
+      }
+    }
+  },
+  {
+    "id": "1791824171130",
+    "timestamp": "2026-10-12T16:56:11.130Z",
+    "formattedTime": "12/10/2569 23:56:11",
+    "examType": "exam_display",
+    "examMode": "post",
+    "examModeTitle": "หลังเรียน (Post-Test)",
+    "examTitle": "แบบทดสอบเรื่อง OLED, LCD, Library, คำสั่ง และการเชื่อมต่อ",
+    "studentId": "6545333",
+    "studentName": "test",
+    "studentRoom": "4/1",
+    "score": 13,
+    "total": 15,
+    "scoreString": "13 / 15",
+    "preScore": 8,
+    "diffScore": 5,
+    "gainPercent": 71,
+    "answersDetail": {
+      "ข้อ 1": {
+        "studentAnswer": "128x64 พิกเซล",
+        "correctAnswer": "128x64 พิกเซล",
+        "isCorrect": true
+      },
+      "ข้อ 2": {
+        "studentAnswer": "พิกเซลสามารถเปล่งแสงได้เองโดยไม่ต้องมีหลอด Backlight",
+        "correctAnswer": "พิกเซลสามารถเปล่งแสงได้เองโดยไม่ต้องมีหลอด Backlight",
+        "isCorrect": true
+      },
+      "ข้อ 3": {
+        "studentAnswer": "GPIO 21 (SDA), GPIO 22 (SCL)",
+        "correctAnswer": "GPIO 21 (SDA), GPIO 22 (SCL)",
+        "isCorrect": true
+      },
+      "ข้อ 4": {
+        "studentAnswer": "0x3C และ 0x27",
+        "correctAnswer": "0x3C และ 0x27",
+        "isCorrect": true
+      },
+      "ข้อ 5": {
+        "studentAnswer": "Adafruit_SSD1306 และ Adafruit_GFX",
+        "correctAnswer": "Adafruit_SSD1306 และ Adafruit_GFX",
+        "isCorrect": true
+      },
+      "ข้อ 6": {
+        "studentAnswer": "จอแสดงผลไม่มีขา Reset แยกต่างหาก (ใช้ขารีเซ็ตร่วมกับไมโครคอนโทรลเลอร์)",
+        "correctAnswer": "จอแสดงผลไม่มีขา Reset แยกต่างหาก (ใช้ขารีเซ็ตร่วมกับไมโครคอนโทรลเลอร์)",
+        "isCorrect": true
+      },
+      "ข้อ 7": {
+        "studentAnswer": "display.display();",
+        "correctAnswer": "display.display();",
+        "isCorrect": true
+      },
+      "ข้อ 8": {
+        "studentAnswer": "lcd.backlight();",
+        "correctAnswer": "lcd.backlight();",
+        "isCorrect": true
+      },
+      "ข้อ 9": {
+        "studentAnswer": "ย้ายเคอร์เซอร์ไปที่คอลัมน์แรก แถวที่สอง",
+        "correctAnswer": "ย้ายเคอร์เซอร์ไปที่คอลัมน์แรก แถวที่สอง",
+        "isCorrect": true
+      },
+      "ข้อ 10": {
+        "studentAnswer": "32 ตัว",
+        "correctAnswer": "8 ตัว",
+        "isCorrect": false
+      },
+      "ข้อ 11": {
+        "studentAnswer": "lcd.scrollDisplayLeft();",
+        "correctAnswer": "display.startscrollright(0x00, 0x0F);",
+        "isCorrect": false
+      },
+      "ข้อ 12": {
+        "studentAnswer": "ตัวต้านทานปรับค่าได้ (Potentiometer / Trimpot)",
+        "correctAnswer": "ตัวต้านทานปรับค่าได้ (Potentiometer / Trimpot)",
+        "isCorrect": true
+      },
+      "ข้อ 13": {
+        "studentAnswer": "display.clearDisplay();",
+        "correctAnswer": "display.clearDisplay();",
+        "isCorrect": true
+      },
+      "ข้อ 14": {
+        "studentAnswer": "LCD Image Converter",
+        "correctAnswer": "LCD Image Converter",
+        "isCorrect": true
+      },
+      "ข้อ 15": {
+        "studentAnswer": "I2C_Scanner",
+        "correctAnswer": "I2C_Scanner",
+        "isCorrect": true
+      }
+    }
+  }
+]

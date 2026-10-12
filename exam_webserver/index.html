@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>แบบทดสอบ: ESP32/ESP8266 Web Server, WebSocket & LittleFS</title>
     <!-- รองรับทั้ง Google Apps Script และ Local Server -->
+    <script src="../config.js"></script>
     <script src="../local-adapter.js"></script>
     <style>
         * {
@@ -331,7 +332,7 @@
 
     <h2 id="examMainTitle">แบบทดสอบ: ESP32/ESP8266 Web Server, WebSocket & LittleFS</h2>
     
-    <form action="" method="POST" id="quizForm">
+    <form action="" method="POST" id="quizForm" novalidate>
         
         <!-- ส่วนข้อมูลผู้กรอกส่วนตัวก่อนเริ่มทำโจทย์ -->
         <div class="question-block" style="border-left: 5px solid #0891b2;">
@@ -550,7 +551,7 @@
             radio.type = 'radio';
             radio.name = item.qKey;
             radio.value = choice;
-            radio.required = true;
+            // radio.required removed for JS validation
             radio.id = `${item.qKey}_${choice.replace(/[\s\(\)\/\#\<\>\,\.\"\:\;]+/g, '_')}`;
 
             const label = document.createElement('label');
@@ -565,6 +566,20 @@
         container.appendChild(block);
     });
 
+    // =========================================================================
+    // การระบุชุดข้อสอบและตั้งค่าระบบจับเวลา 15 นาที พร้อม Auto-Submit
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const EXAM_MODE = (urlParams.get('mode') || 'pre').toLowerCase() === 'post' ? 'post' : 'pre';
+    const EXAM_MODE_LABEL = EXAM_MODE === 'pre' ? 'ก่อนเรียน (Pre-Test)' : 'หลังเรียน (Post-Test)';
+    const CURRENT_EXAM_KEY = 'exam_webserver';
+
+    // ตั้งค่าคงที่: 15 ข้อ ให้เวลาข้อละ 1 นาที = 15 นาที (900 วินาที)
+    const EXAM_DURATION_MINUTES = 15;
+    const EXAM_DURATION_SECONDS = EXAM_DURATION_MINUTES * 60;
+    const TIMER_STORAGE_KEY = 'exam_timer_start_' + CURRENT_EXAM_KEY + '_' + EXAM_MODE;
+    const SUBMITTED_STORAGE_KEY = 'exam_submitted_' + CURRENT_EXAM_KEY + '_' + EXAM_MODE;
+
     // ==========================================
     // ตรวจสอบรหัสประจำตัวผู้สอบแบบเรียลไทม์
     // ==========================================
@@ -574,6 +589,7 @@
 
     studentIdInput.addEventListener('blur', function() {
         const studentId = this.value.trim();
+        const submitBtn = document.querySelector('.submit-btn');
         if (studentId.length >= 3) {
             idStatusMsg.style.display = 'block';
             idStatusMsg.style.color = '#0891b2';
@@ -585,8 +601,9 @@
                         isStudentValid = false;
                         idStatusMsg.style.color = '#dc3545';
                         idStatusMsg.innerText = '❌ ' + (response.message || 'รหัสนี้เคยส่งแบบทดสอบรอบนี้ไปแล้ว (ไม่อนุญาตให้ส่งซ้ำ)');
+                        if (submitBtn) submitBtn.disabled = true;
                         alert('⚠️ ' + (response.message || 'รหัสนี้เคยส่งแบบทดสอบรอบนี้ไปแล้ว'));
-                    } else if (response && response.hasPre === false) {
+                    } else if (EXAM_MODE === 'post' && response && response.hasPre === false && sessionStorage.getItem('teacher_bypass_pre') !== 'true') {
                         isStudentValid = false;
                         idStatusMsg.style.display = 'block';
                         idStatusMsg.style.color = '#dc2626';
@@ -596,15 +613,18 @@
                             '<a href="?mode=pre" style="display:inline-block; margin-top:8px; background:#d97706; color:white; padding:6px 14px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.9em; box-shadow:0 2px 4px rgba(217,119,6,0.3);">' +
                             '👉 คลิกที่นี่เพื่อไปทำแบบทดสอบก่อนเรียน (Pre-Test) ทันที</a>' +
                             '</div>';
+                        if (submitBtn) submitBtn.disabled = true;
                     } else {
                         isStudentValid = true;
                         idStatusMsg.style.color = '#28a745';
                         idStatusMsg.innerText = '✅ รหัสนี้สามารถเข้าทำแบบทดสอบได้';
+                        if (submitBtn) submitBtn.disabled = false;
                     }
                 })
                 .withFailureHandler(function(err) {
                     isStudentValid = true;
                     idStatusMsg.style.display = 'none';
+                    if (submitBtn) submitBtn.disabled = false;
                 })
                 .checkStudentSubmitted(studentId, EXAM_MODE);
         } else {
@@ -742,19 +762,6 @@
         return "คุณกำลังทำแบบทดสอบอยู่ หากออกจากหน้านี้คำตอบของคุณจะไม่ถูกบันทึก ยืนยันหรือไม่?";
     };
 
-    // =========================================================================
-    // การระบุชุดข้อสอบและตั้งค่าระบบจับเวลา 15 นาที พร้อม Auto-Submit
-    // =========================================================================
-        const urlParams = new URLSearchParams(window.location.search);
-    const EXAM_MODE = (urlParams.get('mode') || 'pre').toLowerCase() === 'post' ? 'post' : 'pre';
-    const EXAM_MODE_LABEL = EXAM_MODE === 'pre' ? 'ก่อนเรียน (Pre-Test)' : 'หลังเรียน (Post-Test)';
-    const CURRENT_EXAM_KEY = 'exam_webserver';
-
-    // ตั้งค่าคงที่: 15 ข้อ ให้เวลาข้อละ 1 นาที = 15 นาที (900 วินาที)
-    const EXAM_DURATION_MINUTES = 15;
-    const EXAM_DURATION_SECONDS = EXAM_DURATION_MINUTES * 60;
-    const TIMER_STORAGE_KEY = 'exam_timer_start_' + CURRENT_EXAM_KEY + '_' + EXAM_MODE;
-    const SUBMITTED_STORAGE_KEY = 'exam_submitted_' + CURRENT_EXAM_KEY + '_' + EXAM_MODE;
 
     // ปรับแต่ง UI ตามรอบการสอบ (ก่อนเรียน vs หลังเรียน)
     function setupModeUI() {
@@ -929,6 +936,40 @@
         const submitBtn = document.querySelector('.submit-btn');
 
         if (!isAuto) {
+            // 1. ตรวจสอบรหัสประจำตัว
+            if (!studentIdEl.value.trim()) {
+                studentIdEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                studentIdEl.focus();
+                studentIdEl.style.border = '2px solid #ef4444';
+                alert('⚠️ กรุณากรอก "เลขประจำตัว (ID)" ก่อนส่งคำตอบ');
+                return;
+            } else {
+                studentIdEl.style.border = '1px solid #ccc';
+            }
+
+            // 2. ตรวจสอบห้องเรียน
+            if (!studentRoomEl.value.trim()) {
+                studentRoomEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                studentRoomEl.focus();
+                studentRoomEl.style.border = '2px solid #ef4444';
+                alert('⚠️ กรุณากรอก "ห้องเรียน / กลุ่ม" ก่อนส่งคำตอบ');
+                return;
+            } else {
+                studentRoomEl.style.border = '1px solid #ccc';
+            }
+
+            // 3. ตรวจสอบชื่อ-นามสกุล
+            if (!studentNameEl.value.trim()) {
+                studentNameEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                studentNameEl.focus();
+                studentNameEl.style.border = '2px solid #ef4444';
+                alert('⚠️ กรุณากรอก "ชื่อ - นามสกุลจริง" ก่อนส่งคำตอบ');
+                return;
+            } else {
+                studentNameEl.style.border = '1px solid #ccc';
+            }
+
+            // 4. ตรวจสอบเงื่อนไข Pre-Test
             if (EXAM_MODE === 'post' && sessionStorage.getItem('teacher_bypass_pre') !== 'true') {
                 if (idStatusMsg && idStatusMsg.innerHTML.includes('ยังไม่พบประวัติ')) {
                     alert('⚠️ ไม่สามารถส่งข้อสอบได้: รหัสนี้ยังไม่ได้ทำแบบทดสอบก่อนเรียน (Pre-Test) กรุณาสลับไปทำรอบก่อนเรียนก่อนครับ');
@@ -936,31 +977,43 @@
                 }
             }
             if (typeof isIdDuplicate !== 'undefined' && isIdDuplicate) {
-                alert('❌ ไม่สามารถส่งได้: รหัสประจำตัวนี้เคยส่งแบบทดสอบไปแล้ว');
-                return;
-            }
-            if (typeof isStudentValid !== 'undefined' && !isStudentValid) {
-                alert('❌ ไม่สามารถส่งได้: รหัสประจำตัวนี้เคยส่งแบบทดสอบไปแล้ว');
+                alert('❌ ไม่สามารถส่งได้: รหัสประจำตัวนี้เคยส่งแบบทดสอบรอบนี้ไปแล้ว (ไม่อนุญาตให้ส่งซ้ำ)');
                 return;
             }
 
-            if (!studentIdEl.value.trim() || !studentNameEl.value.trim() || !studentRoomEl.value.trim()) {
-                alert('กรุณากรอกข้อมูลผู้เข้าสอบ (รหัสประจำตัว, ห้องเรียน, ชื่อ-นามสกุล) ให้ครบถ้วน');
-                return;
-            }
-
+            // 5. ตรวจสอบคำตอบทั้ง 15 ข้อแบบละเอียด พร้อมเลื่อนจอและเน้นสีกรอบ
+            let firstUnansweredBlock = null;
+            let unansweredCount = 0;
             for (let i = 0; i < 15; i++) {
                 const checked = document.querySelector(`input[name="q_${i}"]:checked`);
+                const sampleRadio = document.querySelector(`input[name="q_${i}"]`);
+                const block = sampleRadio ? sampleRadio.closest('.question-block') : null;
                 if (!checked) {
-                    alert('กรุณาตอบคำถามให้ครบทุกข้อก่อนส่ง (ยังมีข้อที่ไม่ได้เลือกคำตอบ)');
-                    return;
+                    unansweredCount++;
+                    if (block) {
+                        block.style.border = '2px solid #ef4444';
+                        block.style.background = '#fff1f2';
+                        if (!firstUnansweredBlock) firstUnansweredBlock = block;
+                    }
+                } else if (block) {
+                    block.style.border = '1px solid #e2e8f0';
+                    block.style.background = '#f8f9fa';
                 }
+            }
+
+            if (unansweredCount > 0) {
+                if (firstUnansweredBlock) {
+                    firstUnansweredBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                alert(`⚠️ กรุณาตอบคำถามให้ครบทุกข้อ (ยังเหลืออีก ${unansweredCount} ข้อ)\nระบบได้เลื่อนหน้าจอไปยังข้อที่ยังไม่ได้ตอบและเน้นสีกรอบสีแดงให้แล้วครับ`);
+                return;
             }
         }
 
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.innerText = isAuto ? '⏳ หมดเวลา - กำลังส่งคำตอบอัตโนมัติ...' : '⏳ กำลังส่งคำตอบและตรวจผล...';
+            submitBtn.style.backgroundColor = '#d97706';
         }
 
         const formData = {
@@ -1083,10 +1136,20 @@
     }
 
     // 5. ผูก Event Listener กับฟอร์ม
-    document.getElementById('quizForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        executeSubmit(false);
-    });
+    const submitBtnEl = document.querySelector('.submit-btn');
+    if (submitBtnEl) {
+        submitBtnEl.addEventListener('click', function(e) {
+            e.preventDefault();
+            executeSubmit(false);
+        });
+    }
+    const formEl = document.getElementById('quizForm');
+    if (formEl) {
+        formEl.addEventListener('submit', function(e) {
+            e.preventDefault();
+            executeSubmit(false);
+        });
+    }
 
     // =========================================================================
     // ระบบความปลอดภัยสำหรับครูผู้สอน (Teacher PIN Code)

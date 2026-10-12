@@ -229,6 +229,28 @@ function writeJsonFile(filePath, data) {
     }
 }
 
+// ซิงค์การตั้งค่าล่าสุดไปยัง config.js โดยอัตโนมัติ เพื่อให้ Client ทั้งหมดได้รับค่าทันที
+function updateConfigJs(gasUrl, sheetUrl, sheetId) {
+    const configPath = path.join(ROOT_DIR, 'config.js');
+    if (!fs.existsSync(configPath)) return;
+    try {
+        let content = fs.readFileSync(configPath, 'utf8');
+        if (sheetUrl) {
+            content = content.replace(/googleSheetUrl:\s*"[^"]*"/, `googleSheetUrl: "${sheetUrl}"`);
+        }
+        if (sheetId) {
+            content = content.replace(/googleSheetId:\s*"[^"]*"/, `googleSheetId: "${sheetId}"`);
+        }
+        if (gasUrl) {
+            content = content.replace(/gasWebAppUrl:\s*"[^"]*"/, `gasWebAppUrl: "${gasUrl}"`);
+        }
+        fs.writeFileSync(configPath, content, 'utf8');
+        console.log('[Config Synced] config.js updated automatically with latest Google Sheet/Web App URL');
+    } catch (err) {
+        console.warn('[Config Sync Error] Failed to update config.js:', err);
+    }
+}
+
 // 3. Helper parse JSON Body (Safely handles client disconnects)
 function parseRequestBody(req) {
     return new Promise((resolve) => {
@@ -385,7 +407,7 @@ const server = http.createServer(async (req, res) => {
         for (let i = 0; i < totalQuestions; i++) {
             const studentAns = params[`q_${i}`] || 'ไม่ได้ตอบ';
             const correctAns = answersKey[`q_${i}`];
-            const isCorrect = studentAns === correctAns;
+            const isCorrect = String(studentAns).trim() === String(correctAns).trim();
             if (isCorrect) score++;
             answersDetail[`ข้อ ${i + 1}`] = {
                 studentAnswer: studentAns,
@@ -435,6 +457,25 @@ const server = http.createServer(async (req, res) => {
 
         submissions.push(newRecord);
         writeJsonFile(SUBMISSIONS_FILE, submissions);
+
+        // ส่งข้อมูลต่อไปยัง Google Sheet ทันทีหากมีการระบุ Web App URL
+        const globalSettings = readJsonFile(SETTINGS_FILE, {});
+        if (globalSettings.gasWebAppUrl) {
+            fetch(globalSettings.gasWebAppUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(params)
+            })
+            .then(res => res.json())
+            .then(json => {
+                if (json.success) {
+                    console.log(`[GAS Forward Success] Score recorded in Google Sheet for ${studentName} (${studentId}) - Tab: ${json.tabName || 'Sheet'}`);
+                } else {
+                    console.warn(`[GAS Forward Result] GAS responded:`, json);
+                }
+            })
+            .catch(e => console.warn('[GAS Forward] Failed to forward to Google Sheet:', e.message || e));
+        }
 
         console.log(`[Exam Submitted (${examMode.toUpperCase()})] ${studentName} (${studentId}) - ${examMeta.title} -> Score: ${score}/${totalQuestions}${diffScore !== null ? ` (Gain: ${diffScore >= 0 ? '+' : ''}${diffScore})` : ''}`);
 
@@ -507,7 +548,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // API: บันทึกหรือดึงการตั้งค่า Google Sheet Link สำหรับแต่ละวิชา
+    // API: บันทึกหรือดึงการตั้งค่า Google Sheet และ Web App URL
     if (pathname === '/api/settings') {
         if (req.method === 'GET') {
             const settings = readJsonFile(SETTINGS_FILE, {});
@@ -516,23 +557,92 @@ const server = http.createServer(async (req, res) => {
             return;
         } else if (req.method === 'POST') {
             const body = await parseRequestBody(req);
-            const examType = body.examType;
-            if (!examType) {
-                res.writeHead(400, { 'Content-Type': 'application/json' });
-                res.end(JSON.stringify({ success: false, message: 'Missing examType' }));
-                return;
-            }
             const settings = readJsonFile(SETTINGS_FILE, {});
-            settings[examType] = {
-                sheetUrl: body.sheetUrl || '',
-                sheetId: body.sheetId || '',
-                updatedAt: new Date().toISOString()
-            };
+
+            // 1. บันทึกการตั้งค่าส่วนกลาง
+            if (body.gasWebAppUrl !== undefined) {
+                settings.gasWebAppUrl = String(body.gasWebAppUrl).trim();
+            }
+            if (body.googleSheetUrl !== undefined) {
+                settings.googleSheetUrl = String(body.googleSheetUrl).trim();
+            }
+            if (body.googleSheetId !== undefined) {
+                settings.googleSheetId = String(body.googleSheetId).trim();
+            }
+
+            // 2. บันทึกการตั้งค่าเฉพาะหน่วย (ถ้ามี)
+            if (body.examType) {
+                settings[body.examType] = {
+                    sheetUrl: body.sheetUrl || '',
+                    sheetId: body.sheetId || '',
+                    updatedAt: new Date().toISOString()
+                };
+            }
+
+            settings.updatedAt = new Date().toISOString();
             writeJsonFile(SETTINGS_FILE, settings);
+
+            // 3. ซิงค์ลง config.js อัตโนมัติทันที
+            updateConfigJs(settings.gasWebAppUrl, settings.googleSheetUrl, settings.googleSheetId);
+
             res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: true, settings: settings[examType] }));
+            res.end(JSON.stringify({ success: true, settings: settings }));
             return;
         }
+    }
+
+    // API: ส่งผลสอบย้อนหลังขึ้น Google Sheet (Retroactive Sync)
+    if (pathname === '/api/sync-to-sheet' && req.method === 'POST') {
+        const body = await parseRequestBody(req);
+        const settings = readJsonFile(SETTINGS_FILE, {});
+        const targetGasUrl = body.gasWebAppUrl || settings.gasWebAppUrl;
+
+        if (!targetGasUrl) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ success: false, message: 'ไม่พบ Web App URL กรุณาระบุก่อนซิงค์' }));
+            return;
+        }
+
+        const submissions = readJsonFile(SUBMISSIONS_FILE, []);
+        let syncSuccessCount = 0;
+        let syncFailCount = 0;
+
+        for (const sub of submissions) {
+            try {
+                const forwardPayload = {
+                    studentId: sub.studentId,
+                    studentName: sub.studentName,
+                    studentRoom: sub.studentRoom,
+                    examType: sub.examType,
+                    examMode: sub.examMode,
+                    score: sub.score
+                };
+                if (sub.answersDetail) {
+                    for (let i = 0; i < 15; i++) {
+                        const qObj = sub.answersDetail[`ข้อ ${i + 1}`];
+                        if (qObj) forwardPayload[`q_${i}`] = qObj.studentAnswer;
+                    }
+                }
+                const gasRes = await fetch(targetGasUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(forwardPayload)
+                });
+                if (gasRes.ok) syncSuccessCount++;
+                else syncFailCount++;
+            } catch (err) {
+                syncFailCount++;
+            }
+        }
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+            success: true,
+            totalSubmissions: submissions.length,
+            syncSuccessCount: syncSuccessCount,
+            syncFailCount: syncFailCount
+        }));
+        return;
     }
 
     // API: ดึงโค้ด Code.gs ที่แทนที่ SPREADSHEET_ID ด้วย Google Sheet ID เรียบร้อยแล้ว
