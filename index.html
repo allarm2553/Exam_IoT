@@ -1199,6 +1199,15 @@
                                     </button>
                                 </td>
                             </tr>
+                            <tr>
+                                <td><strong>🌐 แบบทดสอบ: ระบบ Internet of Things (IoT)</strong></td>
+                                <td><span class="tab-tag">Unit_IoT_System</span></td>
+                                <td>
+                                    <button type="button" onclick="openQrModal('exam_iot_system')" class="btn-action btn-action-success" style="padding: 6px 12px; font-size: 0.82em;">
+                                        📱 QR Code & คัดลอกลิงก์
+                                    </button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1227,6 +1236,7 @@
                         <span class="tab-tag">Unit6_OLED_LCD_I2C</span>
                         <span class="tab-tag">Unit7_WebServer_LittleFS</span>
                         <span class="tab-tag">Unit8_MQTT_Protocol</span>
+                        <span class="tab-tag">Unit_IoT_System</span>
                         <span class="tab-tag">Cheat_Logs</span>
                     </div>
                 </div>
@@ -1308,6 +1318,9 @@
                     </button>
                     <button type="button" onclick="copyUnitScriptCode('exam_mqtt')" class="btn-action btn-action-outline">
                         <span>📋 คัดลอก Code.gs หน่วย 8</span>
+                    </button>
+                    <button type="button" onclick="copyUnitScriptCode('exam_iot_system')" class="btn-action btn-action-outline">
+                        <span>📋 คัดลอก Code.gs ระบบ IoT</span>
                     </button>
                 </div>
 
@@ -1659,6 +1672,45 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Card 9: ระบบ Internet of Things (IoT) -->
+                <div class="exam-card">
+                    <div class="exam-badge" style="background: rgba(14, 165, 233, 0.2); color: #38bdf8;">🌐 พื้นฐานระบบ IoT</div>
+                    <div class="exam-content">
+                        <h3>แบบทดสอบ: ระบบ Internet of Things (IoT)</h3>
+                        <p>วัดความรู้ภาพรวมระบบ IoT, ประวัติ Kevin Ashton, RFID, 5G, 4 Main Components, Sensing/Application Layer, MQTT, Actuators, ESP32 และ Raspberry Pi</p>
+                        <div class="exam-meta">
+                            <span class="meta-item">⏱️ 15 นาที</span>
+                            <span class="meta-item">📝 15 ข้อ</span>
+                            <span class="meta-item">🏆 15 คะแนน</span>
+                        </div>
+                        <div class="topic-tags">
+                            <span class="topic-tag">History & Concept (Kevin Ashton)</span>
+                            <span class="topic-tag">RFID & 5G Connectivity</span>
+                            <span class="topic-tag">4 Main Components</span>
+                            <span class="topic-tag">Sensing & Application Layer</span>
+                            <span class="topic-tag">Actuators, ESP32 & SBC</span>
+                        </div>
+                    </div>
+                    <div class="exam-footer" style="flex-direction: column; gap: 10px;">
+                        <div style="display: flex; gap: 8px; width: 100%;">
+                            <button type="button" class="btn" onclick="openQrModal('exam_iot_system')" style="background: #0f766e; color: #5eead4; border: 1px solid #14b8a6; padding: 9px 14px; border-radius: 8px; font-weight: bold; font-size: 0.88rem; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(15,118,110,0.3);">
+                                <span>📲 ส่งลิงก์/QR</span>
+                            </button>
+                            <a href="./exam_iot_system/?mode=pre" class="btn" target="_blank" style="flex: 1; background: #0284c7; color: white; padding: 9px 12px; border-radius: 8px; font-weight: bold; text-decoration: none; text-align: center; font-size: 0.88rem; box-shadow: 0 2px 6px rgba(2,132,199,0.25); white-space: nowrap;">
+                                <span>📝 ก่อนเรียน</span>
+                            </a>
+                            <a href="./exam_iot_system/?mode=post" class="btn" target="_blank" style="flex: 1; background: #059669; color: white; padding: 9px 12px; border-radius: 8px; font-weight: bold; text-decoration: none; text-align: center; font-size: 0.88rem; box-shadow: 0 2px 6px rgba(5,150,105,0.25); white-space: nowrap;">
+                                <span>🎯 หลังเรียน</span>
+                            </a>
+                        </div>
+                        <div style="display: flex; width: 100%;">
+                            <button class="btn btn-secondary" onclick="openTeacherModal('exam_iot_system')" style="width: 100%; background: rgba(14, 165, 233, 0.08); color: #38bdf8; border-color: rgba(14, 165, 233, 0.25); font-size: 0.88rem; padding: 9px 14px;">
+                                <span>👨‍🏫 จัดการสำหรับครู (Sheet & โค้ด)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1688,6 +1740,7 @@
                         <option value="exam_display">แบบทดสอบ: OLED & LCD Display</option>
                         <option value="exam_webserver">แบบทดสอบ: Web Server & LittleFS</option>
                         <option value="exam_mqtt">แบบทดสอบ: MQTT Protocol & Broker</option>
+                        <option value="exam_iot_system">แบบทดสอบ: ระบบ Internet of Things (IoT)</option>
                     </select>
                     <select id="filterMode" class="filter-select" onchange="renderTable()" style="max-width: 200px;">
                         <option value="all">ทุกรอบการสอบ (All)</option>
@@ -1793,6 +1846,7 @@
                         <option value="exam_display">หน่วยที่ 6: OLED SSD1306, LCD & I2C Commands</option>
                         <option value="exam_webserver">หน่วยที่ 7: Web Server, WebSocket & LittleFS</option>
                         <option value="exam_mqtt">หน่วยที่ 8: หลักการและการใช้งาน MQTT</option>
+                        <option value="exam_iot_system">แบบทดสอบ: ระบบ Internet of Things (IoT)</option>
                     </select>
                 </div>
 
@@ -2540,7 +2594,7 @@
         function resetAllExamsTestData() {
             if (!verifyTeacherAuth(resetAllExamsTestData)) return;
             if (confirm('คุณต้องการรีเซ็ตเวลาสอบและปลดล็อกการส่งข้อสอบของทุกหน่วยในเครื่องนี้หรือไม่?')) {
-                const exams = ['exam_wifi', 'exam_websocket', 'exam_digitalpin_digitalsensor', 'exam_analogpin_analogsensor', 'Install_Setting', 'exam_display', 'exam_webserver', 'exam_mqtt'];
+                const exams = ['exam_wifi', 'exam_websocket', 'exam_digitalpin_digitalsensor', 'exam_analogpin_analogsensor', 'Install_Setting', 'exam_display', 'exam_webserver', 'exam_mqtt', 'exam_iot_system'];
                 const modes = ['pre', 'post'];
                 exams.forEach(key => {
                     localStorage.removeItem('exam_timer_start_' + key);
@@ -2655,6 +2709,11 @@
             unit: 'หน่วยที่ 8',
             title: 'หลักการและการใช้งาน MQTT',
             path: 'exam_mqtt/'
+        },
+        'exam_iot_system': {
+            unit: 'ระบบ IoT',
+            title: 'ระบบ Internet of Things (IoT)',
+            path: 'exam_iot_system/'
         }
     };
 
@@ -3009,7 +3068,9 @@
                 ? 'แบบทดสอบเรื่อง OLED, LCD, Library, คำสั่ง และการเชื่อมต่อ'
                 : examKey === 'exam_webserver'
                 ? 'แบบทดสอบ ESP32/ESP8266 Web Server, WebSocket & LittleFS'
-                : 'แบบทดสอบ: หลักการและการใช้งาน MQTT';
+                : examKey === 'exam_mqtt'
+                ? 'แบบทดสอบ: หลักการและการใช้งาน MQTT'
+                : 'แบบทดสอบ: ระบบ Internet of Things (IoT)';
 
             modal.style.display = 'flex';
             switchModalTab('code');

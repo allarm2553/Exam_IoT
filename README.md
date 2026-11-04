@@ -38,6 +38,10 @@
    - จำนวน: 15 ข้อ (15 คะแนน)
    - ครอบคลุมเนื้อหา: ความหมายของ Message Queuing Telemetry Transport, โครงสร้างการสื่อสารแบบ Publish / Subscribe, คุณภาพการส่งข้อความ Quality of Service (QoS 0: At most once, QoS 1: At least once, QoS 2: Exactly once), หน้าที่ของ MQTT Broker ในการกรองและกระจายข้อความ, บทบาทของอุปกรณ์ IoT (ESP32/ESP8266) ในฐานะ MQTT Client (Publisher & Subscriber), การตั้งค่า Retain Flag เก็บข้อความล่าสุด, หมายเลขพอร์ตมาตรฐาน 1883 (Non-SSL), สัญลักษณ์แบ่งระดับชั้น Topic (/), การตั้งชื่อ Topic อย่างเป็นระบบ, การรับคำสั่งควบคุมด้วยการ Subscribe Topic, โปรแกรม Mosquitto MQTT Broker บน Linux, คำสั่งติดตั้ง `sudo apt install -y mosquitto mosquitto-clients` และคำสั่งทดสอบ `mosquitto_sub` / `mosquitto_pub`
 
+9. **แบบทดสอบ: ระบบ Internet of Things (IoT) (`/exam_iot_system`)**
+   - จำนวน: 15 ข้อ (15 คะแนน)
+   - ครอบคลุมเนื้อหา: ประวัติและการบัญญัติศัพท์ IoT โดย Kevin Ashton (ปี 1999 บริษัท P&G), บทบาทของเทคโนโลยี RFID ในยุคเริ่มต้น, เทคโนโลยีเครือข่ายไร้สาย 5G, ความหมายและหลักการทำงานพื้นฐานของระบบ IoT, ข้อดีและประโยชน์ในชีวิตประจำวัน/อุตสาหกรรม, องค์ประกอบหลัก 4 ส่วน (4 Main Components: Sensing, Connectivity, Data Processing, Applications), หน้าที่ของ Data Processing / Cloud Layer, ผลกระทบจากการขาด Connectivity, บทบาทของ Sensing Layer (Perception Layer) และ Application Layer, โพรโทคอล MQTT ขนาด Header 2 ไบต์, บทบาท Actuators เทียบกับ Sensors, คุณสมบัติเด่นของบอร์ด ESP32 (Dual-core, Wi-Fi + BLE), และการทำงานของ Single Board Computer (SBC) อย่าง Raspberry Pi
+
 ---
 
 ## 🛡️ มาตรฐานความปลอดภัย 6 ชั้น (6-Layer Anti-Cheat)

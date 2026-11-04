@@ -172,6 +172,26 @@
                 "q_13": "sudo apt install -y mosquitto mosquitto-clients",
                 "q_14": "mosquitto_sub -h localhost -t testTopic -u user -P pass"
             }
+        },
+        "exam_iot_system": {
+            "title": "แบบทดสอบเรื่อง ระบบ Internet of Things (IoT)",
+            "keys": {
+                "q_0": "Kevin Ashton",
+                "q_1": "RFID (Radio Frequency Identification)",
+                "q_2": "เทคโนโลยี 5G",
+                "q_3": "การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้",
+                "q_4": "การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ",
+                "q_5": "เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน",
+                "q_6": "เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน",
+                "q_7": "Data Processing / Cloud Layer (การประมวลผลข้อมูล)",
+                "q_8": "ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า",
+                "q_9": "ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว",
+                "q_10": "Application Layer",
+                "q_11": "MQTT",
+                "q_12": "Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง",
+                "q_13": "มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic & BLE) ในชิปเดียว",
+                "q_14": "Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์"
+            }
         }
     };
 
@@ -196,6 +216,8 @@
         examType = 'exam_display';
     } else if (path.indexOf('mqtt') !== -1) {
         examType = 'exam_mqtt';
+    } else if (path.indexOf('iot_system') !== -1 || path.indexOf('iot-system') !== -1) {
+        examType = 'exam_iot_system';
     }
 
     // ระบุโหมดการสอบ (?mode=pre หรือ ?mode=post)

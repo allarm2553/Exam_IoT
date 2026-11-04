@@ -22,6 +22,7 @@ window.EXAM_CONFIG = {
         "exam_display": "Unit6_OLED_LCD_I2C",
         "exam_webserver": "Unit7_WebServer_LittleFS",
         "exam_mqtt": "Unit8_MQTT_Protocol",
+        "exam_iot_system": "Unit_IoT_System",
         "cheatLogs": "Cheat_Logs"
     },
 

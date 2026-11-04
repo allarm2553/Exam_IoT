@@ -19,6 +19,7 @@ const TAB_NAMES = {
   "exam_display": "Unit6_OLED_LCD_I2C",
   "exam_webserver": "Unit7_WebServer_LittleFS",
   "exam_mqtt": "Unit8_MQTT_Protocol",
+  "exam_iot_system": "Unit_IoT_System",
   "cheatLogs": "Cheat_Logs"
 };
 
@@ -37,7 +38,7 @@ const TAB_NAMES = {
  *    - เลือกบัญชี Google ของท่าน
  *    - กด "ขั้นสูง" (Advanced) -> กด "ไปที่ ... (ไม่ปลอดภัย)" (Go to ... (unsafe))
  *    - กด "อนุญาต" (Allow)
- * 5. ฟังก์ชันนี้จะทำการเปิดสิทธิ์ พร้อมสร้าง/ตรวจสอบแท็บทั้ง 10 แท็บให้อัตโนมัติทันที
+ * 5. ฟังก์ชันนี้จะทำการเปิดสิทธิ์ พร้อมสร้าง/ตรวจสอบแท็บทั้ง 11 แท็บให้อัตโนมัติทันที
  */
 function checkConnectionAndPermissions() {
   var diag = {
@@ -48,7 +49,7 @@ function checkConnectionAndPermissions() {
     spreadsheetUrl: "",
     tabsStatus: {},
     readyCount: 0,
-    totalRequiredTabs: 10,
+    totalRequiredTabs: 11,
     message: "",
     instructions: ""
   };
@@ -285,6 +286,26 @@ const ALL_ANSWER_KEYS = {
       "q_12": "Mosquitto MQTT Broker",
       "q_13": "sudo apt install -y mosquitto mosquitto-clients",
       "q_14": "mosquitto_sub -h localhost -t testTopic -u user -P pass"
+    }
+  },
+  "exam_iot_system": {
+    "title": "แบบทดสอบเรื่อง ระบบ Internet of Things (IoT)",
+    "keys": {
+      "q_0": "Kevin Ashton",
+      "q_1": "RFID (Radio Frequency Identification)",
+      "q_2": "เทคโนโลยี 5G",
+      "q_3": "การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้",
+      "q_4": "การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ",
+      "q_5": "เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน",
+      "q_6": "เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน",
+      "q_7": "Data Processing / Cloud Layer (การประมวลผลข้อมูล)",
+      "q_8": "ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า",
+      "q_9": "ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว",
+      "q_10": "Application Layer",
+      "q_11": "MQTT",
+      "q_12": "Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง",
+      "q_13": "มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic & BLE) ในชิปเดียว",
+      "q_14": "Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์"
     }
   }
 };
@@ -706,7 +727,8 @@ function setupTTestSheet(optionalSs) {
     { id: "Unit 5", tab: "Unit5_IDE_PlatformIO", title: "Arduino IDE & VS Code PlatformIO" },
     { id: "Unit 6", tab: "Unit6_OLED_LCD_I2C", title: "OLED SSD1306, LCD & I2C Commands" },
     { id: "Unit 7", tab: "Unit7_WebServer_LittleFS", title: "ESP32 Web Server & LittleFS" },
-    { id: "Unit 8", tab: "Unit8_MQTT_Protocol", title: "หลักการและการใช้งาน MQTT" }
+    { id: "Unit 8", tab: "Unit8_MQTT_Protocol", title: "หลักการและการใช้งาน MQTT" },
+    { id: "IoT System", tab: "Unit_IoT_System", title: "ระบบ Internet of Things (IoT)" }
   ];
   
   var rows = [];

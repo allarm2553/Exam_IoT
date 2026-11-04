@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบ: ระบบ Internet of Things (IoT)</title>
+    <!-- รองรับทั้ง Google Apps Script และ Local Server -->
+    <script src="../config.js"></script>
+    <script src="../local-adapter.js"></script>
+    <style>
+        * {
+            -webkit-touch-callout: none !important; /* ปิดเมนูคัดลอก/แชร์บนมือถือ iOS & Android */
+        }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Segoe UI", Roboto, 'Helvetica Neue', Arial, sans-serif; 
+            padding: 16px; 
+            background-color: #f1f5f9; 
+            color: #1e293b; 
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none; /* ห้ามคลุมดำ/คัดลอกข้อความ */
+            touch-action: pan-y; /* ให้เลื่อนจอได้ แต่ปิด gesture ลัด */
+            margin: 0;
+        }
+        input, textarea {
+            -webkit-touch-callout: default !important;
+            -webkit-user-select: auto !important;
+            user-select: auto !important; /* ให้พิมพ์ข้อมูลในกล่องข้อความได้ตามปกติ */
+        }
+        
+        /* ลายน้ำรักษาความปลอดภัยแบบไดนามิกระบุตัวตนผู้สอบ (Forensic Watermark) */
+        #watermarkOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.12;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-auto-rows: 140px;
+            overflow: hidden;
+        }
+        .watermark-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-25deg);
+            font-size: 12px;
+            font-weight: 800;
+            color: #111;
+            text-align: center;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        /* ซ่อนเนื้อหาทั้งหมดเมื่อมีการสั่งพิมพ์ (Ctrl+P หรือ Save as PDF) */
+        @media print {
+            body { display: none !important; }
+        }
+
+        /* ม่านป้องกันการแคปหน้าจอเมื่อหน้าต่างหลุดโฟกัส */
+        #captureShield {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #0b0c10;
+            z-index: 9998;
+            color: white;
+            text-align: center;
+            padding-top: 18%;
+        }
+
+        .portal-nav-btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #1e293b;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .portal-nav-btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        /* Teacher Panel */
+        .teacher-panel {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px auto;
+            max-width: 650px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .sheet-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .sheet-input-group input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            font-size: 0.9em;
+            background: white;
+        }
+        .save-sheet-btn {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-container { 
+            max-width: 650px; 
+            margin: 0 auto 40px auto; 
+            background: white; 
+            padding: 28px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); 
+        }
+        h2 { 
+            color: #0284c7; 
+            border-bottom: 2px solid #0284c7; 
+            padding-bottom: 10px; 
+            margin-top: 0; 
+        }
+        .question-block { 
+            background: #f8fafc; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            border-radius: 10px; 
+            border-left: 5px solid #0284c7; 
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .question-title { 
+            font-weight: bold; 
+            margin-bottom: 14px; 
+            font-size: 1.05em; 
+            line-height: 1.5; 
+            color: #0f172a;
+        }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .info-group { margin-bottom: 10px; }
+        .info-group-full { grid-column: span 2; }
+        .info-group label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9em; color: #475569; }
+        
+        .option-item { 
+            margin: 8px 0; 
+            display: flex; 
+            align-items: center; 
+            padding: 10px 14px;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .option-item:hover {
+            border-color: #0284c7;
+            background: #f0fdf4;
+        }
+        .option-item input { 
+            margin-right: 12px; 
+            cursor: pointer; 
+            accent-color: #0284c7;
+            transform: scale(1.15); 
+        }
+        .option-item label { 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 0.95em; 
+            line-height: 1.4;
+            color: #1e293b;
+        }
+        .submit-btn { 
+            background-color: #0284c7; 
+            color: white; 
+            padding: 14px 24px; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 1.1em; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: bold; 
+            transition: background 0.3s; 
+            margin-top: 10px; 
+            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
+        }
+        .submit-btn:hover { background-color: #0369a1; }
+        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
+        input[type="text"] { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 0.95em; }
+
+        /* หน้าจอล็อกฉากหลังมืดทึบ */
+        #lockScreen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            color: white;
+            text-align: center;
+            padding-top: 15%;
+        }
+        .lock-box { max-width: 500px; margin: 0 auto; padding: 35px; background: #1e293b; border: 2px solid #ef4444; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
+        .refresh-btn { background-color: #ef4444; color: white; padding: 12px 28px; border: none; border-radius: 8px; font-size: 1em; cursor: pointer; margin-top: 20px; font-weight: bold; }
+
+        /* Pre/Post Exam Mode Banner */
+        .mode-banner {
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            border: 1px solid transparent;
+        }
+        .mode-banner.pre-mode {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+        .mode-banner.post-mode {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+        .mode-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.95em;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .mode-banner.pre-mode .mode-badge {
+            background: #fef3c7;
+            color: #b45309;
+        }
+        .mode-banner.post-mode .mode-badge {
+            background: #d1fae5;
+            color: #047857;
+        }
+        .mode-switch-group {
+            display: flex;
+            gap: 6px;
+        }
+        .mode-switch-btn {
+            font-size: 0.82em;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            color: inherit;
+        }
+        .mode-switch-btn.active {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- เลเยอร์ลายน้ำรักษาความปลอดภัยรอบทิศทาง -->
+<div id="watermarkOverlay"></div>
+
+<!-- ม่านดำป้องกันการบันทึกภาพหน้าจอขณะหลุดโฟกัส -->
+<div id="captureShield">
+    <div style="max-width: 480px; margin: 0 auto; padding: 30px; background: #16181f; border: 2px solid #ef4444; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <div style="font-size: 55px; margin-bottom: 15px;">🚫</div>
+        <h2 style="color: #ef4444; border: none; margin-top: 0; margin-bottom: 10px;">ห้ามบันทึกภาพหน้าจอ</h2>
+        <p style="font-size: 1.1em; color: #ddd; line-height: 1.6; margin: 0;">
+            ระบบตรวจพบการเปิดเครื่องมือแคปหน้าจอ หรือหลุดโฟกัสจากแบบทดสอบ<br>
+            <span style="font-size: 0.9em; color: #aaa;">(คลิกกลับมาที่หน้าต่างเพื่อทำแบบทดสอบต่อ)</span>
+        </p>
+    </div>
+</div>
+
+<!-- หน้าจอล็อกเมื่อทำผิดกฎ 3 ครั้ง -->
+<div id="lockScreen">
+    <div class="lock-box">
+        <h1 style="color: #ef4444; margin-top: 0;">🚫 ข้อสอบถูกระงับ</h1>
+        <p style="font-size: 1.1em; line-height: 1.6;">ระบบตรวจพบว่าท่านพยายามสลับหน้าจอ บันทึกภาพหน้าจอ หรือออกจากแอปพลิเคชันเกินโควตา 3 ครั้ง</p>
+        <p style="color: #94a3b8; font-size: 0.9em;">การกระทำดังกล่าวถือเป็นความพยายามทุจริต และพฤติกรรมนี้ถูกบันทึกประวัติการสอบเข้าสู่ระบบแล้ว</p>
+        <button class="refresh-btn" onclick="window.location.reload()">ลองโหลดหน้าใหม่อีกครั้ง</button>
+    </div>
+</div>
+
+<div style="max-width: 650px; margin: 0 auto 14px auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+    <a href="../" class="portal-nav-btn" style="margin: 0;">← กลับหน้ารวมแบบทดสอบ (Dashboard)</a>
+    <div style="display: flex; gap: 8px; align-items: center;">
+        <button type="button" onclick="toggleTeacherPanel()" style="background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 5px 12px; border-radius: 6px; font-size: 0.85em; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+            <span>👨‍🏫 ส่วนของครูผู้สอน</span>
+        </button>
+    </div>
+</div>
+
+<!-- ส่วนจัดการสำหรับครูผู้สอน (Google Sheets & Script) ป้องกันด้วยรหัส PIN -->
+<div id="teacherPanel" class="teacher-panel" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bfdbfe; padding-bottom: 10px; margin-bottom: 14px;">
+        <h3 style="margin: 0; color: #1e40af; font-size: 1.05em;">👨‍🏫 จัดการแบบทดสอบสำหรับครูผู้สอน (Google Sheets & Script)</h3>
+        <button type="button" onclick="toggleTeacherPanel()" style="background: none; border: none; font-size: 1.2em; cursor: pointer; color: #1d4ed8;">✕</button>
+    </div>
+    <p style="margin: 0 0 10px 0; font-size: 0.88em; color: #1e40af;">
+        วางลิงก์ Google Sheets ของคุณ เพื่อใช้เป็นฐานข้อมูลบันทึกคะแนนและประวัติการสอบ:
+    </p>
+    
+    <div class="sheet-input-group">
+        <input type="text" id="teacherSheetUrl" placeholder="วาง URL ของ Google Sheets ที่นี่..." value="">
+        <button type="button" class="save-sheet-btn" onclick="saveTeacherSheetUrl()">💾 เซฟลิงก์</button>
+    </div>
+    
+    <div id="sheetStatusInfo" style="font-size: 0.86em; color: #4b5563; margin-bottom: 8px;">
+        <span id="sheetIdBadge" style="background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 4px; font-family: monospace;">ยังไม่ได้ระบุ Sheet ID</span>
+        <div style="margin-top: 6px;">
+            <a id="sheetExternalLink" href="#" target="_blank" style="display: none; color: #2563eb; text-decoration: none; font-weight: bold;">↗️ เปิด Google Sheets ของคุณ</a>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;">
+        <button type="button" onclick="copyCodeGsWithSheetId()" style="background: #059669; color: white; border: none; padding: 12px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.92em;">
+            <span>📋 คัดลอก Code.gs (ใส่ Sheet ID แล้ว)</span>
+        </button>
+        <button type="button" onclick="copyIndexHtmlCode()" style="background: #0284c7; color: white; border: none; padding: 12px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.92em;">
+            <span>📄 คัดลอก Index.html</span>
+        </button>
+    </div>
+
+    <div id="copyAlert" style="display: none; margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 0.9em; font-weight: bold; text-align: center;"></div>
+
+    <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.85em; color: #64748b;">⏱️ เวลาทำข้อสอบ: <strong>15 นาที</strong> (1 นาที/ข้อ บังคับส่งอัตโนมัติ)</span>
+        <button type="button" onclick="resetExamTimerForTest()" style="background: #e11d48; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.82em; display: inline-flex; align-items: center; gap: 4px;">
+            <span>🔄 รีเซ็ตเวลาสอบ (สำหรับทดสอบ)</span>
+        </button>
+    </div>
+    <div style="margin-top: 10px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div>
+            <strong style="color: #92400e; font-size: 0.88em;">🔓 ปลดล็อกข้อสอบหลังเรียน (Bypass Pre-Test):</strong>
+            <div style="font-size: 0.78em; color: #78350f;">อนุญาตให้นักเรียนทำรอบหลังเรียนได้ทันทีโดยไม่ต้องผ่านรอบก่อนเรียน</div>
+        </div>
+        <button type="button" onclick="toggleTeacherPreBypass(this)" id="btnBypassPre" style="background: #d97706; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.82em; display: inline-flex; align-items: center; gap: 4px;">
+            <span>🔓 อนุญาตสอบทันที (ครูกด)</span>
+        </button>
+    </div>
+</div>
+
+<div class="form-container">
+    <!-- แถบระบุโหมดการสอบ (ก่อนเรียน vs หลังเรียน) -->
+    <div id="modeBanner" class="mode-banner pre-mode">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span id="modeBadge" class="mode-badge">📝 ก่อนเรียน (Pre-Test)</span>
+            <span id="modeSubtitle" style="font-size: 0.85em; opacity: 0.9;">วัดความรู้พื้นฐานก่อนเข้าสู่บทเรียน (ไม่แสดงเฉลย)</span>
+        </div>
+        <div class="mode-switch-group">
+            <a href="?mode=pre" id="switchPreBtn" class="mode-switch-btn active">📝 ก่อนเรียน</a>
+            <a href="?mode=post" id="switchPostBtn" class="mode-switch-btn">🎯 หลังเรียน</a>
+        </div>
+    </div>
+
+    <h2 id="examMainTitle">แบบทดสอบ: ระบบ Internet of Things (IoT)</h2>
+    
+    <form action="" method="POST" id="quizForm" novalidate>
+        
+        <!-- ข้อมูลผู้เข้าสอบ -->
+        <div class="question-block" style="border-left: 5px solid #0284c7;">
+            <div class="question-title" style="color: #0284c7; margin-bottom: 15px;">📝 ข้อมูลผู้เข้าสอบ</div>
+            <div class="info-grid">
+                <div class="info-group">
+                    <label for="studentIdInput">เลขประจำตัว (ID)</label>
+                    <input type="text" name="studentId" id="studentIdInput" required placeholder="เช่น 65XXXXXX">
+                    <div id="idStatusMsg" style="font-size: 0.85em; margin-top: 5px; font-weight: bold; display: none;"></div>
+                </div>
+                <div class="info-group">
+                    <label for="studentRoomInput">ระดับชั้น / ห้อง</label>
+                    <input type="text" name="studentRoom" id="studentRoomInput" required placeholder="เช่น สฟ.1/1">
+                </div>
+                <div class="info-group info-group-full">
+                    <label for="studentNameInput">ชื่อ - นามสกุลจริง</label>
+                    <input type="text" name="studentName" id="studentNameInput" required placeholder="นาย / นางสาว...">
+                </div>
+            </div>
+        </div>
+
+        <!-- กล่องสำหรับดึงข้อสอบสุ่มเรียงลำดับคำถาม -->
+        <div id="questionsContainer"></div>
+
+        <button type="submit" class="submit-btn">ส่งคำตอบ</button>
+    </form>
+</div>
+
+<script>
+    // =========================================================================
+    // 📚 ข้อมูลข้อสอบ 15 ข้อเรื่อง ระบบ Internet of Things (IoT)
+    // =========================================================================
+    const quizData = [
+        {
+            q: "ผู้ที่ได้รับการยกย่องว่าทำการบัญญัติศัพท์คำว่า \"Internet of Things\" (IoT) เป็นครั้งแรกคือใคร?",
+            c: [
+                "John Romkey",
+                "Kevin Ashton",
+                "Alan Turing",
+                "Tim Berners-Lee"
+            ],
+            qKey: "q_0"
+        },
+        {
+            q: "เทคโนโลยีใดที่มีบทบาทสำคัญอย่างมากในยุคเริ่มต้นช่วงปลายทศวรรษ 1990 ในการนำมาใช้ติดตามและระบุเอกลักษณ์ของผลิตภัณฑ์?",
+            c: [
+                "RFID (Radio Frequency Identification)",
+                "5G Cellular Connection",
+                "Cloud Computing Platform",
+                "Machine Learning Engine"
+            ],
+            qKey: "q_1"
+        },
+        {
+            q: "เทคโนโลยีการเชื่อมต่อเครือข่ายไร้สายในปัจจุบันยุคใดที่เข้ามาช่วยเพิ่มความเร็ว ความน่าเชื่อถือ และรองรับการเชื่อมต่อของอุปกรณ์ IoT จำนวนมหาศาลได้อย่างมีประสิทธิภาพ?",
+            c: [
+                "เครือข่าย 2G",
+                "เครือข่าย 3G",
+                "เทคโนโลยี 5G",
+                "เครือข่าย Dial-up"
+            ],
+            qKey: "q_2"
+        },
+        {
+            q: "ข้อใดให้ความหมายของคำว่า Internet of Things (IoT) ได้ถูกต้องที่สุด?",
+            c: [
+                "การเชื่อมโยงเครือข่ายคอมพิวเตอร์ตั้งโต๊ะภายในองค์กรเข้าด้วยกัน",
+                "การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้",
+                "การติดตั้งโปรแกรมระบบปฏิบัติการใหม่บนเครื่องสมาร์ทโฟน",
+                "การส่งอีเมลระหว่างผู้ใช้งานผ่านระบบเซิร์ฟเวอร์กลาง"
+            ],
+            qKey: "q_3"
+        },
+        {
+            q: "หลักการทำงานพื้นฐานของระบบ IoT ในการสร้างประโยชน์แก่ผู้ใช้งานคือข้อใด?",
+            c: [
+                "การเก็บบันทึกข้อมูลไว้ในหน่วยความจำของอุปกรณ์โดยไม่ส่งออกนอกพื้นที่",
+                "การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ",
+                "การใช้พลังงานไฟฟ้าจำนวนมากเพื่อขับเคลื่อนระบบให้ทำงานตลอดเวลา",
+                "การตัดการเชื่อมต่ออินเทอร์เน็ตเพื่อป้องกันข้อมูลรั่วไหล"
+            ],
+            qKey: "q_4"
+        },
+        {
+            q: "ข้อใดจัดเป็นข้อดีสำคัญหลักของการนำระบบ IoT มาประยุกต์ใช้งานในชีวิตประจำวันและอุตสาหกรรม?",
+            c: [
+                "ลดการพึ่งพาระบบอินเทอร์เน็ตในการทำงาน",
+                "เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน",
+                "ขจัดปัญหาความเสี่ยงด้านความปลอดภัยของข้อมูลได้ทั้งหมด",
+                "ไม่จำเป็นต้องมีการบำรุงรักษาอุปกรณ์ตลอดอายุการใช้งาน"
+            ],
+            qKey: "q_5"
+        },
+        {
+            q: "องค์ประกอบหลัก 4 ส่วนของระบบ IoT (4 Main Components) ประกอบด้วยอะไรบ้าง?",
+            c: [
+                "จอแสดงผล, แป้นพิมพ์, เมาส์, และตัวประมวลผล",
+                "เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน",
+                "สายสัญญาณ, ปลั๊กไฟ, ตัวต้านทาน, และทรานซิสเตอร์",
+                "ฐานข้อมูล, เว็บเบราว์เซอร์, ระบบอีเมล, และโซเชียลมีเดีย"
+            ],
+            qKey: "q_6"
+        },
+        {
+            q: "ในโครงสร้างองค์ประกอบของ IoT ส่วนที่ทำหน้าที่เปรียบเสมือน \"สมอง\" ในการคัดกรอง วิเคราะห์ และจัดเก็บข้อมูลคือส่วนใด?",
+            c: [
+                "Sensing Layer (เซ็นเซอร์)",
+                "Connectivity (ระบบเชื่อมต่อ)",
+                "Data Processing / Cloud Layer (การประมวลผลข้อมูล)",
+                "End Nodes (อุปกรณ์ปลายทาง)"
+            ],
+            qKey: "q_7"
+        },
+        {
+            q: "หากระบบ IoT มีเซ็นเซอร์ที่แม่นยำสูง แต่ขาดส่วนการเชื่อมต่อ (Connectivity) ที่ดี จะส่งผลกระทบอย่างไร?",
+            c: [
+                "ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า",
+                "เซ็นเซอร์จะหยุดทำงานและเสียหายทันที",
+                "แอปพลิเคชันจะสร้างข้อมูลขึ้นมาเองโดยอัตโนมัติ",
+                "ระบบประมวลผลจะทำงานได้รวดเร็วขึ้นเป็นสองเท่า"
+            ],
+            qKey: "q_8"
+        },
+        {
+            q: "สถาปัตยกรรม IoT ในชั้น Sensing Layer (หรือ Perception Layer) มีหน้าที่หลักตามข้อใด?",
+            c: [
+                "แสดงผลลัพธ์ผ่านหน้าจอแดชบอร์ดให้ผู้ใช้มองเห็น",
+                "ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว",
+                "ดักจับไวรัสและป้องกันภัยคุกคามทางไซเบอร์",
+                "กำหนดเส้นทางแพ็กเก็ตข้อมูลบนอินเทอร์เน็ต"
+            ],
+            qKey: "q_9"
+        },
+        {
+            q: "ชั้นใดในสถาปัตยกรรม IoT 4 ชั้นหลัก ที่ทำหน้าที่เชื่อมโยงผู้ใช้งานและระบบสั่งการเข้ากับข้อมูลที่ประมวลผลแล้ว?",
+            c: [
+                "Sensing Layer",
+                "Network Layer",
+                "Data Processing Layer",
+                "Application Layer"
+            ],
+            qKey: "q_10"
+        },
+        {
+            q: "โพรโทคอลการสื่อสารในชั้น Application Layer ชนิดใด ที่นิยมใช้รูปแบบ Publish/Subscribe มีขนาดส่วนหัว (Header) เพียง 2 ไบต์ เหมาะสำหรับอุปกรณ์ IoT?",
+            c: [
+                "HTTP",
+                "MQTT",
+                "FTP",
+                "SMTP"
+            ],
+            qKey: "q_11"
+        },
+        {
+            q: "อุปกรณ์ในกลุ่ม Actuators มีบทบาทหน้าที่แตกต่างจาก Sensors อย่างไรในระบบ IoT?",
+            c: [
+                "Actuators ใช้ในการวัดค่าอุณหภูมิ ส่วน Sensors ใช้ขับเคลื่อนมอเตอร์",
+                "Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง",
+                "Actuators ใช้จัดเก็บบันทึกข้อมูลลงในฐานข้อมูลเท่านั้น",
+                "มีความแตกต่างกัน ทำหน้าที่เหมือนกันทุกประการ"
+            ],
+            qKey: "q_12"
+        },
+        {
+            q: "ไมโครคอนโทรลเลอร์รุ่น ESP32 มีคุณสมบัติเด่นที่เหนือกว่าบอร์ดรุ่นเก่าอย่าง ESP8266 ในเรื่องใด?",
+            c: [
+                "รองรับการเชื่อมต่อสัญญาณดาวเทียมในตัว",
+                "มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic & BLE) ในชิปเดียว",
+                "ไม่จำเป็นต้องใช้พลังงานไฟฟ้าในการทำงาน",
+                "ใช้การประมวลผลภาษาเบสิกเพียงอย่างเดียว"
+            ],
+            qKey: "q_13"
+        },
+        {
+            q: "บอร์ด Raspberry Pi จัดเป็นอุปกรณ์คอมพิวเตอร์ประเภทใดในระบบ IoT?",
+            c: [
+                "Microcontroller Board สถาปัตยกรรม 8-bit",
+                "Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์",
+                "Passive RFID Tag",
+                "Analog Sensor Module"
+            ],
+            qKey: "q_14"
+        }
+    ];
+
+    // ฟังก์ชันช่วยสุ่มเรียงลำดับอาร์เรย์ (Fisher-Yates Shuffle)
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    // ทำการสุ่มคำถาม และสุ่มตัวเลือก เพื่อป้องกันการจำตำแหน่ง
+    const container = document.getElementById('questionsContainer');
+    const shuffledQuestions = shuffle([...quizData]);
+
+    shuffledQuestions.forEach((item, index) => {
+        const block = document.createElement('div');
+        block.className = 'question-block';
+
+        // หัวข้อโจทย์ข้อสอบ (ไม่แสดงหมายเลขข้อ เพื่อความปลอดภัย)
+        const title = document.createElement('div');
+        title.className = 'question-title';
+        title.innerText = item.q;
+        block.appendChild(title);
+
+        // ตัวเลือกของข้อสอบ
+        const shuffledChoices = shuffle([...item.c]);
+        shuffledChoices.forEach((choice) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option-item';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = item.qKey;
+            radio.value = choice;
+            radio.id = `${item.qKey}_${choice.replace(/\s+/g, '_').slice(0, 30)}`;
+
+            const label = document.createElement('label');
+            label.htmlFor = radio.id;
+            label.innerText = choice;
+
+            optDiv.appendChild(radio);
+            optDiv.appendChild(label);
+            block.appendChild(optDiv);
+        });
+
+        container.appendChild(block);
+    });
+
+    // =========================================================================
+    // ⚙️ การตั้งค่าหลักของแบบทดสอบ (Configuration - รองรับ Pre-Test และ Post-Test)
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const EXAM_MODE = (urlParams.get('mode') || 'pre').toLowerCase() === 'post' ? 'post' : 'pre';
+    const EXAM_MODE_LABEL = EXAM_MODE === 'pre' ? 'ก่อนเรียน (Pre-Test)' : 'หลังเรียน (Post-Test)';
+    const CURRENT_EXAM_KEY = 'exam_iot_system';
+    const EXAM_DURATION_MINUTES = 15; // 15 ข้อ ให้เวลา 15 นาที
+    const TIMER_STORAGE_KEY = 'exam_timer_start_' + CURRENT_EXAM_KEY + '_' + EXAM_MODE;
+    const SUBMITTED_STORAGE_KEY = 'exam_submitted_' + CURRENT_EXAM_KEY + '_' + EXAM_MODE;
+    const TEACHER_PIN = "1234"; // รหัสผ่านสำหรับครูผู้สอน
+
+    let examTimerInterval = null;
+    let examTimeRemainingSeconds = EXAM_DURATION_MINUTES * 60;
+
+    // ปรับแต่ง UI ตามรอบการสอบ (ก่อนเรียน vs หลังเรียน)
+    function setupModeUI() {
+        const banner = document.getElementById('modeBanner');
+        const badge = document.getElementById('modeBadge');
+        const sub = document.getElementById('modeSubtitle');
+        const btnPre = document.getElementById('switchPreBtn');
+        const btnPost = document.getElementById('switchPostBtn');
+        const mainTitle = document.getElementById('examMainTitle');
+
+        if (!banner) return;
+        if (EXAM_MODE === 'post') {
+            banner.className = 'mode-banner post-mode';
+            if (badge) badge.innerText = '🎯 หลังเรียน (Post-Test)';
+            if (sub) sub.innerText = 'วัดผลสัมฤทธิ์หลังเรียนรู้ เพื่อดูพัฒนาการ';
+            if (btnPost) btnPost.classList.add('active');
+            if (btnPre) btnPre.classList.remove('active');
+            if (mainTitle) mainTitle.innerHTML = `แบบทดสอบหลังเรียน: ระบบ Internet of Things (IoT) <span style="font-size:0.6em; color:#059669; font-weight:normal;">[Post-Test]</span>`;
+            document.title = `แบบทดสอบหลังเรียน: ระบบ Internet of Things (IoT)`;
+        } else {
+            banner.className = 'mode-banner pre-mode';
+            if (badge) badge.innerText = '📝 ก่อนเรียน (Pre-Test)';
+            if (sub) sub.innerText = 'วัดความรู้พื้นฐานก่อนเข้าสู่บทเรียน (ไม่แสดงเฉลย)';
+            if (btnPre) btnPre.classList.add('active');
+            if (btnPost) btnPost.classList.remove('active');
+            if (mainTitle) mainTitle.innerHTML = `แบบทดสอบก่อนเรียน: ระบบ Internet of Things (IoT) <span style="font-size:0.6em; color:#d97706; font-weight:normal;">[Pre-Test]</span>`;
+            document.title = `แบบทดสอบก่อนเรียน: ระบบ Internet of Things (IoT)`;
+        }
+    }
+
+    // =========================================================================
+    // ⏱️ ระบบตัวนับเวลาถอยหลัง และ Auto-Submit เมื่อหมดเวลา
+    // =========================================================================
+    function initExamTimer() {
+        setupModeUI();
+
+        if (localStorage.getItem(SUBMITTED_STORAGE_KEY) === 'true') {
+            const submitBtn = document.querySelector('.submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = `✅ คุณได้ส่งแบบทดสอบรอบ${EXAM_MODE_LABEL}ไปแล้ว`;
+            }
+            return;
+        }
+
+        let startTime = localStorage.getItem(TIMER_STORAGE_KEY);
+        const now = Date.now();
+        if (!startTime) {
+            startTime = now;
+            localStorage.setItem(TIMER_STORAGE_KEY, startTime);
+        } else {
+            startTime = parseInt(startTime, 10);
+        }
+
+        const totalAllowedSeconds = EXAM_DURATION_MINUTES * 60;
+        const elapsedSeconds = Math.floor((now - startTime) / 1000);
+        examTimeRemainingSeconds = Math.max(0, totalAllowedSeconds - elapsedSeconds);
+
+        createTimerWidget();
+        updateTimerDisplay();
+
+        if (examTimeRemainingSeconds <= 0) {
+            handleTimeExpired();
+            return;
+        }
+
+        examTimerInterval = setInterval(() => {
+            examTimeRemainingSeconds--;
+            updateTimerDisplay();
+
+            if (examTimeRemainingSeconds <= 0) {
+                clearInterval(examTimerInterval);
+                handleTimeExpired();
+            }
+        }, 1000);
+    }
+
+    function createTimerWidget() {
+        if (document.getElementById('examTimerFloatingWidget')) return;
+        const widget = document.createElement('div');
+        widget.id = 'examTimerFloatingWidget';
+        widget.style.cssText = `
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 999;
+            background: rgba(15, 23, 42, 0.95);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.92em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        `;
+        widget.innerHTML = `
+            <span style="font-size: 1.15em;">⏱️</span>
+            <span id="examTimerDisplay" style="letter-spacing: 0.5px;">--:--</span>
+        `;
+        document.body.appendChild(widget);
+    }
+
+    function updateTimerDisplay() {
+        const display = document.getElementById('examTimerDisplay');
+        const widget = document.getElementById('examTimerFloatingWidget');
+        if (!display) return;
+
+        const minutes = Math.floor(examTimeRemainingSeconds / 60);
+        const seconds = examTimeRemainingSeconds % 60;
+        const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        display.innerText = formatted;
+
+        if (examTimeRemainingSeconds <= 60) {
+            display.style.color = '#ef4444';
+            if (widget) widget.style.border = '2px solid #ef4444';
+        } else if (examTimeRemainingSeconds <= 180) {
+            display.style.color = '#f59e0b';
+            if (widget) widget.style.border = '1px solid #f59e0b';
+        } else {
+            display.style.color = '#38bdf8';
+            if (widget) widget.style.border = '1px solid rgba(255, 255, 255, 0.2)';
+        }
+    }
+
+    function handleTimeExpired() {
+        const display = document.getElementById('examTimerDisplay');
+        const widget = document.getElementById('examTimerFloatingWidget');
+        if (display) {
+            display.innerText = 'หมดเวลา!';
+            display.style.color = '#ef4444';
+        }
+        if (widget) {
+            widget.style.border = '2px solid #ef4444';
+            widget.style.background = 'rgba(127, 29, 29, 0.98)';
+        }
+        alert(`⏰ หมดเวลาการทำข้อสอบ (15 นาที)!\nระบบกำลังบันทึกและส่งคำตอบรอบ${EXAM_MODE_LABEL}ที่คุณทำไว้โดยอัตโนมัติ...`);
+        executeSubmit(true);
+    }
+
+    // =========================================================================
+    // 📤 การส่งคำตอบ (ปกติ & Auto-Submit)
+    // =========================================================================
+    function executeSubmit(isAuto) {
+        const idStatusMsg = document.getElementById('idStatusMsg');
+        const studentIdEl = document.getElementById('studentIdInput');
+        const studentRoomEl = document.getElementById('studentRoomInput');
+        const studentNameEl = document.getElementById('studentNameInput');
+        const submitBtn = document.querySelector('.submit-btn');
+
+        if (!isAuto) {
+            if (!studentIdEl.value.trim()) {
+                studentIdEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                studentIdEl.focus();
+                studentIdEl.style.border = '2px solid #ef4444';
+                alert('⚠️ กรุณากรอก "เลขประจำตัว (ID)" ก่อนส่งคำตอบ');
+                return;
+            } else {
+                studentIdEl.style.border = '1px solid #cbd5e1';
+            }
+
+            if (!studentRoomEl.value.trim()) {
+                studentRoomEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                studentRoomEl.focus();
+                studentRoomEl.style.border = '2px solid #ef4444';
+                alert('⚠️ กรุณากรอก "ห้องเรียน / กลุ่ม" ก่อนส่งคำตอบ');
+                return;
+            } else {
+                studentRoomEl.style.border = '1px solid #cbd5e1';
+            }
+
+            if (!studentNameEl.value.trim()) {
+                studentNameEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                studentNameEl.focus();
+                studentNameEl.style.border = '2px solid #ef4444';
+                alert('⚠️ กรุณากรอก "ชื่อ - นามสกุลจริง" ก่อนส่งคำตอบ');
+                return;
+            } else {
+                studentNameEl.style.border = '1px solid #cbd5e1';
+            }
+
+            if (EXAM_MODE === 'post' && sessionStorage.getItem('teacher_bypass_pre') !== 'true') {
+                if (idStatusMsg && idStatusMsg.innerHTML.includes('ยังไม่พบประวัติ')) {
+                    alert('⚠️ ไม่สามารถส่งข้อสอบได้: รหัสนี้ยังไม่ได้ทำแบบทดสอบก่อนเรียน (Pre-Test) กรุณาสลับไปทำรอบก่อนเรียนก่อนครับ');
+                    return;
+                }
+            }
+
+            let firstUnansweredBlock = null;
+            let unansweredCount = 0;
+            for (let i = 0; i < 15; i++) {
+                const checked = document.querySelector(`input[name="q_${i}"]:checked`);
+                const sampleRadio = document.querySelector(`input[name="q_${i}"]`);
+                const block = sampleRadio ? sampleRadio.closest('.question-block') : null;
+                if (!checked) {
+                    unansweredCount++;
+                    if (block) {
+                        block.style.border = '2px solid #ef4444';
+                        block.style.background = '#fff1f2';
+                        if (!firstUnansweredBlock) firstUnansweredBlock = block;
+                    }
+                } else if (block) {
+                    block.style.border = '1px solid #e2e8f0';
+                    block.style.background = '#f8fafc';
+                }
+            }
+
+            if (unansweredCount > 0) {
+                if (firstUnansweredBlock) {
+                    firstUnansweredBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                alert(`⚠️ กรุณาตอบคำถามให้ครบทุกข้อ (ยังเหลืออีก ${unansweredCount} ข้อ)\nระบบได้เลื่อนหน้าจอไปยังข้อที่ยังไม่ได้ตอบและเน้นสีกรอบสีแดงให้แล้วครับ`);
+                return;
+            }
+        }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerText = isAuto ? '⏳ หมดเวลา - กำลังส่งคำตอบอัตโนมัติ...' : '⏳ กำลังส่งคำตอบและตรวจผล...';
+            submitBtn.style.backgroundColor = '#d97706';
+        }
+
+        const formData = {
+            studentId: studentIdEl.value.trim() || (isAuto ? 'หมดเวลา-' + Date.now().toString().slice(-4) : 'ไม่ระบุ ID'),
+            studentRoom: studentRoomEl.value.trim() || (isAuto ? 'ส่งอัตโนมัติ' : 'ไม่ระบุห้อง'),
+            studentName: studentNameEl.value.trim() || (isAuto ? `ผู้สอบ (หมดเวลา 15 นาที ${EXAM_MODE_LABEL})` : 'ไม่ระบุชื่อ'),
+            examType: CURRENT_EXAM_KEY,
+            examMode: EXAM_MODE
+        };
+
+        for (let i = 0; i < 15; i++) {
+            const sel = document.querySelector(`input[name="q_${i}"]:checked`);
+            formData[`q_${i}`] = sel ? sel.value : "ไม่ได้ตอบ";
+        }
+
+        window.onbeforeunload = null;
+        if (examTimerInterval) clearInterval(examTimerInterval);
+
+        function handleSuccess(response) {
+            if (response && response.alreadySubmitted) {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = `❌ เคยส่งรอบ${EXAM_MODE_LABEL}ไปแล้ว`;
+                }
+                alert(response.message || `รหัสนี้เคยส่งข้อสอบรอบ${EXAM_MODE_LABEL}ไปแล้ว`);
+                return;
+            }
+            if (response && response.success) {
+                localStorage.setItem(SUBMITTED_STORAGE_KEY, 'true');
+                if (EXAM_MODE === 'pre') {
+                    alert(`🎉 ส่งแบบทดสอบก่อนเรียน (Pre-Test) เรียบร้อยแล้ว!\n\n` +
+                          `📊 คะแนนก่อนเรียน: ${response.score} / ${response.total} คะแนน\n\n` +
+                          `💡 ข้อสอบรอบก่อนเรียนจะไม่แสดงเฉลย เพื่อเตรียมความพร้อมสำหรับเข้าสู่บทเรียน\n` +
+                          `เมื่อเรียนจบบทเรียนแล้ว อย่าลืมทำ "แบบทดสอบหลังเรียน (Post-Test)" เพื่อวัดพัฒนาการนะครับ`);
+                } else {
+                    let msg = `🎉 ส่งแบบทดสอบหลังเรียน (Post-Test) เรียบร้อยแล้ว!\n\n` +
+                              `🎯 คะแนนหลังเรียน: ${response.score} / ${response.total} คะแนน`;
+                    if (response.preScore !== null && response.preScore !== undefined) {
+                        const diff = response.diffScore;
+                        const diffSign = diff >= 0 ? '+' : '';
+                        msg += `\n\n📈 ผลการเปรียบเทียบพัฒนาการ (Learning Gain):\n` +
+                               `- คะแนนก่อนเรียน (Pre-Test): ${response.preScore} คะแนน\n` +
+                               `- คะแนนหลังเรียน (Post-Test): ${response.score} คะแนน\n` +
+                               `- พัฒนาการ: ${diffSign}${diff} คะแนน (${response.gainPercent}%)\n\n` +
+                               `🌟 ยอดเยี่ยมมากครับ!`;
+                    }
+                    alert(msg);
+                }
+                location.reload();
+            } else {
+                alert("เกิดข้อผิดพลาด: " + ((response && response.message) || 'กรุณาลองใหม่อีกครั้ง'));
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'ส่งคำตอบ';
+                    submitBtn.style.backgroundColor = '#0284c7';
+                }
+            }
+        }
+
+        function handleFailure(err) {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'ส่งคำตอบ';
+                submitBtn.style.backgroundColor = '#0284c7';
+            }
+            alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล: " + (err.message || err));
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run
+                .withSuccessHandler(handleSuccess)
+                .withFailureHandler(handleFailure)
+                .processQuiz(formData);
+        } else {
+            handleSuccess({ success: true, score: 'โหมดทดสอบ' });
+        }
+    }
+
+    // =========================================================================
+    // 🔍 ตรวจสอบรหัสประจำตัวผู้สอบแบบเรียลไทม์ และระบบ Sequential Lock
+    // =========================================================================
+    let isStudentValid = true;
+    const studentIdInput = document.getElementById('studentIdInput');
+    const idStatusMsg = document.getElementById('idStatusMsg');
+    const submitBtn = document.querySelector('.submit-btn');
+
+    if (studentIdInput && idStatusMsg) {
+        studentIdInput.addEventListener('blur', function() {
+            const studentId = this.value.trim();
+            updateWatermark();
+            if (studentId.length >= 3) {
+                idStatusMsg.style.display = 'block';
+                idStatusMsg.style.color = '#0284c7';
+                idStatusMsg.innerText = '🔄 กำลังตรวจสอบรหัสประจำตัว...';
+
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withSuccessHandler(function(response) {
+                            if (response && response.submitted) {
+                                isStudentValid = false;
+                                idStatusMsg.style.color = '#dc3545';
+                                idStatusMsg.innerText = '❌ ' + (response.message || 'รหัสนี้เคยส่งแบบทดสอบรอบนี้ไปแล้ว');
+                                if (submitBtn) submitBtn.disabled = true;
+                            } else if (EXAM_MODE === 'post' && response && response.hasPre === false && sessionStorage.getItem('teacher_bypass_pre') !== 'true') {
+                                isStudentValid = false;
+                                idStatusMsg.style.color = '#dc2626';
+                                idStatusMsg.innerHTML = '<div style="background:#fef2f2; border:1px solid #fecaca; padding:10px 12px; border-radius:8px; margin-top:4px;">' +
+                                    '⚠️ <strong>ยังไม่พบประวัติการทำแบบทดสอบก่อนเรียน (Pre-Test)</strong><br>' +
+                                    '<span style="font-size:0.9em; color:#475569;">คุณต้องทำแบบทดสอบก่อนเรียนก่อน จึงจะสามารถสอบรอบหลังเรียนได้</span><br>' +
+                                    '<a href="?mode=pre" style="display:inline-block; margin-top:8px; background:#d97706; color:white; padding:6px 14px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.9em; box-shadow:0 2px 4px rgba(217,119,6,0.3);">' +
+                                    '👉 คลิกที่นี่เพื่อไปทำแบบทดสอบก่อนเรียน (Pre-Test) ทันที</a>' +
+                                    '</div>';
+                                if (submitBtn) submitBtn.disabled = true;
+                            } else {
+                                isStudentValid = true;
+                                idStatusMsg.style.color = '#16a34a';
+                                idStatusMsg.innerText = '✅ รหัสนี้มีสิทธิ์เข้าสอบ';
+                                if (submitBtn) submitBtn.disabled = false;
+                            }
+                        })
+                        .withFailureHandler(function() {
+                            isStudentValid = true;
+                            idStatusMsg.style.display = 'none';
+                            if (submitBtn) submitBtn.disabled = false;
+                        })
+                        .checkStudentSubmitted(studentId, EXAM_MODE);
+                } else {
+                    idStatusMsg.style.display = 'none';
+                }
+            } else {
+                idStatusMsg.style.display = 'none';
+            }
+        });
+
+        studentIdInput.addEventListener('input', function() {
+            updateWatermark();
+            if (!isStudentValid || idStatusMsg.innerHTML.includes('ยังไม่พบประวัติ')) {
+                isStudentValid = true;
+                idStatusMsg.style.display = 'none';
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
+    const studentNameInput = document.getElementById('studentNameInput');
+    if (studentNameInput) {
+        studentNameInput.addEventListener('input', updateWatermark);
+    }
+
+    const submitBtnEl = document.querySelector('.submit-btn');
+    if (submitBtnEl) {
+        submitBtnEl.addEventListener('click', function(e) {
+            e.preventDefault();
+            executeSubmit(false);
+        });
+    }
+    const formEl = document.getElementById('quizForm');
+    if (formEl) {
+        formEl.addEventListener('submit', function(e) {
+            e.preventDefault();
+            executeSubmit(false);
+        });
+    }
+
+    // =========================================================================
+    // 🔒 ความปลอดภัยสำหรับครูผู้สอน (Teacher PIN Code)
+    // =========================================================================
+    function verifyTeacherAuth() {
+        if (sessionStorage.getItem('teacher_auth') === 'true') return true;
+        const enteredPin = prompt("🔒 กรุณากรอกรหัสผ่านครูผู้สอน (Teacher PIN):");
+        if (!enteredPin) return false;
+        if (enteredPin.trim() === TEACHER_PIN) {
+            sessionStorage.setItem('teacher_auth', 'true');
+            return true;
+        } else {
+            alert("❌ รหัสผ่านไม่ถูกต้อง ไม่อนุญาตให้เข้าถึงส่วนของครูผู้สอน");
+            return false;
+        }
+    }
+
+    function toggleTeacherPanel() {
+        const panel = document.getElementById('teacherPanel');
+        if (!panel) return;
+        const isHidden = panel.style.display === 'none' || panel.style.display === '';
+        if (isHidden) {
+            if (!verifyTeacherAuth()) return;
+        }
+        panel.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) {
+            updateTeacherBypassButtonUI();
+            initTeacherPanel();
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function toggleTeacherPreBypass(btn) {
+        if (!verifyTeacherAuth()) return;
+        const current = sessionStorage.getItem('teacher_bypass_pre') === 'true';
+        if (!current) {
+            sessionStorage.setItem('teacher_bypass_pre', 'true');
+            alert('✅ ปลดล็อกเรียบร้อย: อนุญาตให้ทำข้อสอบหลังเรียนได้โดยไม่ต้องผ่านรอบก่อนเรียน (มีผลในเซสชันนี้)');
+            if (btn) {
+                btn.innerHTML = '<span>🔒 ปิดการยกเว้น (บังคับ Pre-Test ตามเดิม)</span>';
+                btn.style.background = '#64748b';
+            }
+        } else {
+            sessionStorage.removeItem('teacher_bypass_pre');
+            alert('🔒 ปิดการยกเว้นแล้ว: บังคับให้นักเรียนต้องทำรอบก่อนเรียนตามปกติ');
+            if (btn) {
+                btn.innerHTML = '<span>🔓 อนุญาตสอบทันที (ครูกด)</span>';
+                btn.style.background = '#d97706';
+            }
+        }
+        const idInput = document.getElementById('studentIdInput');
+        if (idInput && idInput.value.trim()) {
+            idInput.dispatchEvent(new Event('blur'));
+        }
+    }
+
+    function updateTeacherBypassButtonUI() {
+        const btn = document.getElementById('btnBypassPre');
+        if (!btn) return;
+        if (sessionStorage.getItem('teacher_bypass_pre') === 'true') {
+            btn.innerHTML = '<span>🔒 ปิดการยกเว้น (บังคับ Pre-Test ตามเดิม)</span>';
+            btn.style.background = '#64748b';
+        } else {
+            btn.innerHTML = '<span>🔓 อนุญาตสอบทันที (ครูกด)</span>';
+            btn.style.background = '#d97706';
+        }
+    }
+
+    function resetExamTimerForTest() {
+        if (!verifyTeacherAuth()) return;
+        if (confirm(`คุณต้องการรีเซ็ตตัวจับเวลา 15 นาที และสถานะส่งข้อสอบ (รอบ${EXAM_MODE_LABEL}) สำหรับเครื่องนี้หรือไม่?`)) {
+            localStorage.removeItem(TIMER_STORAGE_KEY);
+            localStorage.removeItem(SUBMITTED_STORAGE_KEY);
+            alert(`✅ รีเซ็ตเวลาสอบรอบ${EXAM_MODE_LABEL}เรียบร้อยแล้ว กำลังโหลดหน้าใหม่...`);
+            location.reload();
+        }
+    }
+
+    function initTeacherPanel() {
+        const savedUrl = localStorage.getItem('teacher_sheet_url_' + CURRENT_EXAM_KEY) || 
+                         localStorage.getItem('teacher_global_sheet_url') || 
+                         (window.EXAM_CONFIG ? window.EXAM_CONFIG.googleSheetUrl : '');
+        const input = document.getElementById('teacherSheetUrl');
+        if (input && savedUrl) {
+            input.value = savedUrl;
+            updateSheetStatusDisplay(savedUrl);
+        }
+    }
+
+    function saveTeacherSheetUrl() {
+        const input = document.getElementById('teacherSheetUrl');
+        const url = input ? input.value.trim() : '';
+        if (!url) {
+            alert('กรุณากรอก URL ของ Google Sheets');
+            return;
+        }
+        localStorage.setItem('teacher_sheet_url_' + CURRENT_EXAM_KEY, url);
+        updateSheetStatusDisplay(url);
+        alert('✅ บันทึกลิงก์ Google Sheets เรียบร้อยแล้ว');
+    }
+
+    function updateSheetStatusDisplay(url) {
+        const idMatch = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+        const badge = document.getElementById('sheetIdBadge');
+        const extLink = document.getElementById('sheetExternalLink');
+        if (idMatch && idMatch[1]) {
+            if (badge) badge.innerText = 'ID: ' + idMatch[1];
+            if (extLink) {
+                extLink.href = url;
+                extLink.style.display = 'inline-block';
+            }
+        } else {
+            if (badge) badge.innerText = 'ไม่พบ Sheet ID ที่ถูกต้อง';
+            if (extLink) extLink.style.display = 'none';
+        }
+    }
+
+    function copyCodeGsWithSheetId() {
+        const url = (document.getElementById('teacherSheetUrl') ? document.getElementById('teacherSheetUrl').value.trim() : '') ||
+                    localStorage.getItem('teacher_sheet_url_' + CURRENT_EXAM_KEY) ||
+                    (window.EXAM_CONFIG ? window.EXAM_CONFIG.googleSheetUrl : '');
+        const idMatch = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+        const sheetId = idMatch ? idMatch[1] : 'ใส่_ID_ของ_GOOGLE_SHEETS_ตรงนี้';
+
+        fetch('Code.gs')
+            .then(res => res.text())
+            .then(code => {
+                const replaced = code.replace(/const SPREADSHEET_ID = "[^"]*";/, `const SPREADSHEET_ID = "${sheetId}";`);
+                navigator.clipboard.writeText(replaced).then(() => {
+                    const alertEl = document.getElementById('copyAlert');
+                    if (alertEl) {
+                        alertEl.style.display = 'block';
+                        alertEl.style.background = '#d1fae5';
+                        alertEl.style.color = '#065f46';
+                        alertEl.innerText = '✅ คัดลอก Code.gs (ที่ใส่ Sheet ID แล้ว) เรียบร้อย!';
+                        setTimeout(() => { alertEl.style.display = 'none'; }, 4000);
+                    }
+                });
+            })
+            .catch(err => alert('ไม่สามารถดึงไฟล์ Code.gs ได้: ' + err.message));
+    }
+
+    function copyIndexHtmlCode() {
+        fetch('index.html')
+            .then(res => res.text())
+            .then(html => {
+                navigator.clipboard.writeText(html).then(() => {
+                    const alertEl = document.getElementById('copyAlert');
+                    if (alertEl) {
+                        alertEl.style.display = 'block';
+                        alertEl.style.background = '#dbeafe';
+                        alertEl.style.color = '#1e40af';
+                        alertEl.innerText = '✅ คัดลอก Index.html เรียบร้อย!';
+                        setTimeout(() => { alertEl.style.display = 'none'; }, 4000);
+                    }
+                });
+            })
+            .catch(err => alert('ไม่สามารถดึงไฟล์ index.html ได้: ' + err.message));
+    }
+
+    // =========================================================================
+    // 🛡️ ระบบป้องกันการทุจริต (Anti-Cheat Sentinel & Forensic Watermark)
+    // =========================================================================
+    let cheatStrikeCount = 0;
+    const MAX_STRIKES = 3;
+
+    function recordSuspiciousActivity(reason) {
+        cheatStrikeCount++;
+        const captureShield = document.getElementById('captureShield');
+        const lockScreen = document.getElementById('lockScreen');
+
+        if (cheatStrikeCount >= MAX_STRIKES) {
+            if (lockScreen) lockScreen.style.display = 'block';
+        } else {
+            if (captureShield) {
+                captureShield.style.display = 'block';
+                setTimeout(() => {
+                    if (cheatStrikeCount < MAX_STRIKES) captureShield.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        const studentId = document.getElementById('studentIdInput').value.trim();
+        const studentName = document.getElementById('studentNameInput').value.trim();
+        const studentRoom = document.getElementById('studentRoomInput').value.trim();
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run.logSuspiciousBehavior({
+                studentId: studentId || 'ไม่ระบุ',
+                studentName: studentName || 'ไม่ระบุ',
+                studentRoom: studentRoom || 'ไม่ระบุ',
+                actionType: reason,
+                count: cheatStrikeCount,
+                examType: CURRENT_EXAM_KEY,
+                examMode: EXAM_MODE
+            });
+        }
+    }
+
+    window.addEventListener('blur', () => {
+        if (cheatStrikeCount < MAX_STRIKES) {
+            const captureShield = document.getElementById('captureShield');
+            if (captureShield) captureShield.style.display = 'block';
+        }
+        recordSuspiciousActivity('สลับหน้าจอ/เปิดแอปอื่น');
+    });
+
+    window.addEventListener('focus', () => {
+        if (cheatStrikeCount < MAX_STRIKES) {
+            const captureShield = document.getElementById('captureShield');
+            if (captureShield) captureShield.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) recordSuspiciousActivity('สลับแท็บ/ย่อหน้าต่าง');
+    });
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        if (e.key === 'PrintScreen' || (e.ctrlKey && e.key === 'p') || (e.metaKey && e.shiftKey) || e.key === 'F12') {
+            e.preventDefault();
+            recordSuspiciousActivity('พยายามจับภาพหน้าจอ/พิมพ์ข้อสอบ/เปิด DevTools');
+        }
+    });
+
+    function updateWatermark() {
+        const overlay = document.getElementById('watermarkOverlay');
+        if (!overlay) return;
+        const idVal = (document.getElementById('studentIdInput') ? document.getElementById('studentIdInput').value.trim() : '');
+        const nameVal = (document.getElementById('studentNameInput') ? document.getElementById('studentNameInput').value.trim() : '');
+        const text = (idVal || nameVal) ? `${idVal} • ${nameVal} • IoT-TATC-THERDSAK` : 'IoT-TATC-THERDSAK';
+        
+        overlay.innerHTML = '';
+        for (let i = 0; i < 36; i++) {
+            const item = document.createElement('div');
+            item.className = 'watermark-item';
+            item.innerText = text;
+            overlay.appendChild(item);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', () => {
+            initExamTimer();
+            updateWatermark();
+        });
+    } else {
+        initExamTimer();
+        updateWatermark();
+    }
+</script>
+</body>
+</html>
