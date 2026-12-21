@@ -2680,10 +2680,23 @@
         })
         .catch(() => {});
 
+    function isCurrentHostLocal() {
+        const hostname = window.location.hostname || '';
+        return !hostname ||
+               hostname === 'localhost' ||
+               hostname === '127.0.0.1' ||
+               hostname.startsWith('192.168.') ||
+               hostname.startsWith('172.') ||
+               hostname.startsWith('10.');
+    }
+
     function openQrModal(moduleKey) {
         const modal = document.getElementById('qrModal');
         const selectWrapper = document.getElementById('qrModuleSelectWrapper');
         const select = document.getElementById('qrModuleSelect');
+
+        // เลือกโหมดเครือข่ายอัตโนมัติให้ตรงกับสภาพแวดล้อมที่เปิดใช้งานอยู่จริง
+        currentQrState.network = isCurrentHostLocal() ? 'lan' : 'online';
 
         if (moduleKey && EXAM_MODULES_DATA[moduleKey]) {
             currentQrState.moduleKey = moduleKey;
@@ -2693,7 +2706,7 @@
             // เปิดจากแถบ Navbar ส่วนกลาง -> แสดง Dropdown ให้ครูเลือกโมดูล
             if (selectWrapper) selectWrapper.style.display = 'block';
             if (select) {
-                currentQrState.moduleKey = select.value || 'exam_wifi';
+                currentQrState.moduleKey = select.value || 'Install_Setting';
             }
         }
 
@@ -2738,23 +2751,21 @@
     }
 
     function getActiveExamUrl() {
-        const mod = EXAM_MODULES_DATA[currentQrState.moduleKey] || EXAM_MODULES_DATA['exam_wifi'];
+        const mod = EXAM_MODULES_DATA[currentQrState.moduleKey] || EXAM_MODULES_DATA['Install_Setting'];
         const modeParam = '?mode=' + currentQrState.mode;
 
         if (currentQrState.network === 'online') {
-            // ลิงก์ออนไลน์ (ตรวจจับโดเมนที่เปิดใช้งานจริง เช่น Netlify หรือ Cloud อื่นๆ อัตโนมัติ)
-            const hostname = window.location.hostname || '';
-            const isLocal = !hostname || 
-                            hostname === 'localhost' || 
-                            hostname === '127.0.0.1' || 
-                            hostname.startsWith('192.168.') || 
-                            hostname.startsWith('172.') || 
-                            hostname.startsWith('10.');
+            // ลิงก์ออนไลน์ (รองรับทั้ง Netlify, GitHub Pages ที่มี subpath เช่น /Exam_IoT/ และโดเมนอื่นอัตโนมัติ)
+            const isLocal = isCurrentHostLocal();
 
             let onlineBase = 'https://exam-iot-allarm-tatc.netlify.app';
             if (!isLocal && window.location.origin && window.location.origin.startsWith('http')) {
-                // ถ้าเปิดอยู่บน Netlify หรือโดเมนออนไลน์อื่น ให้ใช้โดเมนปัจจุบันทันที
-                onlineBase = window.location.origin;
+                let pathDir = window.location.pathname || '/';
+                if (/\.[^\/]+$/.test(pathDir)) {
+                    pathDir = pathDir.replace(/\/[^\/]+$/, '');
+                }
+                pathDir = pathDir.replace(/\/+$/, '');
+                onlineBase = window.location.origin + pathDir;
             }
             return onlineBase.replace(/\/+$/, '') + '/' + mod.path + modeParam;
         } else {
