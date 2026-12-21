@@ -254,7 +254,7 @@ const ALL_ANSWER_KEYS = {
       "q_0": "WebSocket",
       "q_1": "LittleFS",
       "q_2": "GET ส่งคำขอ/รับข้อมูลผ่าน URL ส่วน POST ส่งข้อมูลภายใน Request Body",
-      "q_3": "WebSocket",
+      "q_3": "สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน",
       "q_4": "ESPAsyncWebServer",
       "q_5": "ช่วยให้โค้ดสะอาด เป็นระเบียบ และจัดการทรัพยากรเว็บได้ง่ายขึ้น",
       "q_6": "data",
@@ -263,9 +263,9 @@ const ALL_ANSWER_KEYS = {
       "q_9": "กระจายการเขียนข้อมูลเพื่อยืดอายุการใช้งานของ Flash Memory",
       "q_10": "LittleFS.exists()",
       "q_11": "JSON หรือ URL-encoded",
-      "q_12": "การเลือกใช้อุปกรณ์ที่มี Optical Isolation (Optocoupler) เพื่อแยกวงจรกำลังไฟสูงออกจากไมโครคอนโทรลเลอร์",
+      "q_12": "AsyncTCP.h",
       "q_13": "LittleFS Filesystem Uploader Plugin (.vsix)",
-      "q_14": "วงจรจะเปิด (ตัดกระแสไฟ) ในสถานะปกติ และจะต่อวงจรเมื่อมีสัญญาณสั่งงาน"
+      "q_14": "ws://"
     }
   },
   "exam_mqtt": {
@@ -727,14 +727,13 @@ function setupTTestSheet(optionalSs) {
   sheet.getRange(4, 13).setBackground("#d97706"); // สีส้ม การแปลผล
   
   var units = [
-    { id: "Unit 1", tab: "Unit1_WiFi_ESP32", title: "การใช้งาน Wi-Fi บน ESP32" },
-    { id: "Unit 2", tab: "Unit2_WebSocket_ESP32", title: "ESP32 Web Server & WebSocket" },
-    { id: "Unit 3", tab: "Unit3_DigitalPin_Sensor", title: "Digital Pin, Switch, Relay & DHT Sensor" },
-    { id: "Unit 4", tab: "Unit4_AnalogPin_ADC", title: "Analog Pin, ADC & Sensors" },
-    { id: "Unit 5", tab: "Unit5_IDE_PlatformIO", title: "Arduino IDE & VS Code PlatformIO" },
-    { id: "Unit 6", tab: "Unit6_OLED_LCD_I2C", title: "OLED SSD1306, LCD & I2C Commands" },
-    { id: "Unit 7", tab: "Unit7_WebServer_LittleFS", title: "ESP32 Web Server & LittleFS" },
-    { id: "Unit 8", tab: "Unit8_MQTT_Protocol", title: "หลักการและการใช้งาน MQTT" },
+    { id: "Unit 1", tab: "Unit5_IDE_PlatformIO", title: "Arduino IDE & VS Code PlatformIO" },
+    { id: "Unit 2", tab: "Unit3_DigitalPin_Sensor", title: "Digital Pin, Switch, Relay & DHT Sensor" },
+    { id: "Unit 3", tab: "Unit4_AnalogPin_ADC", title: "Analog Pin, ADC & Sensors" },
+    { id: "Unit 4", tab: "Unit6_OLED_LCD_I2C", title: "OLED SSD1306, LCD & I2C Commands" },
+    { id: "Unit 5", tab: "Unit1_WiFi_ESP32", title: "การใช้งาน Wi-Fi บน ESP32" },
+    { id: "Unit 6", tab: "Unit7_WebServer_LittleFS", title: "ESP32 Web Server, WebSocket & LittleFS" },
+    { id: "Unit 7", tab: "Unit8_MQTT_Protocol", title: "หลักการและการใช้งาน MQTT" },
     { id: "IoT System", tab: "Unit_IoT_System", title: "ระบบ Internet of Things (IoT)" }
   ];
   

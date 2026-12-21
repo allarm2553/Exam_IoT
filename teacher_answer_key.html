@@ -301,7 +301,7 @@
   <div id="pinGate">
     <div class="pin-card">
       <h2>🔒 คู่มือเฉลยสำหรับครูผู้สอน</h2>
-      <p>กรุณากรอกรหัสผ่านครูผู้สอน (Teacher PIN) เพื่อเข้าดูเฉลยข้อสอบทั้ง 9 หน่วย (135 ข้อ)</p>
+      <p>กรุณากรอกรหัสผ่านครูผู้สอน (Teacher PIN) เพื่อเข้าดูเฉลยข้อสอบทั้ง 8 ชุด (120 ข้อ)</p>
       <input type="password" id="pinInput" placeholder="••••" maxlength="10" autofocus>
       <button type="button" onclick="checkPin()">🔓 เข้าสู่คู่มือเฉลย</button>
       <div id="pinError"></div>
@@ -314,19 +314,18 @@
   <!-- Top Toolbar -->
   <header class="toolbar">
     <div class="toolbar-inner">
-      <h1>📖 คู่มือเฉลยแบบทดสอบสำหรับครูผู้สอน (9 หน่วย / 135 ข้อ)</h1>
+      <h1>📖 คู่มือเฉลยแบบทดสอบสำหรับครูผู้สอน (8 ชุด / 120 ข้อ)</h1>
       <div class="toolbar-controls">
         <select id="unitFilter" onchange="filterUnits()">
-          <option value="all">แสดงทุกหน่วย (ทั้งหมด 9 ชุด)</option>
-          <option value="unit-0">1. บทนำ: ระบบ Internet of Things (IoT) (15 ข้อ)</option>
-<option value="unit-1">2. หน่วยที่ 1: การใช้งาน Wi-Fi บน ESP32 (15 ข้อ)</option>
-<option value="unit-2">3. หน่วยที่ 2: ESP32 Web Server &amp; WebSocket (15 ข้อ)</option>
-<option value="unit-3">4. หน่วยที่ 3: Digital Pin, Switch, Relay &amp; DHT Sensor (15 ข้อ)</option>
-<option value="unit-4">5. หน่วยที่ 4: Analog Pin, ADC &amp; Sensors (15 ข้อ)</option>
-<option value="unit-5">6. หน่วยที่ 5: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด (15 ข้อ)</option>
-<option value="unit-6">7. หน่วยที่ 6: OLED SSD1306, LCD &amp; I2C Commands (15 ข้อ)</option>
-<option value="unit-7">8. หน่วยที่ 7: ESP32/ESP8266 Web Server, WebSocket &amp; LittleFS (15 ข้อ)</option>
-<option value="unit-8">9. หน่วยที่ 8: หลักการและการใช้งาน MQTT (15 ข้อ)</option>
+          <option value="all">แสดงทุกหน่วย (ทั้งหมด 8 ชุด)</option>
+          <option value="unit-0">1. หน่วยที่ 1: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด (15 ข้อ)</option>
+<option value="unit-1">2. หน่วยที่ 2: Digital Pin, Switch, Relay &amp; DHT Sensor (15 ข้อ)</option>
+<option value="unit-2">3. หน่วยที่ 3: Analog Pin, ADC &amp; Sensors (15 ข้อ)</option>
+<option value="unit-3">4. หน่วยที่ 4: OLED SSD1306, LCD &amp; I2C Commands (15 ข้อ)</option>
+<option value="unit-4">5. หน่วยที่ 5: การใช้งาน Wi-Fi บน ESP32 (15 ข้อ)</option>
+<option value="unit-5">6. หน่วยที่ 6: ESP32/ESP8266 Web Server, WebSocket &amp; LittleFS (15 ข้อ)</option>
+<option value="unit-6">7. หน่วยที่ 7: หลักการและการใช้งาน MQTT (15 ข้อ)</option>
+<option value="unit-7">8. บทนำ/เสริม: ระบบ Internet of Things (IoT) (15 ข้อ)</option>
         </select>
         <input type="text" id="searchBox" placeholder="🔍 ค้นหาโจทย์หรือคำตอบ..." oninput="filterSearch()">
         <button type="button" class="btn btn-outline" id="toggleAnswersOnlyBtn" onclick="toggleAnswersOnly()">👁️ ดูเฉพาะเฉลย</button>
@@ -344,952 +343,7 @@
     <section class="unit-section" id="unit-0" data-unit="unit-0">
       <div class="unit-header">
         <div>
-          <h2>1. บทนำ: ระบบ Internet of Things (IoT)</h2>
-          <div class="unit-meta">โฟลเดอร์: <code>exam_iot_system/</code> • แท็บ Sheet: <code>Unit_IoT_System</code> • 15 ข้อ (15 คะแนน)</div>
-        </div>
-      </div>
-
-      <details class="summary-details" open>
-        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
-        <table class="summary-table">
-          <thead>
-            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
-          </thead>
-          <tbody>
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">1</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
-      <td style="font-weight:600; color:#065f46;">✅ Kevin Ashton</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">2</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
-      <td style="font-weight:600; color:#065f46;">✅ RFID (Radio Frequency Identification)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">3</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
-      <td style="font-weight:600; color:#065f46;">✅ เทคโนโลยี 5G</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">4</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
-      <td style="font-weight:600; color:#065f46;">✅ การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">5</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
-      <td style="font-weight:600; color:#065f46;">✅ การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">6</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
-      <td style="font-weight:600; color:#065f46;">✅ เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">7</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
-      <td style="font-weight:600; color:#065f46;">✅ เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">8</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
-      <td style="font-weight:600; color:#065f46;">✅ Data Processing / Cloud Layer (การประมวลผลข้อมูล)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">9</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
-      <td style="font-weight:600; color:#065f46;">✅ ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">10</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
-      <td style="font-weight:600; color:#065f46;">✅ ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">11</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
-      <td style="font-weight:600; color:#065f46;">✅ Application Layer</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">12</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
-      <td style="font-weight:600; color:#065f46;">✅ MQTT</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">13</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
-      <td style="font-weight:600; color:#065f46;">✅ Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">14</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
-      <td style="font-weight:600; color:#065f46;">✅ มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic &amp; BLE) ในชิปเดียว</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">15</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
-      <td style="font-weight:600; color:#065f46;">✅ Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์</td>
-    </tr>
-  </tbody>
-        </table>
-      </details>
-
-      <div class="questions-list">
-        
-      <div class="q-card" data-search="ผู้ที่ได้รับการยกย่องว่าทำการบัญญัติศัพท์คำว่า &quot;internet of things&quot; (iot) เป็นครั้งแรกคือใคร? john romkey kevin ashton alan turing tim berners-lee">
-        <div class="q-title"><span class="q-num">ข้อ 1</span> ผู้ที่ได้รับการยกย่องว่าทำการบัญญัติศัพท์คำว่า &quot;Internet of Things&quot; (IoT) เป็นครั้งแรกคือใคร? <span class="q-key">q_0</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> John Romkey</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Kevin Ashton <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Alan Turing</li><li class="choice-normal"><span class="choice-label">ง.</span> Tim Berners-Lee</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="เทคโนโลยีใดที่มีบทบาทสำคัญอย่างมากในยุคเริ่มต้นช่วงปลายทศวรรษ 1990 ในการนำมาใช้ติดตามและระบุเอกลักษณ์ของผลิตภัณฑ์? rfid (radio frequency identification) 5g cellular connection cloud computing platform machine learning engine">
-        <div class="q-title"><span class="q-num">ข้อ 2</span> เทคโนโลยีใดที่มีบทบาทสำคัญอย่างมากในยุคเริ่มต้นช่วงปลายทศวรรษ 1990 ในการนำมาใช้ติดตามและระบุเอกลักษณ์ของผลิตภัณฑ์? <span class="q-key">q_1</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> RFID (Radio Frequency Identification) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> 5G Cellular Connection</li><li class="choice-normal"><span class="choice-label">ค.</span> Cloud Computing Platform</li><li class="choice-normal"><span class="choice-label">ง.</span> Machine Learning Engine</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="เทคโนโลยีการเชื่อมต่อเครือข่ายไร้สายในปัจจุบันยุคใดที่เข้ามาช่วยเพิ่มความเร็ว ความน่าเชื่อถือ และรองรับการเชื่อมต่อของอุปกรณ์ iot จำนวนมหาศาลได้อย่างมีประสิทธิภาพ? เครือข่าย 2g เครือข่าย 3g เทคโนโลยี 5g เครือข่าย dial-up">
-        <div class="q-title"><span class="q-num">ข้อ 3</span> เทคโนโลยีการเชื่อมต่อเครือข่ายไร้สายในปัจจุบันยุคใดที่เข้ามาช่วยเพิ่มความเร็ว ความน่าเชื่อถือ และรองรับการเชื่อมต่อของอุปกรณ์ IoT จำนวนมหาศาลได้อย่างมีประสิทธิภาพ? <span class="q-key">q_2</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เครือข่าย 2G</li><li class="choice-normal"><span class="choice-label">ข.</span> เครือข่าย 3G</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> เทคโนโลยี 5G <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> เครือข่าย Dial-up</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อใดให้ความหมายของคำว่า internet of things (iot) ได้ถูกต้องที่สุด? การเชื่อมโยงเครือข่ายคอมพิวเตอร์ตั้งโต๊ะภายในองค์กรเข้าด้วยกัน การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้ การติดตั้งโปรแกรมระบบปฏิบัติการใหม่บนเครื่องสมาร์ทโฟน การส่งอีเมลระหว่างผู้ใช้งานผ่านระบบเซิร์ฟเวอร์กลาง">
-        <div class="q-title"><span class="q-num">ข้อ 4</span> ข้อใดให้ความหมายของคำว่า Internet of Things (IoT) ได้ถูกต้องที่สุด? <span class="q-key">q_3</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> การเชื่อมโยงเครือข่ายคอมพิวเตอร์ตั้งโต๊ะภายในองค์กรเข้าด้วยกัน</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> การติดตั้งโปรแกรมระบบปฏิบัติการใหม่บนเครื่องสมาร์ทโฟน</li><li class="choice-normal"><span class="choice-label">ง.</span> การส่งอีเมลระหว่างผู้ใช้งานผ่านระบบเซิร์ฟเวอร์กลาง</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หลักการทำงานพื้นฐานของระบบ iot ในการสร้างประโยชน์แก่ผู้ใช้งานคือข้อใด? การเก็บบันทึกข้อมูลไว้ในหน่วยความจำของอุปกรณ์โดยไม่ส่งออกนอกพื้นที่ การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ การใช้พลังงานไฟฟ้าจำนวนมากเพื่อขับเคลื่อนระบบให้ทำงานตลอดเวลา การตัดการเชื่อมต่ออินเทอร์เน็ตเพื่อป้องกันข้อมูลรั่วไหล">
-        <div class="q-title"><span class="q-num">ข้อ 5</span> หลักการทำงานพื้นฐานของระบบ IoT ในการสร้างประโยชน์แก่ผู้ใช้งานคือข้อใด? <span class="q-key">q_4</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> การเก็บบันทึกข้อมูลไว้ในหน่วยความจำของอุปกรณ์โดยไม่ส่งออกนอกพื้นที่</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> การใช้พลังงานไฟฟ้าจำนวนมากเพื่อขับเคลื่อนระบบให้ทำงานตลอดเวลา</li><li class="choice-normal"><span class="choice-label">ง.</span> การตัดการเชื่อมต่ออินเทอร์เน็ตเพื่อป้องกันข้อมูลรั่วไหล</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อใดจัดเป็นข้อดีสำคัญหลักของการนำระบบ iot มาประยุกต์ใช้งานในชีวิตประจำวันและอุตสาหกรรม? ลดการพึ่งพาระบบอินเทอร์เน็ตในการทำงาน เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน ขจัดปัญหาความเสี่ยงด้านความปลอดภัยของข้อมูลได้ทั้งหมด ไม่จำเป็นต้องมีการบำรุงรักษาอุปกรณ์ตลอดอายุการใช้งาน">
-        <div class="q-title"><span class="q-num">ข้อ 6</span> ข้อใดจัดเป็นข้อดีสำคัญหลักของการนำระบบ IoT มาประยุกต์ใช้งานในชีวิตประจำวันและอุตสาหกรรม? <span class="q-key">q_5</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ลดการพึ่งพาระบบอินเทอร์เน็ตในการทำงาน</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ขจัดปัญหาความเสี่ยงด้านความปลอดภัยของข้อมูลได้ทั้งหมด</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่จำเป็นต้องมีการบำรุงรักษาอุปกรณ์ตลอดอายุการใช้งาน</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="องค์ประกอบหลัก 4 ส่วนของระบบ iot (4 main components) ประกอบด้วยอะไรบ้าง? จอแสดงผล, แป้นพิมพ์, เมาส์, และตัวประมวลผล เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน สายสัญญาณ, ปลั๊กไฟ, ตัวต้านทาน, และทรานซิสเตอร์ ฐานข้อมูล, เว็บเบราว์เซอร์, ระบบอีเมล, และโซเชียลมีเดีย">
-        <div class="q-title"><span class="q-num">ข้อ 7</span> องค์ประกอบหลัก 4 ส่วนของระบบ IoT (4 Main Components) ประกอบด้วยอะไรบ้าง? <span class="q-key">q_6</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> จอแสดงผล, แป้นพิมพ์, เมาส์, และตัวประมวลผล</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สายสัญญาณ, ปลั๊กไฟ, ตัวต้านทาน, และทรานซิสเตอร์</li><li class="choice-normal"><span class="choice-label">ง.</span> ฐานข้อมูล, เว็บเบราว์เซอร์, ระบบอีเมล, และโซเชียลมีเดีย</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในโครงสร้างองค์ประกอบของ iot ส่วนที่ทำหน้าที่เปรียบเสมือน &quot;สมอง&quot; ในการคัดกรอง วิเคราะห์ และจัดเก็บข้อมูลคือส่วนใด? sensing layer (เซ็นเซอร์) connectivity (ระบบเชื่อมต่อ) data processing / cloud layer (การประมวลผลข้อมูล) end nodes (อุปกรณ์ปลายทาง)">
-        <div class="q-title"><span class="q-num">ข้อ 8</span> ในโครงสร้างองค์ประกอบของ IoT ส่วนที่ทำหน้าที่เปรียบเสมือน &quot;สมอง&quot; ในการคัดกรอง วิเคราะห์ และจัดเก็บข้อมูลคือส่วนใด? <span class="q-key">q_7</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Sensing Layer (เซ็นเซอร์)</li><li class="choice-normal"><span class="choice-label">ข.</span> Connectivity (ระบบเชื่อมต่อ)</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> Data Processing / Cloud Layer (การประมวลผลข้อมูล) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> End Nodes (อุปกรณ์ปลายทาง)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หากระบบ iot มีเซ็นเซอร์ที่แม่นยำสูง แต่ขาดส่วนการเชื่อมต่อ (connectivity) ที่ดี จะส่งผลกระทบอย่างไร? ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า เซ็นเซอร์จะหยุดทำงานและเสียหายทันที แอปพลิเคชันจะสร้างข้อมูลขึ้นมาเองโดยอัตโนมัติ ระบบประมวลผลจะทำงานได้รวดเร็วขึ้นเป็นสองเท่า">
-        <div class="q-title"><span class="q-num">ข้อ 9</span> หากระบบ IoT มีเซ็นเซอร์ที่แม่นยำสูง แต่ขาดส่วนการเชื่อมต่อ (Connectivity) ที่ดี จะส่งผลกระทบอย่างไร? <span class="q-key">q_8</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> เซ็นเซอร์จะหยุดทำงานและเสียหายทันที</li><li class="choice-normal"><span class="choice-label">ค.</span> แอปพลิเคชันจะสร้างข้อมูลขึ้นมาเองโดยอัตโนมัติ</li><li class="choice-normal"><span class="choice-label">ง.</span> ระบบประมวลผลจะทำงานได้รวดเร็วขึ้นเป็นสองเท่า</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="สถาปัตยกรรม iot ในชั้น sensing layer (หรือ perception layer) มีหน้าที่หลักตามข้อใด? แสดงผลลัพธ์ผ่านหน้าจอแดชบอร์ดให้ผู้ใช้มองเห็น ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว ดักจับไวรัสและป้องกันภัยคุกคามทางไซเบอร์ กำหนดเส้นทางแพ็กเก็ตข้อมูลบนอินเทอร์เน็ต">
-        <div class="q-title"><span class="q-num">ข้อ 10</span> สถาปัตยกรรม IoT ในชั้น Sensing Layer (หรือ Perception Layer) มีหน้าที่หลักตามข้อใด? <span class="q-key">q_9</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> แสดงผลลัพธ์ผ่านหน้าจอแดชบอร์ดให้ผู้ใช้มองเห็น</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ดักจับไวรัสและป้องกันภัยคุกคามทางไซเบอร์</li><li class="choice-normal"><span class="choice-label">ง.</span> กำหนดเส้นทางแพ็กเก็ตข้อมูลบนอินเทอร์เน็ต</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ชั้นใดในสถาปัตยกรรม iot 4 ชั้นหลัก ที่ทำหน้าที่เชื่อมโยงผู้ใช้งานและระบบสั่งการเข้ากับข้อมูลที่ประมวลผลแล้ว? sensing layer network layer data processing layer application layer">
-        <div class="q-title"><span class="q-num">ข้อ 11</span> ชั้นใดในสถาปัตยกรรม IoT 4 ชั้นหลัก ที่ทำหน้าที่เชื่อมโยงผู้ใช้งานและระบบสั่งการเข้ากับข้อมูลที่ประมวลผลแล้ว? <span class="q-key">q_10</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Sensing Layer</li><li class="choice-normal"><span class="choice-label">ข.</span> Network Layer</li><li class="choice-normal"><span class="choice-label">ค.</span> Data Processing Layer</li><li class="choice-correct">✅ <span class="choice-label">ง.</span> Application Layer <span class="ans-badge">เฉลย</span></li></ul>
-      </div>
-    
-      <div class="q-card" data-search="โพรโทคอลการสื่อสารในชั้น application layer ชนิดใด ที่นิยมใช้รูปแบบ publish/subscribe มีขนาดส่วนหัว (header) เพียง 2 ไบต์ เหมาะสำหรับอุปกรณ์ iot? http mqtt ftp smtp">
-        <div class="q-title"><span class="q-num">ข้อ 12</span> โพรโทคอลการสื่อสารในชั้น Application Layer ชนิดใด ที่นิยมใช้รูปแบบ Publish/Subscribe มีขนาดส่วนหัว (Header) เพียง 2 ไบต์ เหมาะสำหรับอุปกรณ์ IoT? <span class="q-key">q_11</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> HTTP</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> MQTT <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> FTP</li><li class="choice-normal"><span class="choice-label">ง.</span> SMTP</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="อุปกรณ์ในกลุ่ม actuators มีบทบาทหน้าที่แตกต่างจาก sensors อย่างไรในระบบ iot? actuators ใช้ในการวัดค่าอุณหภูมิ ส่วน sensors ใช้ขับเคลื่อนมอเตอร์ sensors ทำหน้าที่ตรวจจับค่า ส่วน actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง actuators ใช้จัดเก็บบันทึกข้อมูลลงในฐานข้อมูลเท่านั้น ไม่มีความแตกต่างกัน ทำหน้าที่เหมือนกันทุกประการ">
-        <div class="q-title"><span class="q-num">ข้อ 13</span> อุปกรณ์ในกลุ่ม Actuators มีบทบาทหน้าที่แตกต่างจาก Sensors อย่างไรในระบบ IoT? <span class="q-key">q_12</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Actuators ใช้ในการวัดค่าอุณหภูมิ ส่วน Sensors ใช้ขับเคลื่อนมอเตอร์</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Actuators ใช้จัดเก็บบันทึกข้อมูลลงในฐานข้อมูลเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่มีความแตกต่างกัน ทำหน้าที่เหมือนกันทุกประการ</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ไมโครคอนโทรลเลอร์รุ่น esp32 มีคุณสมบัติเด่นที่เหนือกว่าบอร์ดรุ่นเก่าอย่าง esp8266 ในเรื่องใด? รองรับการเชื่อมต่อสัญญาณดาวเทียมในตัว มีหน่วยประมวลผล dual-core และรองรับทั้ง wi-fi และ bluetooth (classic &amp; ble) ในชิปเดียว ไม่จำเป็นต้องใช้พลังงานไฟฟ้าในการทำงาน ใช้การประมวลผลภาษาเบสิกเพียงอย่างเดียว">
-        <div class="q-title"><span class="q-num">ข้อ 14</span> ไมโครคอนโทรลเลอร์รุ่น ESP32 มีคุณสมบัติเด่นที่เหนือกว่าบอร์ดรุ่นเก่าอย่าง ESP8266 ในเรื่องใด? <span class="q-key">q_13</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> รองรับการเชื่อมต่อสัญญาณดาวเทียมในตัว</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic &amp; BLE) ในชิปเดียว <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ไม่จำเป็นต้องใช้พลังงานไฟฟ้าในการทำงาน</li><li class="choice-normal"><span class="choice-label">ง.</span> ใช้การประมวลผลภาษาเบสิกเพียงอย่างเดียว</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="บอร์ด raspberry pi จัดเป็นอุปกรณ์คอมพิวเตอร์ประเภทใดในระบบ iot? microcontroller board สถาปัตยกรรม 8-bit single board computer (sbc) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์ passive rfid tag analog sensor module">
-        <div class="q-title"><span class="q-num">ข้อ 15</span> บอร์ด Raspberry Pi จัดเป็นอุปกรณ์คอมพิวเตอร์ประเภทใดในระบบ IoT? <span class="q-key">q_14</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Microcontroller Board สถาปัตยกรรม 8-bit</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Passive RFID Tag</li><li class="choice-normal"><span class="choice-label">ง.</span> Analog Sensor Module</li></ul>
-      </div>
-    
-      </div>
-    </section>
-  
-
-    <section class="unit-section" id="unit-1" data-unit="unit-1">
-      <div class="unit-header">
-        <div>
-          <h2>2. หน่วยที่ 1: การใช้งาน Wi-Fi บน ESP32</h2>
-          <div class="unit-meta">โฟลเดอร์: <code>exam_wifi/</code> • แท็บ Sheet: <code>Unit1_WiFi_ESP32</code> • 15 ข้อ (15 คะแนน)</div>
-        </div>
-      </div>
-
-      <details class="summary-details" open>
-        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
-        <table class="summary-table">
-          <thead>
-            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
-          </thead>
-          <tbody>
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">1</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
-      <td style="font-weight:600; color:#065f46;">✅ Station (STA)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">2</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
-      <td style="font-weight:600; color:#065f46;">✅ 192.168.4.1</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">3</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
-      <td style="font-weight:600; color:#065f46;">✅ WiFi.begin(ssid, password)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">4</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
-      <td style="font-weight:600; color:#065f46;">✅ ความเข้มของสัญญาณวิทยุที่ได้รับ</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">5</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
-      <td style="font-weight:600; color:#065f46;">✅ -30 dBm</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">6</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
-      <td style="font-weight:600; color:#065f46;">✅ เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">7</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
-      <td style="font-weight:600; color:#065f46;">✅ espressif</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">8</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
-      <td style="font-weight:600; color:#065f46;">✅ WiFi.config()</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">9</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
-      <td style="font-weight:600; color:#065f46;">✅ WL_CONNECTED</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">10</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
-      <td style="font-weight:600; color:#065f46;">✅ ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">11</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
-      <td style="font-weight:600; color:#065f46;">✅ WiFi.reconnect()</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">12</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
-      <td style="font-weight:600; color:#065f46;">✅ ARDUINO_EVENT_WIFI_STA_DISCONNECTED</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">13</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
-      <td style="font-weight:600; color:#065f46;">✅ 8 ตัวอักษร</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">14</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
-      <td style="font-weight:600; color:#065f46;">✅ WiFi.h</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">15</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
-      <td style="font-weight:600; color:#065f46;">✅ อ่านค่า IP Address ที่ได้รับจาก Router</td>
-    </tr>
-  </tbody>
-        </table>
-      </details>
-
-      <div class="questions-list">
-        
-      <div class="q-card" data-search="โหมดการทำงานใดที่ esp32 ทำหน้าที่เป็นเหมือนอุปกรณ์ลูกข่ายเพื่อเชื่อมต่อกับ router? access point (ap) station (sta) web server dual mode">
-        <div class="q-title"><span class="q-num">ข้อ 1</span> โหมดการทำงานใดที่ ESP32 ทำหน้าที่เป็นเหมือนอุปกรณ์ลูกข่ายเพื่อเชื่อมต่อกับ Router? <span class="q-key">q_0</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Access Point (AP)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Station (STA) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Web Server</li><li class="choice-normal"><span class="choice-label">ง.</span> Dual Mode</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="เมื่อตั้งค่า esp32 เป็น access point (ap) โดยปกติจะมี ip address เริ่มต้นคืออะไร? 192.168.1.1 10.0.0.1 192.168.4.1 172.16.0.1">
-        <div class="q-title"><span class="q-num">ข้อ 2</span> เมื่อตั้งค่า ESP32 เป็น Access Point (AP) โดยปกติจะมี IP Address เริ่มต้นคืออะไร? <span class="q-key">q_1</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 192.168.1.1</li><li class="choice-normal"><span class="choice-label">ข.</span> 10.0.0.1</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 192.168.4.1 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 172.16.0.1</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="คำสั่งใดใช้สำหรับการเชื่อมต่อ wi-fi ในโหมด station? wifi.softap(ssid, password) wifi.begin(ssid, password) wifi.connect(ssid, password) wifi.config(ssid, password)">
-        <div class="q-title"><span class="q-num">ข้อ 3</span> คำสั่งใดใช้สำหรับการเชื่อมต่อ Wi-Fi ในโหมด Station? <span class="q-key">q_2</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WiFi.softAP(ssid, password)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> WiFi.begin(ssid, password) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> WiFi.connect(ssid, password)</li><li class="choice-normal"><span class="choice-label">ง.</span> WiFi.config(ssid, password)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="rssi (received signal strength indicator) ใช้สำหรับวัดค่าอะไร? ความเร็วในการรับส่งข้อมูล ความเข้มของสัญญาณวิทยุที่ได้รับ จำนวนอุปกรณ์ที่เชื่อมต่อ ระยะเวลาที่เชื่อมต่อได้">
-        <div class="q-title"><span class="q-num">ข้อ 4</span> RSSI (Received Signal Strength Indicator) ใช้สำหรับวัดค่าอะไร? <span class="q-key">q_3</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ความเร็วในการรับส่งข้อมูล</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ความเข้มของสัญญาณวิทยุที่ได้รับ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> จำนวนอุปกรณ์ที่เชื่อมต่อ</li><li class="choice-normal"><span class="choice-label">ง.</span> ระยะเวลาที่เชื่อมต่อได้</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ค่า rssi ใดต่อไปนี้แสดงถึงสัญญาณ wi-fi ที่มีความแรงมากที่สุด? -30 dbm -50 dbm -70 dbm -90 dbm">
-        <div class="q-title"><span class="q-num">ข้อ 5</span> ค่า RSSI ใดต่อไปนี้แสดงถึงสัญญาณ Wi-Fi ที่มีความแรงมากที่สุด? <span class="q-key">q_4</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> -30 dBm <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> -50 dBm</li><li class="choice-normal"><span class="choice-label">ค.</span> -70 dBm</li><li class="choice-normal"><span class="choice-label">ง.</span> -90 dBm</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="mac address ของ esp32 มีลักษณะเฉพาะอย่างไร? เป็นหมายเลข ip ที่เปลี่ยนไปตาม router เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน เป็นชื่อที่ผู้ใช้ตั้งขึ้นเองได้อิสระ เป็นรหัสผ่านสำหรับเข้าใช้งาน wi-fi">
-        <div class="q-title"><span class="q-num">ข้อ 6</span> MAC Address ของ ESP32 มีลักษณะเฉพาะอย่างไร? <span class="q-key">q_5</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เป็นหมายเลข IP ที่เปลี่ยนไปตาม Router</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เป็นชื่อที่ผู้ใช้ตั้งขึ้นเองได้อิสระ</li><li class="choice-normal"><span class="choice-label">ง.</span> เป็นรหัสผ่านสำหรับเข้าใช้งาน Wi-Fi</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="hostname เริ่มต้นของ esp32 จากโรงงานคือชื่ออะไร? esp32-device arduino-esp32 espressif smart-home-node">
-        <div class="q-title"><span class="q-num">ข้อ 7</span> Hostname เริ่มต้นของ ESP32 จากโรงงานคือชื่ออะไร? <span class="q-key">q_6</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> esp32-device</li><li class="choice-normal"><span class="choice-label">ข.</span> arduino-esp32</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> espressif <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> smart-home-node</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หากต้องการกำหนด ip address คงที่ (static ip) ให้กับ esp32 ต้องใช้คำสั่งใด? wifi.setip() wifi.localip() wifi.config() wifi.softapconfig()">
-        <div class="q-title"><span class="q-num">ข้อ 8</span> หากต้องการกำหนด IP Address คงที่ (Static IP) ให้กับ ESP32 ต้องใช้คำสั่งใด? <span class="q-key">q_7</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WiFi.setIP()</li><li class="choice-normal"><span class="choice-label">ข.</span> WiFi.localIP()</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WiFi.config() <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> WiFi.softAPConfig()</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="สถานะ (status) ใดที่บ่งบอกว่า esp32 เชื่อมต่อกับเครือข่าย wi-fi สำเร็จแล้ว? wl_idle_status wl_disconnected wl_connected wl_connect_failed">
-        <div class="q-title"><span class="q-num">ข้อ 9</span> สถานะ (Status) ใดที่บ่งบอกว่า ESP32 เชื่อมต่อกับเครือข่าย Wi-Fi สำเร็จแล้ว? <span class="q-key">q_8</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WL_IDLE_STATUS</li><li class="choice-normal"><span class="choice-label">ข.</span> WL_DISCONNECTED</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WL_CONNECTED <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> WL_CONNECT_FAILED</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อใดคือข้อดีของการใช้ wi-fi events ในการจัดการการเชื่อมต่อใหม่? ทำให้สัญญาณ wi-fi แรงขึ้น ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา ป้องกันการโดนแฮกข้อมูล ช่วยประหยัดหน่วยความจำ flash">
-        <div class="q-title"><span class="q-num">ข้อ 10</span> ข้อใดคือข้อดีของการใช้ Wi-Fi Events ในการจัดการการเชื่อมต่อใหม่? <span class="q-key">q_9</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ทำให้สัญญาณ Wi-Fi แรงขึ้น</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ป้องกันการโดนแฮกข้อมูล</li><li class="choice-normal"><span class="choice-label">ง.</span> ช่วยประหยัดหน่วยความจำ Flash</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="คำสั่งใดใช้สำหรับพยายามเชื่อมต่อกับ access point เดิมที่เคยเชื่อมต่อไว้ก่อนหน้า? wifi.reconnect() wifi.retry() wifi.begin() wifi.status()">
-        <div class="q-title"><span class="q-num">ข้อ 11</span> คำสั่งใดใช้สำหรับพยายามเชื่อมต่อกับ Access Point เดิมที่เคยเชื่อมต่อไว้ก่อนหน้า? <span class="q-key">q_10</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> WiFi.reconnect() <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> WiFi.retry()</li><li class="choice-normal"><span class="choice-label">ค.</span> WiFi.begin()</li><li class="choice-normal"><span class="choice-label">ง.</span> WiFi.status()</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="event ใดจะเกิดขึ้นเมื่อ esp32 ในโหมด station หลุดจากการเชื่อมต่อกับ router? arduino_event_wifi_sta_connected arduino_event_wifi_sta_got_ip arduino_event_wifi_sta_disconnected arduino_event_wifi_ready">
-        <div class="q-title"><span class="q-num">ข้อ 12</span> Event ใดจะเกิดขึ้นเมื่อ ESP32 ในโหมด Station หลุดจากการเชื่อมต่อกับ Router? <span class="q-key">q_11</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ARDUINO_EVENT_WIFI_STA_CONNECTED</li><li class="choice-normal"><span class="choice-label">ข.</span> ARDUINO_EVENT_WIFI_STA_GOT_IP</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> ARDUINO_EVENT_WIFI_STA_DISCONNECTED <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> ARDUINO_EVENT_WIFI_READY</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในการตั้งค่า access point (soft-ap) รหัสผ่านที่กำหนดต้องมีอย่างน้อยกี่ตัวอักษร? 4 ตัวอักษร 6 ตัวอักษร 8 ตัวอักษร 10 ตัวอักษร">
-        <div class="q-title"><span class="q-num">ข้อ 13</span> ในการตั้งค่า Access Point (soft-AP) รหัสผ่านที่กำหนดต้องมีอย่างน้อยกี่ตัวอักษร? <span class="q-key">q_12</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 4 ตัวอักษร</li><li class="choice-normal"><span class="choice-label">ข.</span> 6 ตัวอักษร</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 8 ตัวอักษร <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 10 ตัวอักษร</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="library พื้นฐานที่จำเป็นต้อง include ทุกครั้งเมื่อต้องการใช้งาน wi-fi บน esp32 คืออะไร? esp8266wifi.h wifi.h wificlient.h esp32wifi.h">
-        <div class="q-title"><span class="q-num">ข้อ 14</span> Library พื้นฐานที่จำเป็นต้อง Include ทุกครั้งเมื่อต้องการใช้งาน Wi-Fi บน ESP32 คืออะไร? <span class="q-key">q_13</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ESP8266WiFi.h</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> WiFi.h <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> WiFiClient.h</li><li class="choice-normal"><span class="choice-label">ง.</span> ESP32WiFi.h</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชัน wifi.localip() ใช้สำหรับทำหน้าที่อะไรในโหมด station? เปลี่ยนหมายเลข ip address อ่านค่า ip address ที่ได้รับจาก router ค้นหาเครือข่าย wi-fi รอบตัว ตรวจสอบความแรงของสัญญาณ">
-        <div class="q-title"><span class="q-num">ข้อ 15</span> ฟังก์ชัน WiFi.localIP() ใช้สำหรับทำหน้าที่อะไรในโหมด Station? <span class="q-key">q_14</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เปลี่ยนหมายเลข IP Address</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> อ่านค่า IP Address ที่ได้รับจาก Router <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ค้นหาเครือข่าย Wi-Fi รอบตัว</li><li class="choice-normal"><span class="choice-label">ง.</span> ตรวจสอบความแรงของสัญญาณ</li></ul>
-      </div>
-    
-      </div>
-    </section>
-  
-
-    <section class="unit-section" id="unit-2" data-unit="unit-2">
-      <div class="unit-header">
-        <div>
-          <h2>3. หน่วยที่ 2: ESP32 Web Server &amp; WebSocket</h2>
-          <div class="unit-meta">โฟลเดอร์: <code>exam_websocket/</code> • แท็บ Sheet: <code>Unit2_WebSocket_ESP32</code> • 15 ข้อ (15 คะแนน)</div>
-        </div>
-      </div>
-
-      <details class="summary-details" open>
-        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
-        <table class="summary-table">
-          <thead>
-            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
-          </thead>
-          <tbody>
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">1</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
-      <td style="font-weight:600; color:#065f46;">✅ เป็นการสื่อสารที่ค้างไว้ตลอดเวลา ทำให้ส่งข้อมูลสวนกันได้สองทาง</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">2</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
-      <td style="font-weight:600; color:#065f46;">✅ WebSocket อัปเดตข้อมูลได้เรียลไทม์โดยไม่ต้องรีเฟรชหน้าจอ</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">3</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
-      <td style="font-weight:600; color:#065f46;">✅ HTTP</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">4</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
-      <td style="font-weight:600; color:#065f46;">✅ ทั้ง Client และ Server รับส่งข้อมูลพร้อมกันได้ทุกเมื่อ</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">5</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
-      <td style="font-weight:600; color:#065f46;">✅ Flash Memory (PROGMEM)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">6</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
-      <td style="font-weight:600; color:#065f46;">✅ AsyncTCP.h</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">7</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
-      <td style="font-weight:600; color:#065f46;">✅ ws://</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">8</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
-      <td style="font-weight:600; color:#065f46;">✅ สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">9</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
-      <td style="font-weight:600; color:#065f46;">✅ ลบ Client ที่ไม่ทำงานแล้วเพื่อคืนทรัพยากร</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">10</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
-      <td style="font-weight:600; color:#065f46;">✅ WS_EVT_CONNECT</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">11</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
-      <td style="font-weight:600; color:#065f46;">✅ &lt;meta http-equiv='refresh' content='1'&gt;</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">12</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
-      <td style="font-weight:600; color:#065f46;">✅ อัปเดตเฉพาะส่วนที่ต้องการโดยไม่ต้องโหลดหน้าใหม่ทั้งหมด</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">13</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
-      <td style="font-weight:600; color:#065f46;">✅ JSON String</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">14</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
-      <td style="font-weight:600; color:#065f46;">✅ 80</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">15</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
-      <td style="font-weight:600; color:#065f46;">✅ การแสดงข้อมูลเซนเซอร์แบบกราฟเรียลไทม์</td>
-    </tr>
-  </tbody>
-        </table>
-      </details>
-
-      <div class="questions-list">
-        
-      <div class="q-card" data-search="ข้อใดอธิบายความหมายของ websocket ได้ถูกต้องที่สุด? เป็นการสื่อสารที่ค้างไว้ตลอดเวลา ทำให้ส่งข้อมูลสวนกันได้สองทาง เป็นการส่งอีเมลผ่าน esp32 เป็นวิธีเชื่อมต่อกับ router เท่านั้น เป็นโปรโตคอลที่ต้องส่ง request ทุกครั้งที่ต้องการข้อมูล">
-        <div class="q-title"><span class="q-num">ข้อ 1</span> ข้อใดอธิบายความหมายของ WebSocket ได้ถูกต้องที่สุด? <span class="q-key">q_0</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> เป็นการสื่อสารที่ค้างไว้ตลอดเวลา ทำให้ส่งข้อมูลสวนกันได้สองทาง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> เป็นการส่งอีเมลผ่าน ESP32</li><li class="choice-normal"><span class="choice-label">ค.</span> เป็นวิธีเชื่อมต่อกับ Router เท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> เป็นโปรโตคอลที่ต้องส่ง Request ทุกครั้งที่ต้องการข้อมูล</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ความแตกต่างหลักในการอัปเดตข้อมูลระหว่าง web server (http) และ websocket คืออะไร? http อัปเดตอัตโนมัติ แต่ websocket ต้องรีเฟรช ทั้งคู่ต้องรีเฟรชหน้าจอเหมือนกัน websocket อัปเดตข้อมูลได้เรียลไทม์โดยไม่ต้องรีเฟรชหน้าจอ http ใช้ทรัพยากรน้อยกว่าในการอัปเดตเรียลไทม์">
-        <div class="q-title"><span class="q-num">ข้อ 2</span> ความแตกต่างหลักในการอัปเดตข้อมูลระหว่าง Web Server (HTTP) และ WebSocket คืออะไร? <span class="q-key">q_1</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> HTTP อัปเดตอัตโนมัติ แต่ WebSocket ต้องรีเฟรช</li><li class="choice-normal"><span class="choice-label">ข.</span> ทั้งคู่ต้องรีเฟรชหน้าจอเหมือนกัน</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WebSocket อัปเดตข้อมูลได้เรียลไทม์โดยไม่ต้องรีเฟรชหน้าจอ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> HTTP ใช้ทรัพยากรน้อยกว่าในการอัปเดตเรียลไทม์</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในการเริ่มต้นการเชื่อมต่อ (handshake) ของ websocket จะเริ่มต้นด้วยโปรโตคอลใด? ftp http mqtt udp">
-        <div class="q-title"><span class="q-num">ข้อ 3</span> ในการเริ่มต้นการเชื่อมต่อ (Handshake) ของ WebSocket จะเริ่มต้นด้วยโปรโตคอลใด? <span class="q-key">q_2</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> FTP</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> HTTP <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> MQTT</li><li class="choice-normal"><span class="choice-label">ง.</span> UDP</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="คำว่า full duplex ใน websocket หมายถึงอะไร? การรับส่งข้อมูลได้ทีละฝั่งสลับกัน การเชื่อมต่อได้สูงสุดเพียง 2 เครื่อง ทั้ง client และ server รับส่งข้อมูลพร้อมกันได้ทุกเมื่อ การส่งข้อมูลด้วยความเร็วสองเท่า">
-        <div class="q-title"><span class="q-num">ข้อ 4</span> คำว่า Full Duplex ใน WebSocket หมายถึงอะไร? <span class="q-key">q_3</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> การรับส่งข้อมูลได้ทีละฝั่งสลับกัน</li><li class="choice-normal"><span class="choice-label">ข.</span> การเชื่อมต่อได้สูงสุดเพียง 2 เครื่อง</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> ทั้ง Client และ Server รับส่งข้อมูลพร้อมกันได้ทุกเมื่อ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> การส่งข้อมูลด้วยความเร็วสองเท่า</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หากต้องการประหยัด sram บน esp32 ควรเก็บไฟล์ html ไว้ที่ใด? eeprom flash memory (progmem) sd card เท่านั้น ram ของเบราว์เซอร์">
-        <div class="q-title"><span class="q-num">ข้อ 5</span> หากต้องการประหยัด SRAM บน ESP32 ควรเก็บไฟล์ HTML ไว้ที่ใด? <span class="q-key">q_4</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> EEPROM</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Flash Memory (PROGMEM) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> SD Card เท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> RAM ของเบราว์เซอร์</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="library ใดที่จำเป็นต้องใช้ร่วมกับ espasyncwebserver เพื่อสร้าง websocket? dallastemperature.h asynctcp.h liquidcrystal_i2c.h onewire.h">
-        <div class="q-title"><span class="q-num">ข้อ 6</span> Library ใดที่จำเป็นต้องใช้ร่วมกับ ESPAsyncWebServer เพื่อสร้าง WebSocket? <span class="q-key">q_5</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> DallasTemperature.h</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> AsyncTCP.h <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> LiquidCrystal_I2C.h</li><li class="choice-normal"><span class="choice-label">ง.</span> OneWire.h</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="url ของ websocket ในฝั่ง client จะขึ้นต้นด้วยอะไร? http:// ftp:// ws:// https://">
-        <div class="q-title"><span class="q-num">ข้อ 7</span> URL ของ WebSocket ในฝั่ง Client จะขึ้นต้นด้วยอะไร? <span class="q-key">q_6</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> http://</li><li class="choice-normal"><span class="choice-label">ข.</span> ftp://</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> ws:// <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> https://</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อใดคือข้อเสียหลักของ http polling? ทำให้ข้อมูลผิดพลาด สร้างภาระ (overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน ใช้ไม่ได้บนมือถือ esp32 จะตัดการทำงานอัตโนมัติ">
-        <div class="q-title"><span class="q-num">ข้อ 8</span> ข้อใดคือข้อเสียหลักของ HTTP Polling? <span class="q-key">q_7</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ทำให้ข้อมูลผิดพลาด</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ใช้ไม่ได้บนมือถือ</li><li class="choice-normal"><span class="choice-label">ง.</span> ESP32 จะตัดการทำงานอัตโนมัติ</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชัน cleanupclients() ใน websocket server มีไว้เพื่ออะไร? ล้างประวัติการเข้าชม ลบ client ที่ไม่ทำงานแล้วเพื่อคืนทรัพยากร ตรวจสอบเซนเซอร์ ล้างหน้าจอ serial monitor">
-        <div class="q-title"><span class="q-num">ข้อ 9</span> ฟังก์ชัน cleanupClients() ใน WebSocket Server มีไว้เพื่ออะไร? <span class="q-key">q_8</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ล้างประวัติการเข้าชม</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ลบ Client ที่ไม่ทำงานแล้วเพื่อคืนทรัพยากร <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ตรวจสอบเซนเซอร์</li><li class="choice-normal"><span class="choice-label">ง.</span> ล้างหน้าจอ Serial Monitor</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="event ใดบนเซิร์ฟเวอร์ที่เกิดขึ้นเมื่อมี client ใหม่เชื่อมต่อ websocket? ws_evt_disconnect ws_evt_data ws_evt_connect ws_evt_error">
-        <div class="q-title"><span class="q-num">ข้อ 10</span> Event ใดบนเซิร์ฟเวอร์ที่เกิดขึ้นเมื่อมี Client ใหม่เชื่อมต่อ WebSocket? <span class="q-key">q_9</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WS_EVT_DISCONNECT</li><li class="choice-normal"><span class="choice-label">ข.</span> WS_EVT_DATA</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WS_EVT_CONNECT <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> WS_EVT_ERROR</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="tag ใดใช้สำหรับรีเฟรชหน้าเว็บ http ทุก 1 วินาที? &lt;meta http-equiv='refresh' content='1'&gt; &lt;title&gt; &lt;style&gt; &lt;script&gt;">
-        <div class="q-title"><span class="q-num">ข้อ 11</span> Tag ใดใช้สำหรับรีเฟรชหน้าเว็บ HTTP ทุก 1 วินาที? <span class="q-key">q_10</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> &lt;meta http-equiv='refresh' content='1'&gt; <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> &lt;title&gt;</li><li class="choice-normal"><span class="choice-label">ค.</span> &lt;style&gt;</li><li class="choice-normal"><span class="choice-label">ง.</span> &lt;script&gt;</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อดีของ ajax คืออะไร? ไม่ต้องต่ออินเทอร์เน็ต อัปเดตเฉพาะส่วนที่ต้องการโดยไม่ต้องโหลดหน้าใหม่ทั้งหมด เพิ่มความแรง wi-fi ทำให้ esp32 ทำงานเร็วขึ้น">
-        <div class="q-title"><span class="q-num">ข้อ 12</span> ข้อดีของ AJAX คืออะไร? <span class="q-key">q_11</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ไม่ต้องต่ออินเทอร์เน็ต</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> อัปเดตเฉพาะส่วนที่ต้องการโดยไม่ต้องโหลดหน้าใหม่ทั้งหมด <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เพิ่มความแรง Wi-Fi</li><li class="choice-normal"><span class="choice-label">ง.</span> ทำให้ ESP32 ทำงานเร็วขึ้น</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="รูปแบบข้อมูลที่นิยมส่งผ่าน websocket สำหรับหลายตัวแปรคือ? plain text json string binary image file">
-        <div class="q-title"><span class="q-num">ข้อ 13</span> รูปแบบข้อมูลที่นิยมส่งผ่าน WebSocket สำหรับหลายตัวแปรคือ? <span class="q-key">q_12</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Plain Text</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> JSON String <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Binary</li><li class="choice-normal"><span class="choice-label">ง.</span> Image File</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="พอร์ตมาตรฐานสำหรับ web server (http) คือพอร์ตใด? 21 80 1883 443">
-        <div class="q-title"><span class="q-num">ข้อ 14</span> พอร์ตมาตรฐานสำหรับ Web Server (HTTP) คือพอร์ตใด? <span class="q-key">q_13</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 21</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> 80 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> 1883</li><li class="choice-normal"><span class="choice-label">ง.</span> 443</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="งานประเภทใดที่ websocket เหมาะสมที่สุด? หน้าตั้งค่าอุปกรณ์ การแสดงข้อมูลเซนเซอร์แบบกราฟเรียลไทม์ หน้าข้อความคู่มือ การเก็บข้อมูลถาวร">
-        <div class="q-title"><span class="q-num">ข้อ 15</span> งานประเภทใดที่ WebSocket เหมาะสมที่สุด? <span class="q-key">q_14</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> หน้าตั้งค่าอุปกรณ์</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> การแสดงข้อมูลเซนเซอร์แบบกราฟเรียลไทม์ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> หน้าข้อความคู่มือ</li><li class="choice-normal"><span class="choice-label">ง.</span> การเก็บข้อมูลถาวร</li></ul>
-      </div>
-    
-      </div>
-    </section>
-  
-
-    <section class="unit-section" id="unit-3" data-unit="unit-3">
-      <div class="unit-header">
-        <div>
-          <h2>4. หน่วยที่ 3: Digital Pin, Switch, Relay &amp; DHT Sensor</h2>
-          <div class="unit-meta">โฟลเดอร์: <code>exam_digitalpin_digitalsensor/</code> • แท็บ Sheet: <code>Unit3_DigitalPin_Sensor</code> • 15 ข้อ (15 คะแนน)</div>
-        </div>
-      </div>
-
-      <details class="summary-details" open>
-        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
-        <table class="summary-table">
-          <thead>
-            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
-          </thead>
-          <tbody>
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">1</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
-      <td style="font-weight:600; color:#065f46;">✅ pinMode(GPIO, OUTPUT);</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">2</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
-      <td style="font-weight:600; color:#065f46;">✅ GPIO 34, 35, 36, 39</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">3</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
-      <td style="font-weight:600; color:#065f46;">✅ เชื่อมต่อกับหน่วยความจำ SPI Flash ภายในชิป</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">4</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
-      <td style="font-weight:600; color:#065f46;">✅ digitalRead(GPIO);</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">5</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
-      <td style="font-weight:600; color:#065f46;">✅ LOW (0V / GND)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">6</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
-      <td style="font-weight:600; color:#065f46;">✅ สถานะ LOW</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">7</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
-      <td style="font-weight:600; color:#065f46;">✅ 10k Ohm (10,000 Ohm)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">8</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
-      <td style="font-weight:600; color:#065f46;">✅ COM, NO, NC</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">9</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
-      <td style="font-weight:600; color:#065f46;">✅ หน้าสัมผัสต่อกัน (ปิดวงจร) กระแสไฟฟ้าไหลผ่านได้</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">10</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
-      <td style="font-weight:600; color:#065f46;">✅ จ่ายไฟเลี้ยงขดลวดแม่เหล็กไฟฟ้าของรีเลย์ (Relay Electromagnet)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">11</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
-      <td style="font-weight:600; color:#065f46;">✅ Optocoupler</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">12</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
-      <td style="font-weight:600; color:#065f46;">✅ DHT22 มีความแม่นยำสูงกว่า และช่วงการวัดกว้างกว่า DHT11</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">13</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
-      <td style="font-weight:600; color:#065f46;">✅ 10k Ohm</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">14</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
-      <td style="font-weight:600; color:#065f46;">✅ dht.readTemperature();</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">15</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
-      <td style="font-weight:600; color:#065f46;">✅ isnan()</td>
-    </tr>
-  </tbody>
-        </table>
-      </details>
-
-      <div class="questions-list">
-        
-      <div class="q-card" data-search="คำสั่งใดที่ใช้สำหรับกำหนดให้พิน gpio ของไมโครคอนโทรลเลอร์ทำหน้าที่เป็นพินส่งสัญญาณส่งออก (digital output)? digitalwrite(gpio, output); pinmode(gpio, output); pinmode(gpio, input); digitalread(gpio, output);">
-        <div class="q-title"><span class="q-num">ข้อ 1</span> คำสั่งใดที่ใช้สำหรับกำหนดให้พิน GPIO ของไมโครคอนโทรลเลอร์ทำหน้าที่เป็นพินส่งสัญญาณส่งออก (Digital Output)? <span class="q-key">q_0</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> digitalWrite(GPIO, OUTPUT);</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> pinMode(GPIO, OUTPUT); <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> pinMode(GPIO, INPUT);</li><li class="choice-normal"><span class="choice-label">ง.</span> digitalRead(GPIO, OUTPUT);</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="พิน gpio กลุ่มใดบนบอร์ด esp32 ที่ทำหน้าที่เป็น input only (รับสัญญาณได้อย่างเดียว ไม่สามารถกำหนดเป็น output ได้)? gpio 0, 2, 4, 5 gpio 6, 7, 8, 9 gpio 12, 13, 14, 15 gpio 34, 35, 36, 39">
-        <div class="q-title"><span class="q-num">ข้อ 2</span> พิน GPIO กลุ่มใดบนบอร์ด ESP32 ที่ทำหน้าที่เป็น Input Only (รับสัญญาณได้อย่างเดียว ไม่สามารถกำหนดเป็น Output ได้)? <span class="q-key">q_1</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> GPIO 0, 2, 4, 5</li><li class="choice-normal"><span class="choice-label">ข.</span> GPIO 6, 7, 8, 9</li><li class="choice-normal"><span class="choice-label">ค.</span> GPIO 12, 13, 14, 15</li><li class="choice-correct">✅ <span class="choice-label">ง.</span> GPIO 34, 35, 36, 39 <span class="ans-badge">เฉลย</span></li></ul>
-      </div>
-    
-      <div class="q-card" data-search="เหตุใดจึงควรหลีกเลี่ยงการนำพิน gpio 6 ถึง gpio 11 บนบอร์ด esp32 มาใช้งานทั่วไป? เป็นพินอนาล็อกความละเอียดสูง เชื่อมต่อกับหน่วยความจำ spi flash ภายในชิป จ่ายแรงดันไฟฟ้าได้เฉพาะ 5v ทำหน้าที่เป็นพินรับสัญญาณอนาล็อกเท่านั้น">
-        <div class="q-title"><span class="q-num">ข้อ 3</span> เหตุใดจึงควรหลีกเลี่ยงการนำพิน GPIO 6 ถึง GPIO 11 บนบอร์ด ESP32 มาใช้งานทั่วไป? <span class="q-key">q_2</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เป็นพินอนาล็อกความละเอียดสูง</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เชื่อมต่อกับหน่วยความจำ SPI Flash ภายในชิป <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> จ่ายแรงดันไฟฟ้าได้เฉพาะ 5V</li><li class="choice-normal"><span class="choice-label">ง.</span> ทำหน้าที่เป็นพินรับสัญญาณอนาล็อกเท่านั้น</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชันใดที่ใช้สำหรับอ่านค่าสถานะดิจิทัล (high/low) จากพินอินพุต? digitalread(gpio); analogread(gpio); digitalwrite(gpio); pinread(gpio);">
-        <div class="q-title"><span class="q-num">ข้อ 4</span> ฟังก์ชันใดที่ใช้สำหรับอ่านค่าสถานะดิจิทัล (HIGH/LOW) จากพินอินพุต? <span class="q-key">q_3</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> digitalRead(GPIO); <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> analogRead(GPIO);</li><li class="choice-normal"><span class="choice-label">ค.</span> digitalWrite(GPIO);</li><li class="choice-normal"><span class="choice-label">ง.</span> pinRead(GPIO);</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในวงจรสวิตช์ปุ่มกดที่มีการต่อตัวต้านทานแบบ pull-down ไว้ เมื่อยังไม่ได้กดปุ่ม พินอินพุตจะอ่านค่าได้สถานะใด? high (3.3v) low (0v / gnd) floating (ไม่แน่นอน) analog">
-        <div class="q-title"><span class="q-num">ข้อ 5</span> ในวงจรสวิตช์ปุ่มกดที่มีการต่อตัวต้านทานแบบ Pull-down ไว้ เมื่อยังไม่ได้กดปุ่ม พินอินพุตจะอ่านค่าได้สถานะใด? <span class="q-key">q_4</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> HIGH (3.3V)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> LOW (0V / GND) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Floating (ไม่แน่นอน)</li><li class="choice-normal"><span class="choice-label">ง.</span> Analog</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หากตั้งค่า pinmode(buttonpin, input_pullup); ในโปรแกรม และต่อสวิตช์ปุ่มกดลง gnd เมื่อกดปุ่ม ค่าที่อ่านได้จาก digitalread() จะเป็นอย่างไร? สถานะ high สถานะ low สถานะ floating ไม่สามารถอ่านค่าได้">
-        <div class="q-title"><span class="q-num">ข้อ 6</span> หากตั้งค่า pinMode(buttonPin, INPUT_PULLUP); ในโปรแกรม และต่อสวิตช์ปุ่มกดลง GND เมื่อกดปุ่ม ค่าที่อ่านได้จาก digitalRead() จะเป็นอย่างไร? <span class="q-key">q_5</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> สถานะ HIGH</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> สถานะ LOW <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สถานะ Floating</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่สามารถอ่านค่าได้</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ขนาดของตัวต้านทานภายนอกที่นิยมนำมาต่อเป็น pull-up หรือ pull-down resistor ร่วมกับสวิตช์ปุ่มกดคือเท่าใด? 10 ohm 330 ohm 10k ohm (10,000 ohm) 1m ohm">
-        <div class="q-title"><span class="q-num">ข้อ 7</span> ขนาดของตัวต้านทานภายนอกที่นิยมนำมาต่อเป็น Pull-up หรือ Pull-down resistor ร่วมกับสวิตช์ปุ่มกดคือเท่าใด? <span class="q-key">q_6</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 10 Ohm</li><li class="choice-normal"><span class="choice-label">ข.</span> 330 Ohm</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 10k Ohm (10,000 Ohm) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 1M Ohm</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ขั้วเชื่อมต่อสำหรับฝั่งไฟฟ้าแรงสูง (mains voltage) บน relay module ประกอบด้วยขั้วใดบ้าง? vcc, gnd, in com, no, nc rx, tx, en adc, dac, pwm">
-        <div class="q-title"><span class="q-num">ข้อ 8</span> ขั้วเชื่อมต่อสำหรับฝั่งไฟฟ้าแรงสูง (Mains Voltage) บน Relay Module ประกอบด้วยขั้วใดบ้าง? <span class="q-key">q_7</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> VCC, GND, IN</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> COM, NO, NC <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> RX, TX, EN</li><li class="choice-normal"><span class="choice-label">ง.</span> ADC, DAC, PWM</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในการต่อใช้งานรีเลย์แบบ normally open (no) หากโมดูลเป็นแบบ active low การส่งสัญญาณ low จากบอร์ดควบคุมจะเกิดผลอย่างไร? หน้าสัมผัสเปิด ตัดกระแสไฟฟ้า หน้าสัมผัสต่อกัน (ปิดวงจร) กระแสไฟฟ้าไหลผ่านได้ เกิดการลัดวงจร รีเลย์หยุดทำงานทันที">
-        <div class="q-title"><span class="q-num">ข้อ 9</span> ในการต่อใช้งานรีเลย์แบบ Normally Open (NO) หากโมดูลเป็นแบบ Active LOW การส่งสัญญาณ LOW จากบอร์ดควบคุมจะเกิดผลอย่างไร? <span class="q-key">q_8</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> หน้าสัมผัสเปิด ตัดกระแสไฟฟ้า</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> หน้าสัมผัสต่อกัน (ปิดวงจร) กระแสไฟฟ้าไหลผ่านได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เกิดการลัดวงจร</li><li class="choice-normal"><span class="choice-label">ง.</span> รีเลย์หยุดทำงานทันที</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="พิน jd-vcc บนโมดูลรีเลย์ทำหน้าที่อะไร? รับสัญญาณอินพุตจากเซนเซอร์ จ่ายไฟเลี้ยงขดลวดแม่เหล็กไฟฟ้าของรีเลย์ (relay electromagnet) จ่ายไฟเลี้ยงตัวต้านทานของสวิตช์ ใช้สำหรับอัปโหลดเฟิร์มแวร์">
-        <div class="q-title"><span class="q-num">ข้อ 10</span> พิน JD-VCC บนโมดูลรีเลย์ทำหน้าที่อะไร? <span class="q-key">q_9</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> รับสัญญาณอินพุตจากเซนเซอร์</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> จ่ายไฟเลี้ยงขดลวดแม่เหล็กไฟฟ้าของรีเลย์ (Relay Electromagnet) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> จ่ายไฟเลี้ยงตัวต้านทานของสวิตช์</li><li class="choice-normal"><span class="choice-label">ง.</span> ใช้สำหรับอัปโหลดเฟิร์มแวร์</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="อุปกรณ์ใดในโมดูลรีเลย์ที่ช่วยทำหน้าที่แยกวงจรไฟฟ้าแรงสูงออกจากวงจรไมโครคอนโทรลเลอร์ด้วยแสง? transistor capacitor optocoupler diode">
-        <div class="q-title"><span class="q-num">ข้อ 11</span> อุปกรณ์ใดในโมดูลรีเลย์ที่ช่วยทำหน้าที่แยกวงจรไฟฟ้าแรงสูงออกจากวงจรไมโครคอนโทรลเลอร์ด้วยแสง? <span class="q-key">q_10</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Transistor</li><li class="choice-normal"><span class="choice-label">ข.</span> Capacitor</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> Optocoupler <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> Diode</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อใดเปรียบเทียบคุณสมบัติระหว่างเซนเซอร์ dht11 และ dht22 ได้ถูกต้อง? dht11 มีความแม่นยำและช่วงการวัดกว้างกว่า dht22 dht22 มีความแม่นยำสูงกว่า และช่วงการวัดกว้างกว่า dht11 ทั้งคู่มีความแม่นยำและช่วงการวัดเท่ากันทุกประการ dht11 อ่านค่าได้ทุก 2 วินาที ส่วน dht22 อ่านค่าได้ทุก 1 วินาที">
-        <div class="q-title"><span class="q-num">ข้อ 12</span> ข้อใดเปรียบเทียบคุณสมบัติระหว่างเซนเซอร์ DHT11 และ DHT22 ได้ถูกต้อง? <span class="q-key">q_11</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> DHT11 มีความแม่นยำและช่วงการวัดกว้างกว่า DHT22</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> DHT22 มีความแม่นยำสูงกว่า และช่วงการวัดกว้างกว่า DHT11 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ทั้งคู่มีความแม่นยำและช่วงการวัดเท่ากันทุกประการ</li><li class="choice-normal"><span class="choice-label">ง.</span> DHT11 อ่านค่าได้ทุก 2 วินาที ส่วน DHT22 อ่านค่าได้ทุก 1 วินาที</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในการต่อเซนเซอร์ dht11/dht22 ควรต่อตัวต้านทาน pull-up ขนาดเท่าใดเข้ากับสายข้อมูล (data pin)? 220 ohm 1k ohm 10k ohm 1m ohm">
-        <div class="q-title"><span class="q-num">ข้อ 13</span> ในการต่อเซนเซอร์ DHT11/DHT22 ควรต่อตัวต้านทาน Pull-up ขนาดเท่าใดเข้ากับสายข้อมูล (Data Pin)? <span class="q-key">q_12</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 220 Ohm</li><li class="choice-normal"><span class="choice-label">ข.</span> 1k Ohm</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 10k Ohm <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 1M Ohm</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชันใดในไลบรารี adafruit dht ที่ใช้สำหรับอ่านค่าอุณหภูมิในหน่วยองศาเซลเซียส? dht.gettemp(); dht.readtemperature(); dht.readhumidity(); dht.getcelsius();">
-        <div class="q-title"><span class="q-num">ข้อ 14</span> ฟังก์ชันใดในไลบรารี Adafruit DHT ที่ใช้สำหรับอ่านค่าอุณหภูมิในหน่วยองศาเซลเซียส? <span class="q-key">q_13</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> dht.getTemp();</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> dht.readTemperature(); <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> dht.readHumidity();</li><li class="choice-normal"><span class="choice-label">ง.</span> dht.getCelsius();</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชันใดที่นิยมนำมาใช้ตรวจสอบว่าการอ่านค่าจากเซนเซอร์ dht ล้มเหลวหรือไม่ (เช่น อ่านค่าไม่ได้ตัวเลข / nan)? isnan() iserror() isnull() checkdht()">
-        <div class="q-title"><span class="q-num">ข้อ 15</span> ฟังก์ชันใดที่นิยมนำมาใช้ตรวจสอบว่าการอ่านค่าจากเซนเซอร์ DHT ล้มเหลวหรือไม่ (เช่น อ่านค่าไม่ได้ตัวเลข / Nan)? <span class="q-key">q_14</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> isnan() <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> isError()</li><li class="choice-normal"><span class="choice-label">ค.</span> isNull()</li><li class="choice-normal"><span class="choice-label">ง.</span> checkDHT()</li></ul>
-      </div>
-    
-      </div>
-    </section>
-  
-
-    <section class="unit-section" id="unit-4" data-unit="unit-4">
-      <div class="unit-header">
-        <div>
-          <h2>5. หน่วยที่ 4: Analog Pin, ADC &amp; Sensors</h2>
-          <div class="unit-meta">โฟลเดอร์: <code>exam_analogpin_analogsensor/</code> • แท็บ Sheet: <code>Unit4_AnalogPin_ADC</code> • 15 ข้อ (15 คะแนน)</div>
-        </div>
-      </div>
-
-      <details class="summary-details" open>
-        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
-        <table class="summary-table">
-          <thead>
-            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
-          </thead>
-          <tbody>
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">1</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
-      <td style="font-weight:600; color:#065f46;">✅ แปลงสัญญาณแรงดันอนาล็อกเป็นค่าตัวเลขดิจิทัลที่ไมโครคอนโทรลเลอร์ประมวลผลได้</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">2</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
-      <td style="font-weight:600; color:#065f46;">✅ 12-bit (อ่านค่าได้ 0 - 4095)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">3</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
-      <td style="font-weight:600; color:#065f46;">✅ 1 พิน (พิน A0) ความละเอียด 10-bit (0 - 1023)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">4</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
-      <td style="font-weight:600; color:#065f46;">✅ analogRead(pin)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">5</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
-      <td style="font-weight:600; color:#065f46;">✅ ไม่สามารถใช้งานอ่านค่า ADCได้ เมื่อมีการเปิดใช้งาน Wi-Fi</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">6</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
-      <td style="font-weight:600; color:#065f46;">✅ เทียบสัดส่วนแปลงค่า val จากช่วง 0-4095 ให้เป็นช่วงเปอร์เซ็นต์ 0-100</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">7</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
-      <td style="font-weight:600; color:#065f46;">✅ map(val, 0, 1023, 0, 100)</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">8</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
-      <td style="font-weight:600; color:#065f46;">✅ เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะลดลง ส่งผลให้แรงดันเอาต์พุตในวงจรแบ่งแรงดันเปลี่ยนแปลง</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">9</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
-      <td style="font-weight:600; color:#065f46;">✅ วัดความต้านทานไฟฟ้า (Resistance) ระหว่างแท่งโลหะผ่านน้ำและแร่ธาตุในดิน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">10</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
-      <td style="font-weight:600; color:#065f46;">✅ เกิดการกัดกร่อนของแท่งโลหะ (Corrosion) จากปฏิกิริยาอิเล็กโทรลิซิสเมื่อมีกระแสไหลผ่าน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">11</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
-      <td style="font-weight:600; color:#065f46;">✅ วงจรและแผ่นอิเล็กโทรดถูกเคลือบฉนวน ไม่สัมผัสเนื้อดินและน้ำโดยตรง จึงทนต่อการกัดกร่อน</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">12</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
-      <td style="font-weight:600; color:#065f46;">✅ ให้ระดับแรงดันไฟฟ้าเปลี่ยนแปลงต่อเนื่องตามระดับความเข้มข้นของก๊าซที่ตรวจจับได้</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">13</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
-      <td style="font-weight:600; color:#065f46;">✅ ค่าแรงดันไฟ/ค่า ADC มักจะลดต่ำลง (หรือเข้าใกล้ 0) เนื่องจากดินมีความต้านทานต่ำลง</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">14</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
-      <td style="font-weight:600; color:#065f46;">✅ Vin = (adcValue / 4095.0) * 3.3</td>
-    </tr>
-  
-    <tr>
-      <td style="text-align:center; font-weight:700; width:56px;">15</td>
-      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
-      <td style="font-weight:600; color:#065f46;">✅ อ่านค่าจาก ADC หลายๆ ครั้งติดต่อกันแล้วนำมาหาค่าเฉลี่ย (Averaging / Oversampling)</td>
-    </tr>
-  </tbody>
-        </table>
-      </details>
-
-      <div class="questions-list">
-        
-      <div class="q-card" data-search="adc (analog-to-digital converter) มีหน้าที่สำคัญอย่างไรในระบบไมโครคอนโทรลเลอร์? แปลงสัญญาณดิจิทัลเป็นสัญญาณอนาล็อกเพื่อขับลำโพง แปลงสัญญาณแรงดันอนาล็อกเป็นค่าตัวเลขดิจิทัลที่ไมโครคอนโทรลเลอร์ประมวลผลได้ เพิ่มแรงดันไฟฟ้าให้กับพินอนาล็อกเพื่อป้องกันสัญญาณรบกวน แปลงสัญญาณกระแสสลับ (ac) ให้เป็นกระแสตรง (dc)">
-        <div class="q-title"><span class="q-num">ข้อ 1</span> ADC (Analog-to-Digital Converter) มีหน้าที่สำคัญอย่างไรในระบบไมโครคอนโทรลเลอร์? <span class="q-key">q_0</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> แปลงสัญญาณดิจิทัลเป็นสัญญาณอนาล็อกเพื่อขับลำโพง</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> แปลงสัญญาณแรงดันอนาล็อกเป็นค่าตัวเลขดิจิทัลที่ไมโครคอนโทรลเลอร์ประมวลผลได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เพิ่มแรงดันไฟฟ้าให้กับพินอนาล็อกเพื่อป้องกันสัญญาณรบกวน</li><li class="choice-normal"><span class="choice-label">ง.</span> แปลงสัญญาณกระแสสลับ (AC) ให้เป็นกระแสตรง (DC)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ค่าความละเอียด (resolution) ของ adc บน esp32 แบบค่าเริ่มต้น (default) คือเท่าใด และอ่านค่าได้ในช่วงใด? 10-bit (อ่านค่าได้ 0 - 1023) 12-bit (อ่านค่าได้ 0 - 4095) 8-bit (อ่านค่าได้ 0 - 255) 16-bit (อ่านค่าได้ 0 - 65535)">
-        <div class="q-title"><span class="q-num">ข้อ 2</span> ค่าความละเอียด (Resolution) ของ ADC บน ESP32 แบบค่าเริ่มต้น (Default) คือเท่าใด และอ่านค่าได้ในช่วงใด? <span class="q-key">q_1</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 10-bit (อ่านค่าได้ 0 - 1023)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> 12-bit (อ่านค่าได้ 0 - 4095) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> 8-bit (อ่านค่าได้ 0 - 255)</li><li class="choice-normal"><span class="choice-label">ง.</span> 16-bit (อ่านค่าได้ 0 - 65535)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="บอร์ดไมโครคอนโทรลเลอร์ esp8266 มีพินสำหรับอ่านสัญญาณอนาล็อก (adc) กี่พิน และมีความละเอียดเท่าใด? 1 พิน (พิน a0) ความละเอียด 10-bit (0 - 1023) 2 พิน (a0, a1) ความละเอียด 12-bit (0 - 4095) 16 พิน ความละเอียด 12-bit (0 - 4095) 8 พิน ความละเอียด 8-bit (0 - 255)">
-        <div class="q-title"><span class="q-num">ข้อ 3</span> บอร์ดไมโครคอนโทรลเลอร์ ESP8266 มีพินสำหรับอ่านสัญญาณอนาล็อก (ADC) กี่พิน และมีความละเอียดเท่าใด? <span class="q-key">q_2</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> 1 พิน (พิน A0) ความละเอียด 10-bit (0 - 1023) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> 2 พิน (A0, A1) ความละเอียด 12-bit (0 - 4095)</li><li class="choice-normal"><span class="choice-label">ค.</span> 16 พิน ความละเอียด 12-bit (0 - 4095)</li><li class="choice-normal"><span class="choice-label">ง.</span> 8 พิน ความละเอียด 8-bit (0 - 255)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชันมาตรฐานใน arduino ide ที่ใช้สำหรับอ่านค่าแรงดันอนาล็อกจากพินที่กำหนดคือฟังก์ชันใด? digitalread(pin) analogwrite(pin, value) analogread(pin) adcread(pin)">
-        <div class="q-title"><span class="q-num">ข้อ 4</span> ฟังก์ชันมาตรฐานใน Arduino IDE ที่ใช้สำหรับอ่านค่าแรงดันอนาล็อกจากพินที่กำหนดคือฟังก์ชันใด? <span class="q-key">q_3</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> digitalRead(pin)</li><li class="choice-normal"><span class="choice-label">ข.</span> analogWrite(pin, value)</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> analogRead(pin) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> adcRead(pin)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อจำกัดสำคัญในการใช้งานพินกลุ่ม adc2 บนบอร์ด esp32 คืออะไร? ไม่สามารถอ่านแรงดันไฟฟ้าเกิน 1.0v ได้ ไม่สามารถใช้งานอ่านค่า adcได้ เมื่อมีการเปิดใช้งาน wi-fi สามารถใช้อ่านค่าได้เฉพาะสัญญาณดิจิทัลเท่านั้น จะทำให้ชิป esp32 รีเซ็ตตัวเองทันทีที่เรียกใช้งาน">
-        <div class="q-title"><span class="q-num">ข้อ 5</span> ข้อจำกัดสำคัญในการใช้งานพินกลุ่ม ADC2 บนบอร์ด ESP32 คืออะไร? <span class="q-key">q_4</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ไม่สามารถอ่านแรงดันไฟฟ้าเกิน 1.0V ได้</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ไม่สามารถใช้งานอ่านค่า ADCได้ เมื่อมีการเปิดใช้งาน Wi-Fi <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สามารถใช้อ่านค่าได้เฉพาะสัญญาณดิจิทัลเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> จะทำให้ชิป ESP32 รีเซ็ตตัวเองทันทีที่เรียกใช้งาน</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ฟังก์ชัน map(val, 0, 4095, 0, 100) มีการทำงานอย่างไร? เทียบสัดส่วนแปลงค่า val จากช่วง 0-4095 ให้เป็นช่วงเปอร์เซ็นต์ 0-100 กรองสัญญาณรบกวนของค่า val ให้คงที่อยู่ที่ 100 กำหนดความเร็วในการอ่านค่าอนาล็อกให้เท่ากับ 100 ms แปลงค่าดิจิทัล 0-100 ให้เป็นแรงดันไฟ 0-4095 mv">
-        <div class="q-title"><span class="q-num">ข้อ 6</span> ฟังก์ชัน map(val, 0, 4095, 0, 100) มีการทำงานอย่างไร? <span class="q-key">q_5</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> เทียบสัดส่วนแปลงค่า val จากช่วง 0-4095 ให้เป็นช่วงเปอร์เซ็นต์ 0-100 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> กรองสัญญาณรบกวนของค่า val ให้คงที่อยู่ที่ 100</li><li class="choice-normal"><span class="choice-label">ค.</span> กำหนดความเร็วในการอ่านค่าอนาล็อกให้เท่ากับ 100 ms</li><li class="choice-normal"><span class="choice-label">ง.</span> แปลงค่าดิจิทัล 0-100 ให้เป็นแรงดันไฟ 0-4095 mV</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หากต้องการแปลงค่า adc 10-bit (0 - 1023) ของ esp8266 ให้เป็นเปอร์เซ็นต์ (0 - 100%) ควรใช้ฟังก์ชัน map() อย่างไร? map(val, 0, 100, 0, 1023) map(val, 0, 1023, 0, 100) map(val, 1023, 0, 100, 0) map(val, 0, 4095, 0, 100)">
-        <div class="q-title"><span class="q-num">ข้อ 7</span> หากต้องการแปลงค่า ADC 10-bit (0 - 1023) ของ ESP8266 ให้เป็นเปอร์เซ็นต์ (0 - 100%) ควรใช้ฟังก์ชัน map() อย่างไร? <span class="q-key">q_6</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> map(val, 0, 100, 0, 1023)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> map(val, 0, 1023, 0, 100) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> map(val, 1023, 0, 100, 0)</li><li class="choice-normal"><span class="choice-label">ง.</span> map(val, 0, 4095, 0, 100)</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ldr sensor (light dependent resistor) มีหลักการทำงานอย่างไรเมื่อความเข้มแสงเปลี่ยนแปลง? เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะสูงขึ้นตาม เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะลดลง ส่งผลให้แรงดันเอาต์พุตในวงจรแบ่งแรงดันเปลี่ยนแปลง สามารถสร้างกระแสไฟฟ้าได้เองตามความเข้มแสงเหมือนโซลาร์เซลล์ สวิตช์ภายในจะตัดการทำงานทันทีเมื่อไม่มีแสง">
-        <div class="q-title"><span class="q-num">ข้อ 8</span> LDR Sensor (Light Dependent Resistor) มีหลักการทำงานอย่างไรเมื่อความเข้มแสงเปลี่ยนแปลง? <span class="q-key">q_7</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะสูงขึ้นตาม</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะลดลง ส่งผลให้แรงดันเอาต์พุตในวงจรแบ่งแรงดันเปลี่ยนแปลง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สามารถสร้างกระแสไฟฟ้าได้เองตามความเข้มแสงเหมือนโซลาร์เซลล์</li><li class="choice-normal"><span class="choice-label">ง.</span> สวิตช์ภายในจะตัดการทำงานทันทีเมื่อไม่มีแสง</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="เซนเซอร์วัดความชื้นในดินชนิด yl-69 / hl-69 (resistive type) วัดความชื้นโดยใช้วิธีใด? วัดการเปลี่ยนแปลงความจุไฟฟ้า (capacitance) ระหว่างแผ่นอิเล็กโทรด วัดความต้านทานไฟฟ้า (resistance) ระหว่างแท่งโลหะผ่านน้ำและแร่ธาตุในดิน วัดการสะท้อนของแสงอินฟราเรดในดิน วัดความถี่เสียงสะท้อนผ่านเนื้อดิน">
-        <div class="q-title"><span class="q-num">ข้อ 9</span> เซนเซอร์วัดความชื้นในดินชนิด YL-69 / HL-69 (Resistive Type) วัดความชื้นโดยใช้วิธีใด? <span class="q-key">q_8</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> วัดการเปลี่ยนแปลงความจุไฟฟ้า (Capacitance) ระหว่างแผ่นอิเล็กโทรด</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> วัดความต้านทานไฟฟ้า (Resistance) ระหว่างแท่งโลหะผ่านน้ำและแร่ธาตุในดิน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> วัดการสะท้อนของแสงอินฟราเรดในดิน</li><li class="choice-normal"><span class="choice-label">ง.</span> วัดความถี่เสียงสะท้อนผ่านเนื้อดิน</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ข้อเสียสำคัญของเซนเซอร์วัดความชื้นในดินชนิด yl-69 (resistive type) เมื่อเปิดใช้งานต่อเนื่องคืออะไร? เกิดการกัดกร่อนของแท่งโลหะ (corrosion) จากปฏิกิริยาอิเล็กโทรลิซิสเมื่อมีกระแสไหลผ่าน ใช้พลังงานสูงมากจนบอร์ดไมโครคอนโทรลเลอร์ตัดการทำงาน อ่านค่าได้เฉพาะเมื่อดินแห้งสนิทเท่านั้น ไม่สามารถส่งสัญญาณออกมาเป็นอนาล็อกได้">
-        <div class="q-title"><span class="q-num">ข้อ 10</span> ข้อเสียสำคัญของเซนเซอร์วัดความชื้นในดินชนิด YL-69 (Resistive Type) เมื่อเปิดใช้งานต่อเนื่องคืออะไร? <span class="q-key">q_9</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> เกิดการกัดกร่อนของแท่งโลหะ (Corrosion) จากปฏิกิริยาอิเล็กโทรลิซิสเมื่อมีกระแสไหลผ่าน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> ใช้พลังงานสูงมากจนบอร์ดไมโครคอนโทรลเลอร์ตัดการทำงาน</li><li class="choice-normal"><span class="choice-label">ค.</span> อ่านค่าได้เฉพาะเมื่อดินแห้งสนิทเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่สามารถส่งสัญญาณออกมาเป็นอนาล็อกได้</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="เซนเซอร์วัดความชื้นในดินแบบ capacitive (capacitive soil moisture sensor) มีจุดเด่นเหนือกว่าแบบ resistive อย่างไร? ราคาถูกกว่าแบบ resistive หลายเท่า วงจรและแผ่นอิเล็กโทรดถูกเคลือบฉนวน ไม่สัมผัสเนื้อดินและน้ำโดยตรง จึงทนต่อการกัดกร่อน ต้องใช้แรงดันไฟเลี้ยงสูงถึง 12v ขึ้นไปเท่านั้น ส่งข้อมูลออกเป็นสัญญาณดิจิทัล bus i2c เท่านั้น">
-        <div class="q-title"><span class="q-num">ข้อ 11</span> เซนเซอร์วัดความชื้นในดินแบบ Capacitive (Capacitive Soil Moisture Sensor) มีจุดเด่นเหนือกว่าแบบ Resistive อย่างไร? <span class="q-key">q_10</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ราคาถูกกว่าแบบ Resistive หลายเท่า</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> วงจรและแผ่นอิเล็กโทรดถูกเคลือบฉนวน ไม่สัมผัสเนื้อดินและน้ำโดยตรง จึงทนต่อการกัดกร่อน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ต้องใช้แรงดันไฟเลี้ยงสูงถึง 12V ขึ้นไปเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ส่งข้อมูลออกเป็นสัญญาณดิจิทัล Bus I2C เท่านั้น</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="gas sensor (เช่น mq-2, mq-135) มักมีพินเอาต์พุต ao (analog output) สัญญาณจากพินนี้มีลักษณะอย่างไร? ให้ระดับแรงดันไฟฟ้าเปลี่ยนแปลงต่อเนื่องตามระดับความเข้มข้นของก๊าซที่ตรวจจับได้ ให้สัญญาณสถานะ high (1) หรือ low (0) เท่านั้น ส่งข้อมูลอนุกรมแบบโปรโตคอล spi ให้ค่าความถี่ของสัญญาณสี่เหลี่ยมเปลี่ยนตามความเข้มข้นก๊าซ">
-        <div class="q-title"><span class="q-num">ข้อ 12</span> GAS Sensor (เช่น MQ-2, MQ-135) มักมีพินเอาต์พุต AO (Analog Output) สัญญาณจากพินนี้มีลักษณะอย่างไร? <span class="q-key">q_11</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> ให้ระดับแรงดันไฟฟ้าเปลี่ยนแปลงต่อเนื่องตามระดับความเข้มข้นของก๊าซที่ตรวจจับได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> ให้สัญญาณสถานะ HIGH (1) หรือ LOW (0) เท่านั้น</li><li class="choice-normal"><span class="choice-label">ค.</span> ส่งข้อมูลอนุกรมแบบโปรโตคอล SPI</li><li class="choice-normal"><span class="choice-label">ง.</span> ให้ค่าความถี่ของสัญญาณสี่เหลี่ยมเปลี่ยนตามความเข้มข้นก๊าซ</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="โดยทั่วไปเมื่อนำเซนเซอร์วัดความชื้นในดินต่อเข้ากับพิน adc ค่าที่อ่านได้จะมีลักษณะอย่างไรเมื่อดินมีความชื้นสูง (ดินเปียก)? ค่าที่อ่านได้จาก adc จะเพิ่มขึ้นจนสูงสุดเสมอ ค่าแรงดันไฟ/ค่า adc มักจะลดต่ำลง (หรือเข้าใกล้ 0) เนื่องจากดินมีความต้านทานต่ำลง ค่า adc จะเปลี่ยนเป็นค่าติดลบ สัญญาณ adc จะหยุดการตอบสนอง">
-        <div class="q-title"><span class="q-num">ข้อ 13</span> โดยทั่วไปเมื่อนำเซนเซอร์วัดความชื้นในดินต่อเข้ากับพิน ADC ค่าที่อ่านได้จะมีลักษณะอย่างไรเมื่อดินมีความชื้นสูง (ดินเปียก)? <span class="q-key">q_12</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ค่าที่อ่านได้จาก ADC จะเพิ่มขึ้นจนสูงสุดเสมอ</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ค่าแรงดันไฟ/ค่า ADC มักจะลดต่ำลง (หรือเข้าใกล้ 0) เนื่องจากดินมีความต้านทานต่ำลง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ค่า ADC จะเปลี่ยนเป็นค่าติดลบ</li><li class="choice-normal"><span class="choice-label">ง.</span> สัญญาณ ADC จะหยุดการตอบสนอง</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="หากต้องการคำนวณแปลงค่าดิจิทัลจาก adc 12-bit (0-4095) ของ esp32 ให้เป็นค่าแรงดันไฟฟ้าจริง (vin) ในหน่วยโวลต์ (แรงดันอ้างอิง 3.3v) สมการใดถูกต้อง? vin = (adcvalue / 4095.0) * 3.3 vin = (adcvalue / 3.3) * 4095.0 vin = (adcvalue / 1023.0) * 5.0 vin = adcvalue * 3.3">
-        <div class="q-title"><span class="q-num">ข้อ 14</span> หากต้องการคำนวณแปลงค่าดิจิทัลจาก ADC 12-bit (0-4095) ของ ESP32 ให้เป็นค่าแรงดันไฟฟ้าจริง (Vin) ในหน่วยโวลต์ (แรงดันอ้างอิง 3.3V) สมการใดถูกต้อง? <span class="q-key">q_13</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> Vin = (adcValue / 4095.0) * 3.3 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> Vin = (adcValue / 3.3) * 4095.0</li><li class="choice-normal"><span class="choice-label">ค.</span> Vin = (adcValue / 1023.0) * 5.0</li><li class="choice-normal"><span class="choice-label">ง.</span> Vin = adcValue * 3.3</li></ul>
-      </div>
-    
-      <div class="q-card" data-search="ในการอ่านค่าอนาล็อกจาก gas sensor หรือ ldr sensor หากพบว่าสัญญาณมีความผันผวนเล็กน้อย (noise) วิธีทางซอฟต์แวร์เบื้องต้นที่ดีที่สุดในการแก้ปัญหาคืออะไร? อ่านค่าจาก adc หลายๆ ครั้งติดต่อกันแล้วนำมาหาค่าเฉลี่ย (averaging / oversampling) เพิ่มแรงดันไฟเลี้ยงให้เซนเซอร์เป็น 2 เท่า ใส่คำสั่ง delay(10000) ทุกครั้งหลังอ่านค่า เปลี่ยนไปใช้ดิจิทัลพินแบบ external interrupt">
-        <div class="q-title"><span class="q-num">ข้อ 15</span> ในการอ่านค่าอนาล็อกจาก GAS Sensor หรือ LDR Sensor หากพบว่าสัญญาณมีความผันผวนเล็กน้อย (Noise) วิธีทางซอฟต์แวร์เบื้องต้นที่ดีที่สุดในการแก้ปัญหาคืออะไร? <span class="q-key">q_14</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> อ่านค่าจาก ADC หลายๆ ครั้งติดต่อกันแล้วนำมาหาค่าเฉลี่ย (Averaging / Oversampling) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> เพิ่มแรงดันไฟเลี้ยงให้เซนเซอร์เป็น 2 เท่า</li><li class="choice-normal"><span class="choice-label">ค.</span> ใส่คำสั่ง delay(10000) ทุกครั้งหลังอ่านค่า</li><li class="choice-normal"><span class="choice-label">ง.</span> เปลี่ยนไปใช้ดิจิทัลพินแบบ External Interrupt</li></ul>
-      </div>
-    
-      </div>
-    </section>
-  
-
-    <section class="unit-section" id="unit-5" data-unit="unit-5">
-      <div class="unit-header">
-        <div>
-          <h2>6. หน่วยที่ 5: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด</h2>
+          <h2>1. หน่วยที่ 1: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด</h2>
           <div class="unit-meta">โฟลเดอร์: <code>Install_Setting/</code> • แท็บ Sheet: <code>Unit5_IDE_PlatformIO</code> • 15 ข้อ (15 คะแนน)</div>
         </div>
       </div>
@@ -1475,10 +529,388 @@
     </section>
   
 
-    <section class="unit-section" id="unit-6" data-unit="unit-6">
+    <section class="unit-section" id="unit-1" data-unit="unit-1">
       <div class="unit-header">
         <div>
-          <h2>7. หน่วยที่ 6: OLED SSD1306, LCD &amp; I2C Commands</h2>
+          <h2>2. หน่วยที่ 2: Digital Pin, Switch, Relay &amp; DHT Sensor</h2>
+          <div class="unit-meta">โฟลเดอร์: <code>exam_digitalpin_digitalsensor/</code> • แท็บ Sheet: <code>Unit3_DigitalPin_Sensor</code> • 15 ข้อ (15 คะแนน)</div>
+        </div>
+      </div>
+
+      <details class="summary-details" open>
+        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
+        <table class="summary-table">
+          <thead>
+            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">1</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
+      <td style="font-weight:600; color:#065f46;">✅ pinMode(GPIO, OUTPUT);</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">2</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
+      <td style="font-weight:600; color:#065f46;">✅ GPIO 34, 35, 36, 39</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">3</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
+      <td style="font-weight:600; color:#065f46;">✅ เชื่อมต่อกับหน่วยความจำ SPI Flash ภายในชิป</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">4</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
+      <td style="font-weight:600; color:#065f46;">✅ digitalRead(GPIO);</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">5</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
+      <td style="font-weight:600; color:#065f46;">✅ LOW (0V / GND)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">6</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
+      <td style="font-weight:600; color:#065f46;">✅ สถานะ LOW</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">7</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
+      <td style="font-weight:600; color:#065f46;">✅ 10k Ohm (10,000 Ohm)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">8</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
+      <td style="font-weight:600; color:#065f46;">✅ COM, NO, NC</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">9</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
+      <td style="font-weight:600; color:#065f46;">✅ หน้าสัมผัสต่อกัน (ปิดวงจร) กระแสไฟฟ้าไหลผ่านได้</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">10</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
+      <td style="font-weight:600; color:#065f46;">✅ จ่ายไฟเลี้ยงขดลวดแม่เหล็กไฟฟ้าของรีเลย์ (Relay Electromagnet)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">11</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
+      <td style="font-weight:600; color:#065f46;">✅ Optocoupler</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">12</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
+      <td style="font-weight:600; color:#065f46;">✅ DHT22 มีความแม่นยำสูงกว่า และช่วงการวัดกว้างกว่า DHT11</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">13</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
+      <td style="font-weight:600; color:#065f46;">✅ 10k Ohm</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">14</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
+      <td style="font-weight:600; color:#065f46;">✅ dht.readTemperature();</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">15</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
+      <td style="font-weight:600; color:#065f46;">✅ isnan()</td>
+    </tr>
+  </tbody>
+        </table>
+      </details>
+
+      <div class="questions-list">
+        
+      <div class="q-card" data-search="คำสั่งใดที่ใช้สำหรับกำหนดให้พิน gpio ของไมโครคอนโทรลเลอร์ทำหน้าที่เป็นพินส่งสัญญาณส่งออก (digital output)? digitalwrite(gpio, output); pinmode(gpio, output); pinmode(gpio, input); digitalread(gpio, output);">
+        <div class="q-title"><span class="q-num">ข้อ 1</span> คำสั่งใดที่ใช้สำหรับกำหนดให้พิน GPIO ของไมโครคอนโทรลเลอร์ทำหน้าที่เป็นพินส่งสัญญาณส่งออก (Digital Output)? <span class="q-key">q_0</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> digitalWrite(GPIO, OUTPUT);</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> pinMode(GPIO, OUTPUT); <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> pinMode(GPIO, INPUT);</li><li class="choice-normal"><span class="choice-label">ง.</span> digitalRead(GPIO, OUTPUT);</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="พิน gpio กลุ่มใดบนบอร์ด esp32 ที่ทำหน้าที่เป็น input only (รับสัญญาณได้อย่างเดียว ไม่สามารถกำหนดเป็น output ได้)? gpio 0, 2, 4, 5 gpio 6, 7, 8, 9 gpio 12, 13, 14, 15 gpio 34, 35, 36, 39">
+        <div class="q-title"><span class="q-num">ข้อ 2</span> พิน GPIO กลุ่มใดบนบอร์ด ESP32 ที่ทำหน้าที่เป็น Input Only (รับสัญญาณได้อย่างเดียว ไม่สามารถกำหนดเป็น Output ได้)? <span class="q-key">q_1</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> GPIO 0, 2, 4, 5</li><li class="choice-normal"><span class="choice-label">ข.</span> GPIO 6, 7, 8, 9</li><li class="choice-normal"><span class="choice-label">ค.</span> GPIO 12, 13, 14, 15</li><li class="choice-correct">✅ <span class="choice-label">ง.</span> GPIO 34, 35, 36, 39 <span class="ans-badge">เฉลย</span></li></ul>
+      </div>
+    
+      <div class="q-card" data-search="เหตุใดจึงควรหลีกเลี่ยงการนำพิน gpio 6 ถึง gpio 11 บนบอร์ด esp32 มาใช้งานทั่วไป? เป็นพินอนาล็อกความละเอียดสูง เชื่อมต่อกับหน่วยความจำ spi flash ภายในชิป จ่ายแรงดันไฟฟ้าได้เฉพาะ 5v ทำหน้าที่เป็นพินรับสัญญาณอนาล็อกเท่านั้น">
+        <div class="q-title"><span class="q-num">ข้อ 3</span> เหตุใดจึงควรหลีกเลี่ยงการนำพิน GPIO 6 ถึง GPIO 11 บนบอร์ด ESP32 มาใช้งานทั่วไป? <span class="q-key">q_2</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เป็นพินอนาล็อกความละเอียดสูง</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เชื่อมต่อกับหน่วยความจำ SPI Flash ภายในชิป <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> จ่ายแรงดันไฟฟ้าได้เฉพาะ 5V</li><li class="choice-normal"><span class="choice-label">ง.</span> ทำหน้าที่เป็นพินรับสัญญาณอนาล็อกเท่านั้น</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ฟังก์ชันใดที่ใช้สำหรับอ่านค่าสถานะดิจิทัล (high/low) จากพินอินพุต? digitalread(gpio); analogread(gpio); digitalwrite(gpio); pinread(gpio);">
+        <div class="q-title"><span class="q-num">ข้อ 4</span> ฟังก์ชันใดที่ใช้สำหรับอ่านค่าสถานะดิจิทัล (HIGH/LOW) จากพินอินพุต? <span class="q-key">q_3</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> digitalRead(GPIO); <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> analogRead(GPIO);</li><li class="choice-normal"><span class="choice-label">ค.</span> digitalWrite(GPIO);</li><li class="choice-normal"><span class="choice-label">ง.</span> pinRead(GPIO);</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ในวงจรสวิตช์ปุ่มกดที่มีการต่อตัวต้านทานแบบ pull-down ไว้ เมื่อยังไม่ได้กดปุ่ม พินอินพุตจะอ่านค่าได้สถานะใด? high (3.3v) low (0v / gnd) floating (ไม่แน่นอน) analog">
+        <div class="q-title"><span class="q-num">ข้อ 5</span> ในวงจรสวิตช์ปุ่มกดที่มีการต่อตัวต้านทานแบบ Pull-down ไว้ เมื่อยังไม่ได้กดปุ่ม พินอินพุตจะอ่านค่าได้สถานะใด? <span class="q-key">q_4</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> HIGH (3.3V)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> LOW (0V / GND) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Floating (ไม่แน่นอน)</li><li class="choice-normal"><span class="choice-label">ง.</span> Analog</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="หากตั้งค่า pinmode(buttonpin, input_pullup); ในโปรแกรม และต่อสวิตช์ปุ่มกดลง gnd เมื่อกดปุ่ม ค่าที่อ่านได้จาก digitalread() จะเป็นอย่างไร? สถานะ high สถานะ low สถานะ floating ไม่สามารถอ่านค่าได้">
+        <div class="q-title"><span class="q-num">ข้อ 6</span> หากตั้งค่า pinMode(buttonPin, INPUT_PULLUP); ในโปรแกรม และต่อสวิตช์ปุ่มกดลง GND เมื่อกดปุ่ม ค่าที่อ่านได้จาก digitalRead() จะเป็นอย่างไร? <span class="q-key">q_5</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> สถานะ HIGH</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> สถานะ LOW <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สถานะ Floating</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่สามารถอ่านค่าได้</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ขนาดของตัวต้านทานภายนอกที่นิยมนำมาต่อเป็น pull-up หรือ pull-down resistor ร่วมกับสวิตช์ปุ่มกดคือเท่าใด? 10 ohm 330 ohm 10k ohm (10,000 ohm) 1m ohm">
+        <div class="q-title"><span class="q-num">ข้อ 7</span> ขนาดของตัวต้านทานภายนอกที่นิยมนำมาต่อเป็น Pull-up หรือ Pull-down resistor ร่วมกับสวิตช์ปุ่มกดคือเท่าใด? <span class="q-key">q_6</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 10 Ohm</li><li class="choice-normal"><span class="choice-label">ข.</span> 330 Ohm</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 10k Ohm (10,000 Ohm) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 1M Ohm</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ขั้วเชื่อมต่อสำหรับฝั่งไฟฟ้าแรงสูง (mains voltage) บน relay module ประกอบด้วยขั้วใดบ้าง? vcc, gnd, in com, no, nc rx, tx, en adc, dac, pwm">
+        <div class="q-title"><span class="q-num">ข้อ 8</span> ขั้วเชื่อมต่อสำหรับฝั่งไฟฟ้าแรงสูง (Mains Voltage) บน Relay Module ประกอบด้วยขั้วใดบ้าง? <span class="q-key">q_7</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> VCC, GND, IN</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> COM, NO, NC <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> RX, TX, EN</li><li class="choice-normal"><span class="choice-label">ง.</span> ADC, DAC, PWM</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ในการต่อใช้งานรีเลย์แบบ normally open (no) หากโมดูลเป็นแบบ active low การส่งสัญญาณ low จากบอร์ดควบคุมจะเกิดผลอย่างไร? หน้าสัมผัสเปิด ตัดกระแสไฟฟ้า หน้าสัมผัสต่อกัน (ปิดวงจร) กระแสไฟฟ้าไหลผ่านได้ เกิดการลัดวงจร รีเลย์หยุดทำงานทันที">
+        <div class="q-title"><span class="q-num">ข้อ 9</span> ในการต่อใช้งานรีเลย์แบบ Normally Open (NO) หากโมดูลเป็นแบบ Active LOW การส่งสัญญาณ LOW จากบอร์ดควบคุมจะเกิดผลอย่างไร? <span class="q-key">q_8</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> หน้าสัมผัสเปิด ตัดกระแสไฟฟ้า</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> หน้าสัมผัสต่อกัน (ปิดวงจร) กระแสไฟฟ้าไหลผ่านได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เกิดการลัดวงจร</li><li class="choice-normal"><span class="choice-label">ง.</span> รีเลย์หยุดทำงานทันที</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="พิน jd-vcc บนโมดูลรีเลย์ทำหน้าที่อะไร? รับสัญญาณอินพุตจากเซนเซอร์ จ่ายไฟเลี้ยงขดลวดแม่เหล็กไฟฟ้าของรีเลย์ (relay electromagnet) จ่ายไฟเลี้ยงตัวต้านทานของสวิตช์ ใช้สำหรับอัปโหลดเฟิร์มแวร์">
+        <div class="q-title"><span class="q-num">ข้อ 10</span> พิน JD-VCC บนโมดูลรีเลย์ทำหน้าที่อะไร? <span class="q-key">q_9</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> รับสัญญาณอินพุตจากเซนเซอร์</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> จ่ายไฟเลี้ยงขดลวดแม่เหล็กไฟฟ้าของรีเลย์ (Relay Electromagnet) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> จ่ายไฟเลี้ยงตัวต้านทานของสวิตช์</li><li class="choice-normal"><span class="choice-label">ง.</span> ใช้สำหรับอัปโหลดเฟิร์มแวร์</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="อุปกรณ์ใดในโมดูลรีเลย์ที่ช่วยทำหน้าที่แยกวงจรไฟฟ้าแรงสูงออกจากวงจรไมโครคอนโทรลเลอร์ด้วยแสง? transistor capacitor optocoupler diode">
+        <div class="q-title"><span class="q-num">ข้อ 11</span> อุปกรณ์ใดในโมดูลรีเลย์ที่ช่วยทำหน้าที่แยกวงจรไฟฟ้าแรงสูงออกจากวงจรไมโครคอนโทรลเลอร์ด้วยแสง? <span class="q-key">q_10</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Transistor</li><li class="choice-normal"><span class="choice-label">ข.</span> Capacitor</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> Optocoupler <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> Diode</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ข้อใดเปรียบเทียบคุณสมบัติระหว่างเซนเซอร์ dht11 และ dht22 ได้ถูกต้อง? dht11 มีความแม่นยำและช่วงการวัดกว้างกว่า dht22 dht22 มีความแม่นยำสูงกว่า และช่วงการวัดกว้างกว่า dht11 ทั้งคู่มีความแม่นยำและช่วงการวัดเท่ากันทุกประการ dht11 อ่านค่าได้ทุก 2 วินาที ส่วน dht22 อ่านค่าได้ทุก 1 วินาที">
+        <div class="q-title"><span class="q-num">ข้อ 12</span> ข้อใดเปรียบเทียบคุณสมบัติระหว่างเซนเซอร์ DHT11 และ DHT22 ได้ถูกต้อง? <span class="q-key">q_11</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> DHT11 มีความแม่นยำและช่วงการวัดกว้างกว่า DHT22</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> DHT22 มีความแม่นยำสูงกว่า และช่วงการวัดกว้างกว่า DHT11 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ทั้งคู่มีความแม่นยำและช่วงการวัดเท่ากันทุกประการ</li><li class="choice-normal"><span class="choice-label">ง.</span> DHT11 อ่านค่าได้ทุก 2 วินาที ส่วน DHT22 อ่านค่าได้ทุก 1 วินาที</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ในการต่อเซนเซอร์ dht11/dht22 ควรต่อตัวต้านทาน pull-up ขนาดเท่าใดเข้ากับสายข้อมูล (data pin)? 220 ohm 1k ohm 10k ohm 1m ohm">
+        <div class="q-title"><span class="q-num">ข้อ 13</span> ในการต่อเซนเซอร์ DHT11/DHT22 ควรต่อตัวต้านทาน Pull-up ขนาดเท่าใดเข้ากับสายข้อมูล (Data Pin)? <span class="q-key">q_12</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 220 Ohm</li><li class="choice-normal"><span class="choice-label">ข.</span> 1k Ohm</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 10k Ohm <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 1M Ohm</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ฟังก์ชันใดในไลบรารี adafruit dht ที่ใช้สำหรับอ่านค่าอุณหภูมิในหน่วยองศาเซลเซียส? dht.gettemp(); dht.readtemperature(); dht.readhumidity(); dht.getcelsius();">
+        <div class="q-title"><span class="q-num">ข้อ 14</span> ฟังก์ชันใดในไลบรารี Adafruit DHT ที่ใช้สำหรับอ่านค่าอุณหภูมิในหน่วยองศาเซลเซียส? <span class="q-key">q_13</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> dht.getTemp();</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> dht.readTemperature(); <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> dht.readHumidity();</li><li class="choice-normal"><span class="choice-label">ง.</span> dht.getCelsius();</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ฟังก์ชันใดที่นิยมนำมาใช้ตรวจสอบว่าการอ่านค่าจากเซนเซอร์ dht ล้มเหลวหรือไม่ (เช่น อ่านค่าไม่ได้ตัวเลข / nan)? isnan() iserror() isnull() checkdht()">
+        <div class="q-title"><span class="q-num">ข้อ 15</span> ฟังก์ชันใดที่นิยมนำมาใช้ตรวจสอบว่าการอ่านค่าจากเซนเซอร์ DHT ล้มเหลวหรือไม่ (เช่น อ่านค่าไม่ได้ตัวเลข / Nan)? <span class="q-key">q_14</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> isnan() <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> isError()</li><li class="choice-normal"><span class="choice-label">ค.</span> isNull()</li><li class="choice-normal"><span class="choice-label">ง.</span> checkDHT()</li></ul>
+      </div>
+    
+      </div>
+    </section>
+  
+
+    <section class="unit-section" id="unit-2" data-unit="unit-2">
+      <div class="unit-header">
+        <div>
+          <h2>3. หน่วยที่ 3: Analog Pin, ADC &amp; Sensors</h2>
+          <div class="unit-meta">โฟลเดอร์: <code>exam_analogpin_analogsensor/</code> • แท็บ Sheet: <code>Unit4_AnalogPin_ADC</code> • 15 ข้อ (15 คะแนน)</div>
+        </div>
+      </div>
+
+      <details class="summary-details" open>
+        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
+        <table class="summary-table">
+          <thead>
+            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">1</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
+      <td style="font-weight:600; color:#065f46;">✅ แปลงสัญญาณแรงดันอนาล็อกเป็นค่าตัวเลขดิจิทัลที่ไมโครคอนโทรลเลอร์ประมวลผลได้</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">2</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
+      <td style="font-weight:600; color:#065f46;">✅ 12-bit (อ่านค่าได้ 0 - 4095)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">3</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
+      <td style="font-weight:600; color:#065f46;">✅ 1 พิน (พิน A0) ความละเอียด 10-bit (0 - 1023)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">4</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
+      <td style="font-weight:600; color:#065f46;">✅ analogRead(pin)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">5</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
+      <td style="font-weight:600; color:#065f46;">✅ ไม่สามารถใช้งานอ่านค่า ADCได้ เมื่อมีการเปิดใช้งาน Wi-Fi</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">6</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
+      <td style="font-weight:600; color:#065f46;">✅ เทียบสัดส่วนแปลงค่า val จากช่วง 0-4095 ให้เป็นช่วงเปอร์เซ็นต์ 0-100</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">7</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
+      <td style="font-weight:600; color:#065f46;">✅ map(val, 0, 1023, 0, 100)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">8</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
+      <td style="font-weight:600; color:#065f46;">✅ เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะลดลง ส่งผลให้แรงดันเอาต์พุตในวงจรแบ่งแรงดันเปลี่ยนแปลง</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">9</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
+      <td style="font-weight:600; color:#065f46;">✅ วัดความต้านทานไฟฟ้า (Resistance) ระหว่างแท่งโลหะผ่านน้ำและแร่ธาตุในดิน</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">10</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
+      <td style="font-weight:600; color:#065f46;">✅ เกิดการกัดกร่อนของแท่งโลหะ (Corrosion) จากปฏิกิริยาอิเล็กโทรลิซิสเมื่อมีกระแสไหลผ่าน</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">11</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
+      <td style="font-weight:600; color:#065f46;">✅ วงจรและแผ่นอิเล็กโทรดถูกเคลือบฉนวน ไม่สัมผัสเนื้อดินและน้ำโดยตรง จึงทนต่อการกัดกร่อน</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">12</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
+      <td style="font-weight:600; color:#065f46;">✅ ให้ระดับแรงดันไฟฟ้าเปลี่ยนแปลงต่อเนื่องตามระดับความเข้มข้นของก๊าซที่ตรวจจับได้</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">13</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
+      <td style="font-weight:600; color:#065f46;">✅ ค่าแรงดันไฟ/ค่า ADC มักจะลดต่ำลง (หรือเข้าใกล้ 0) เนื่องจากดินมีความต้านทานต่ำลง</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">14</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
+      <td style="font-weight:600; color:#065f46;">✅ Vin = (adcValue / 4095.0) * 3.3</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">15</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
+      <td style="font-weight:600; color:#065f46;">✅ อ่านค่าจาก ADC หลายๆ ครั้งติดต่อกันแล้วนำมาหาค่าเฉลี่ย (Averaging / Oversampling)</td>
+    </tr>
+  </tbody>
+        </table>
+      </details>
+
+      <div class="questions-list">
+        
+      <div class="q-card" data-search="adc (analog-to-digital converter) มีหน้าที่สำคัญอย่างไรในระบบไมโครคอนโทรลเลอร์? แปลงสัญญาณดิจิทัลเป็นสัญญาณอนาล็อกเพื่อขับลำโพง แปลงสัญญาณแรงดันอนาล็อกเป็นค่าตัวเลขดิจิทัลที่ไมโครคอนโทรลเลอร์ประมวลผลได้ เพิ่มแรงดันไฟฟ้าให้กับพินอนาล็อกเพื่อป้องกันสัญญาณรบกวน แปลงสัญญาณกระแสสลับ (ac) ให้เป็นกระแสตรง (dc)">
+        <div class="q-title"><span class="q-num">ข้อ 1</span> ADC (Analog-to-Digital Converter) มีหน้าที่สำคัญอย่างไรในระบบไมโครคอนโทรลเลอร์? <span class="q-key">q_0</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> แปลงสัญญาณดิจิทัลเป็นสัญญาณอนาล็อกเพื่อขับลำโพง</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> แปลงสัญญาณแรงดันอนาล็อกเป็นค่าตัวเลขดิจิทัลที่ไมโครคอนโทรลเลอร์ประมวลผลได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เพิ่มแรงดันไฟฟ้าให้กับพินอนาล็อกเพื่อป้องกันสัญญาณรบกวน</li><li class="choice-normal"><span class="choice-label">ง.</span> แปลงสัญญาณกระแสสลับ (AC) ให้เป็นกระแสตรง (DC)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ค่าความละเอียด (resolution) ของ adc บน esp32 แบบค่าเริ่มต้น (default) คือเท่าใด และอ่านค่าได้ในช่วงใด? 10-bit (อ่านค่าได้ 0 - 1023) 12-bit (อ่านค่าได้ 0 - 4095) 8-bit (อ่านค่าได้ 0 - 255) 16-bit (อ่านค่าได้ 0 - 65535)">
+        <div class="q-title"><span class="q-num">ข้อ 2</span> ค่าความละเอียด (Resolution) ของ ADC บน ESP32 แบบค่าเริ่มต้น (Default) คือเท่าใด และอ่านค่าได้ในช่วงใด? <span class="q-key">q_1</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 10-bit (อ่านค่าได้ 0 - 1023)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> 12-bit (อ่านค่าได้ 0 - 4095) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> 8-bit (อ่านค่าได้ 0 - 255)</li><li class="choice-normal"><span class="choice-label">ง.</span> 16-bit (อ่านค่าได้ 0 - 65535)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="บอร์ดไมโครคอนโทรลเลอร์ esp8266 มีพินสำหรับอ่านสัญญาณอนาล็อก (adc) กี่พิน และมีความละเอียดเท่าใด? 1 พิน (พิน a0) ความละเอียด 10-bit (0 - 1023) 2 พิน (a0, a1) ความละเอียด 12-bit (0 - 4095) 16 พิน ความละเอียด 12-bit (0 - 4095) 8 พิน ความละเอียด 8-bit (0 - 255)">
+        <div class="q-title"><span class="q-num">ข้อ 3</span> บอร์ดไมโครคอนโทรลเลอร์ ESP8266 มีพินสำหรับอ่านสัญญาณอนาล็อก (ADC) กี่พิน และมีความละเอียดเท่าใด? <span class="q-key">q_2</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> 1 พิน (พิน A0) ความละเอียด 10-bit (0 - 1023) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> 2 พิน (A0, A1) ความละเอียด 12-bit (0 - 4095)</li><li class="choice-normal"><span class="choice-label">ค.</span> 16 พิน ความละเอียด 12-bit (0 - 4095)</li><li class="choice-normal"><span class="choice-label">ง.</span> 8 พิน ความละเอียด 8-bit (0 - 255)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ฟังก์ชันมาตรฐานใน arduino ide ที่ใช้สำหรับอ่านค่าแรงดันอนาล็อกจากพินที่กำหนดคือฟังก์ชันใด? digitalread(pin) analogwrite(pin, value) analogread(pin) adcread(pin)">
+        <div class="q-title"><span class="q-num">ข้อ 4</span> ฟังก์ชันมาตรฐานใน Arduino IDE ที่ใช้สำหรับอ่านค่าแรงดันอนาล็อกจากพินที่กำหนดคือฟังก์ชันใด? <span class="q-key">q_3</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> digitalRead(pin)</li><li class="choice-normal"><span class="choice-label">ข.</span> analogWrite(pin, value)</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> analogRead(pin) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> adcRead(pin)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ข้อจำกัดสำคัญในการใช้งานพินกลุ่ม adc2 บนบอร์ด esp32 คืออะไร? ไม่สามารถอ่านแรงดันไฟฟ้าเกิน 1.0v ได้ ไม่สามารถใช้งานอ่านค่า adcได้ เมื่อมีการเปิดใช้งาน wi-fi สามารถใช้อ่านค่าได้เฉพาะสัญญาณดิจิทัลเท่านั้น จะทำให้ชิป esp32 รีเซ็ตตัวเองทันทีที่เรียกใช้งาน">
+        <div class="q-title"><span class="q-num">ข้อ 5</span> ข้อจำกัดสำคัญในการใช้งานพินกลุ่ม ADC2 บนบอร์ด ESP32 คืออะไร? <span class="q-key">q_4</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ไม่สามารถอ่านแรงดันไฟฟ้าเกิน 1.0V ได้</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ไม่สามารถใช้งานอ่านค่า ADCได้ เมื่อมีการเปิดใช้งาน Wi-Fi <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สามารถใช้อ่านค่าได้เฉพาะสัญญาณดิจิทัลเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> จะทำให้ชิป ESP32 รีเซ็ตตัวเองทันทีที่เรียกใช้งาน</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ฟังก์ชัน map(val, 0, 4095, 0, 100) มีการทำงานอย่างไร? เทียบสัดส่วนแปลงค่า val จากช่วง 0-4095 ให้เป็นช่วงเปอร์เซ็นต์ 0-100 กรองสัญญาณรบกวนของค่า val ให้คงที่อยู่ที่ 100 กำหนดความเร็วในการอ่านค่าอนาล็อกให้เท่ากับ 100 ms แปลงค่าดิจิทัล 0-100 ให้เป็นแรงดันไฟ 0-4095 mv">
+        <div class="q-title"><span class="q-num">ข้อ 6</span> ฟังก์ชัน map(val, 0, 4095, 0, 100) มีการทำงานอย่างไร? <span class="q-key">q_5</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> เทียบสัดส่วนแปลงค่า val จากช่วง 0-4095 ให้เป็นช่วงเปอร์เซ็นต์ 0-100 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> กรองสัญญาณรบกวนของค่า val ให้คงที่อยู่ที่ 100</li><li class="choice-normal"><span class="choice-label">ค.</span> กำหนดความเร็วในการอ่านค่าอนาล็อกให้เท่ากับ 100 ms</li><li class="choice-normal"><span class="choice-label">ง.</span> แปลงค่าดิจิทัล 0-100 ให้เป็นแรงดันไฟ 0-4095 mV</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="หากต้องการแปลงค่า adc 10-bit (0 - 1023) ของ esp8266 ให้เป็นเปอร์เซ็นต์ (0 - 100%) ควรใช้ฟังก์ชัน map() อย่างไร? map(val, 0, 100, 0, 1023) map(val, 0, 1023, 0, 100) map(val, 1023, 0, 100, 0) map(val, 0, 4095, 0, 100)">
+        <div class="q-title"><span class="q-num">ข้อ 7</span> หากต้องการแปลงค่า ADC 10-bit (0 - 1023) ของ ESP8266 ให้เป็นเปอร์เซ็นต์ (0 - 100%) ควรใช้ฟังก์ชัน map() อย่างไร? <span class="q-key">q_6</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> map(val, 0, 100, 0, 1023)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> map(val, 0, 1023, 0, 100) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> map(val, 1023, 0, 100, 0)</li><li class="choice-normal"><span class="choice-label">ง.</span> map(val, 0, 4095, 0, 100)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ldr sensor (light dependent resistor) มีหลักการทำงานอย่างไรเมื่อความเข้มแสงเปลี่ยนแปลง? เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะสูงขึ้นตาม เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะลดลง ส่งผลให้แรงดันเอาต์พุตในวงจรแบ่งแรงดันเปลี่ยนแปลง สามารถสร้างกระแสไฟฟ้าได้เองตามความเข้มแสงเหมือนโซลาร์เซลล์ สวิตช์ภายในจะตัดการทำงานทันทีเมื่อไม่มีแสง">
+        <div class="q-title"><span class="q-num">ข้อ 8</span> LDR Sensor (Light Dependent Resistor) มีหลักการทำงานอย่างไรเมื่อความเข้มแสงเปลี่ยนแปลง? <span class="q-key">q_7</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะสูงขึ้นตาม</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เมื่อความเข้มแสงสูงขึ้น ค่าความต้านทานจะลดลง ส่งผลให้แรงดันเอาต์พุตในวงจรแบ่งแรงดันเปลี่ยนแปลง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สามารถสร้างกระแสไฟฟ้าได้เองตามความเข้มแสงเหมือนโซลาร์เซลล์</li><li class="choice-normal"><span class="choice-label">ง.</span> สวิตช์ภายในจะตัดการทำงานทันทีเมื่อไม่มีแสง</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="เซนเซอร์วัดความชื้นในดินชนิด yl-69 / hl-69 (resistive type) วัดความชื้นโดยใช้วิธีใด? วัดการเปลี่ยนแปลงความจุไฟฟ้า (capacitance) ระหว่างแผ่นอิเล็กโทรด วัดความต้านทานไฟฟ้า (resistance) ระหว่างแท่งโลหะผ่านน้ำและแร่ธาตุในดิน วัดการสะท้อนของแสงอินฟราเรดในดิน วัดความถี่เสียงสะท้อนผ่านเนื้อดิน">
+        <div class="q-title"><span class="q-num">ข้อ 9</span> เซนเซอร์วัดความชื้นในดินชนิด YL-69 / HL-69 (Resistive Type) วัดความชื้นโดยใช้วิธีใด? <span class="q-key">q_8</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> วัดการเปลี่ยนแปลงความจุไฟฟ้า (Capacitance) ระหว่างแผ่นอิเล็กโทรด</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> วัดความต้านทานไฟฟ้า (Resistance) ระหว่างแท่งโลหะผ่านน้ำและแร่ธาตุในดิน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> วัดการสะท้อนของแสงอินฟราเรดในดิน</li><li class="choice-normal"><span class="choice-label">ง.</span> วัดความถี่เสียงสะท้อนผ่านเนื้อดิน</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ข้อเสียสำคัญของเซนเซอร์วัดความชื้นในดินชนิด yl-69 (resistive type) เมื่อเปิดใช้งานต่อเนื่องคืออะไร? เกิดการกัดกร่อนของแท่งโลหะ (corrosion) จากปฏิกิริยาอิเล็กโทรลิซิสเมื่อมีกระแสไหลผ่าน ใช้พลังงานสูงมากจนบอร์ดไมโครคอนโทรลเลอร์ตัดการทำงาน อ่านค่าได้เฉพาะเมื่อดินแห้งสนิทเท่านั้น ไม่สามารถส่งสัญญาณออกมาเป็นอนาล็อกได้">
+        <div class="q-title"><span class="q-num">ข้อ 10</span> ข้อเสียสำคัญของเซนเซอร์วัดความชื้นในดินชนิด YL-69 (Resistive Type) เมื่อเปิดใช้งานต่อเนื่องคืออะไร? <span class="q-key">q_9</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> เกิดการกัดกร่อนของแท่งโลหะ (Corrosion) จากปฏิกิริยาอิเล็กโทรลิซิสเมื่อมีกระแสไหลผ่าน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> ใช้พลังงานสูงมากจนบอร์ดไมโครคอนโทรลเลอร์ตัดการทำงาน</li><li class="choice-normal"><span class="choice-label">ค.</span> อ่านค่าได้เฉพาะเมื่อดินแห้งสนิทเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่สามารถส่งสัญญาณออกมาเป็นอนาล็อกได้</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="เซนเซอร์วัดความชื้นในดินแบบ capacitive (capacitive soil moisture sensor) มีจุดเด่นเหนือกว่าแบบ resistive อย่างไร? ราคาถูกกว่าแบบ resistive หลายเท่า วงจรและแผ่นอิเล็กโทรดถูกเคลือบฉนวน ไม่สัมผัสเนื้อดินและน้ำโดยตรง จึงทนต่อการกัดกร่อน ต้องใช้แรงดันไฟเลี้ยงสูงถึง 12v ขึ้นไปเท่านั้น ส่งข้อมูลออกเป็นสัญญาณดิจิทัล bus i2c เท่านั้น">
+        <div class="q-title"><span class="q-num">ข้อ 11</span> เซนเซอร์วัดความชื้นในดินแบบ Capacitive (Capacitive Soil Moisture Sensor) มีจุดเด่นเหนือกว่าแบบ Resistive อย่างไร? <span class="q-key">q_10</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ราคาถูกกว่าแบบ Resistive หลายเท่า</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> วงจรและแผ่นอิเล็กโทรดถูกเคลือบฉนวน ไม่สัมผัสเนื้อดินและน้ำโดยตรง จึงทนต่อการกัดกร่อน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ต้องใช้แรงดันไฟเลี้ยงสูงถึง 12V ขึ้นไปเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ส่งข้อมูลออกเป็นสัญญาณดิจิทัล Bus I2C เท่านั้น</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="gas sensor (เช่น mq-2, mq-135) มักมีพินเอาต์พุต ao (analog output) สัญญาณจากพินนี้มีลักษณะอย่างไร? ให้ระดับแรงดันไฟฟ้าเปลี่ยนแปลงต่อเนื่องตามระดับความเข้มข้นของก๊าซที่ตรวจจับได้ ให้สัญญาณสถานะ high (1) หรือ low (0) เท่านั้น ส่งข้อมูลอนุกรมแบบโปรโตคอล spi ให้ค่าความถี่ของสัญญาณสี่เหลี่ยมเปลี่ยนตามความเข้มข้นก๊าซ">
+        <div class="q-title"><span class="q-num">ข้อ 12</span> GAS Sensor (เช่น MQ-2, MQ-135) มักมีพินเอาต์พุต AO (Analog Output) สัญญาณจากพินนี้มีลักษณะอย่างไร? <span class="q-key">q_11</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> ให้ระดับแรงดันไฟฟ้าเปลี่ยนแปลงต่อเนื่องตามระดับความเข้มข้นของก๊าซที่ตรวจจับได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> ให้สัญญาณสถานะ HIGH (1) หรือ LOW (0) เท่านั้น</li><li class="choice-normal"><span class="choice-label">ค.</span> ส่งข้อมูลอนุกรมแบบโปรโตคอล SPI</li><li class="choice-normal"><span class="choice-label">ง.</span> ให้ค่าความถี่ของสัญญาณสี่เหลี่ยมเปลี่ยนตามความเข้มข้นก๊าซ</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="โดยทั่วไปเมื่อนำเซนเซอร์วัดความชื้นในดินต่อเข้ากับพิน adc ค่าที่อ่านได้จะมีลักษณะอย่างไรเมื่อดินมีความชื้นสูง (ดินเปียก)? ค่าที่อ่านได้จาก adc จะเพิ่มขึ้นจนสูงสุดเสมอ ค่าแรงดันไฟ/ค่า adc มักจะลดต่ำลง (หรือเข้าใกล้ 0) เนื่องจากดินมีความต้านทานต่ำลง ค่า adc จะเปลี่ยนเป็นค่าติดลบ สัญญาณ adc จะหยุดการตอบสนอง">
+        <div class="q-title"><span class="q-num">ข้อ 13</span> โดยทั่วไปเมื่อนำเซนเซอร์วัดความชื้นในดินต่อเข้ากับพิน ADC ค่าที่อ่านได้จะมีลักษณะอย่างไรเมื่อดินมีความชื้นสูง (ดินเปียก)? <span class="q-key">q_12</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ค่าที่อ่านได้จาก ADC จะเพิ่มขึ้นจนสูงสุดเสมอ</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ค่าแรงดันไฟ/ค่า ADC มักจะลดต่ำลง (หรือเข้าใกล้ 0) เนื่องจากดินมีความต้านทานต่ำลง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ค่า ADC จะเปลี่ยนเป็นค่าติดลบ</li><li class="choice-normal"><span class="choice-label">ง.</span> สัญญาณ ADC จะหยุดการตอบสนอง</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="หากต้องการคำนวณแปลงค่าดิจิทัลจาก adc 12-bit (0-4095) ของ esp32 ให้เป็นค่าแรงดันไฟฟ้าจริง (vin) ในหน่วยโวลต์ (แรงดันอ้างอิง 3.3v) สมการใดถูกต้อง? vin = (adcvalue / 4095.0) * 3.3 vin = (adcvalue / 3.3) * 4095.0 vin = (adcvalue / 1023.0) * 5.0 vin = adcvalue * 3.3">
+        <div class="q-title"><span class="q-num">ข้อ 14</span> หากต้องการคำนวณแปลงค่าดิจิทัลจาก ADC 12-bit (0-4095) ของ ESP32 ให้เป็นค่าแรงดันไฟฟ้าจริง (Vin) ในหน่วยโวลต์ (แรงดันอ้างอิง 3.3V) สมการใดถูกต้อง? <span class="q-key">q_13</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> Vin = (adcValue / 4095.0) * 3.3 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> Vin = (adcValue / 3.3) * 4095.0</li><li class="choice-normal"><span class="choice-label">ค.</span> Vin = (adcValue / 1023.0) * 5.0</li><li class="choice-normal"><span class="choice-label">ง.</span> Vin = adcValue * 3.3</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ในการอ่านค่าอนาล็อกจาก gas sensor หรือ ldr sensor หากพบว่าสัญญาณมีความผันผวนเล็กน้อย (noise) วิธีทางซอฟต์แวร์เบื้องต้นที่ดีที่สุดในการแก้ปัญหาคืออะไร? อ่านค่าจาก adc หลายๆ ครั้งติดต่อกันแล้วนำมาหาค่าเฉลี่ย (averaging / oversampling) เพิ่มแรงดันไฟเลี้ยงให้เซนเซอร์เป็น 2 เท่า ใส่คำสั่ง delay(10000) ทุกครั้งหลังอ่านค่า เปลี่ยนไปใช้ดิจิทัลพินแบบ external interrupt">
+        <div class="q-title"><span class="q-num">ข้อ 15</span> ในการอ่านค่าอนาล็อกจาก GAS Sensor หรือ LDR Sensor หากพบว่าสัญญาณมีความผันผวนเล็กน้อย (Noise) วิธีทางซอฟต์แวร์เบื้องต้นที่ดีที่สุดในการแก้ปัญหาคืออะไร? <span class="q-key">q_14</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> อ่านค่าจาก ADC หลายๆ ครั้งติดต่อกันแล้วนำมาหาค่าเฉลี่ย (Averaging / Oversampling) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> เพิ่มแรงดันไฟเลี้ยงให้เซนเซอร์เป็น 2 เท่า</li><li class="choice-normal"><span class="choice-label">ค.</span> ใส่คำสั่ง delay(10000) ทุกครั้งหลังอ่านค่า</li><li class="choice-normal"><span class="choice-label">ง.</span> เปลี่ยนไปใช้ดิจิทัลพินแบบ External Interrupt</li></ul>
+      </div>
+    
+      </div>
+    </section>
+  
+
+    <section class="unit-section" id="unit-3" data-unit="unit-3">
+      <div class="unit-header">
+        <div>
+          <h2>4. หน่วยที่ 4: OLED SSD1306, LCD &amp; I2C Commands</h2>
           <div class="unit-meta">โฟลเดอร์: <code>exam_display/</code> • แท็บ Sheet: <code>Unit6_OLED_LCD_I2C</code> • 15 ข้อ (15 คะแนน)</div>
         </div>
       </div>
@@ -1664,10 +1096,199 @@
     </section>
   
 
-    <section class="unit-section" id="unit-7" data-unit="unit-7">
+    <section class="unit-section" id="unit-4" data-unit="unit-4">
       <div class="unit-header">
         <div>
-          <h2>8. หน่วยที่ 7: ESP32/ESP8266 Web Server, WebSocket &amp; LittleFS</h2>
+          <h2>5. หน่วยที่ 5: การใช้งาน Wi-Fi บน ESP32</h2>
+          <div class="unit-meta">โฟลเดอร์: <code>exam_wifi/</code> • แท็บ Sheet: <code>Unit1_WiFi_ESP32</code> • 15 ข้อ (15 คะแนน)</div>
+        </div>
+      </div>
+
+      <details class="summary-details" open>
+        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
+        <table class="summary-table">
+          <thead>
+            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">1</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
+      <td style="font-weight:600; color:#065f46;">✅ Station (STA)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">2</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
+      <td style="font-weight:600; color:#065f46;">✅ 192.168.4.1</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">3</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
+      <td style="font-weight:600; color:#065f46;">✅ WiFi.begin(ssid, password)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">4</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
+      <td style="font-weight:600; color:#065f46;">✅ ความเข้มของสัญญาณวิทยุที่ได้รับ</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">5</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
+      <td style="font-weight:600; color:#065f46;">✅ -30 dBm</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">6</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
+      <td style="font-weight:600; color:#065f46;">✅ เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">7</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
+      <td style="font-weight:600; color:#065f46;">✅ espressif</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">8</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
+      <td style="font-weight:600; color:#065f46;">✅ WiFi.config()</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">9</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
+      <td style="font-weight:600; color:#065f46;">✅ WL_CONNECTED</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">10</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
+      <td style="font-weight:600; color:#065f46;">✅ ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">11</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
+      <td style="font-weight:600; color:#065f46;">✅ WiFi.reconnect()</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">12</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
+      <td style="font-weight:600; color:#065f46;">✅ ARDUINO_EVENT_WIFI_STA_DISCONNECTED</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">13</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
+      <td style="font-weight:600; color:#065f46;">✅ 8 ตัวอักษร</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">14</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
+      <td style="font-weight:600; color:#065f46;">✅ WiFi.h</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">15</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
+      <td style="font-weight:600; color:#065f46;">✅ อ่านค่า IP Address ที่ได้รับจาก Router</td>
+    </tr>
+  </tbody>
+        </table>
+      </details>
+
+      <div class="questions-list">
+        
+      <div class="q-card" data-search="โหมดการทำงานใดที่ esp32 ทำหน้าที่เป็นเหมือนอุปกรณ์ลูกข่ายเพื่อเชื่อมต่อกับ router? access point (ap) station (sta) web server dual mode">
+        <div class="q-title"><span class="q-num">ข้อ 1</span> โหมดการทำงานใดที่ ESP32 ทำหน้าที่เป็นเหมือนอุปกรณ์ลูกข่ายเพื่อเชื่อมต่อกับ Router? <span class="q-key">q_0</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Access Point (AP)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Station (STA) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Web Server</li><li class="choice-normal"><span class="choice-label">ง.</span> Dual Mode</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="เมื่อตั้งค่า esp32 เป็น access point (ap) โดยปกติจะมี ip address เริ่มต้นคืออะไร? 192.168.1.1 10.0.0.1 192.168.4.1 172.16.0.1">
+        <div class="q-title"><span class="q-num">ข้อ 2</span> เมื่อตั้งค่า ESP32 เป็น Access Point (AP) โดยปกติจะมี IP Address เริ่มต้นคืออะไร? <span class="q-key">q_1</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 192.168.1.1</li><li class="choice-normal"><span class="choice-label">ข.</span> 10.0.0.1</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 192.168.4.1 <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 172.16.0.1</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="คำสั่งใดใช้สำหรับการเชื่อมต่อ wi-fi ในโหมด station? wifi.softap(ssid, password) wifi.begin(ssid, password) wifi.connect(ssid, password) wifi.config(ssid, password)">
+        <div class="q-title"><span class="q-num">ข้อ 3</span> คำสั่งใดใช้สำหรับการเชื่อมต่อ Wi-Fi ในโหมด Station? <span class="q-key">q_2</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WiFi.softAP(ssid, password)</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> WiFi.begin(ssid, password) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> WiFi.connect(ssid, password)</li><li class="choice-normal"><span class="choice-label">ง.</span> WiFi.config(ssid, password)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="rssi (received signal strength indicator) ใช้สำหรับวัดค่าอะไร? ความเร็วในการรับส่งข้อมูล ความเข้มของสัญญาณวิทยุที่ได้รับ จำนวนอุปกรณ์ที่เชื่อมต่อ ระยะเวลาที่เชื่อมต่อได้">
+        <div class="q-title"><span class="q-num">ข้อ 4</span> RSSI (Received Signal Strength Indicator) ใช้สำหรับวัดค่าอะไร? <span class="q-key">q_3</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ความเร็วในการรับส่งข้อมูล</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ความเข้มของสัญญาณวิทยุที่ได้รับ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> จำนวนอุปกรณ์ที่เชื่อมต่อ</li><li class="choice-normal"><span class="choice-label">ง.</span> ระยะเวลาที่เชื่อมต่อได้</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ค่า rssi ใดต่อไปนี้แสดงถึงสัญญาณ wi-fi ที่มีความแรงมากที่สุด? -30 dbm -50 dbm -70 dbm -90 dbm">
+        <div class="q-title"><span class="q-num">ข้อ 5</span> ค่า RSSI ใดต่อไปนี้แสดงถึงสัญญาณ Wi-Fi ที่มีความแรงมากที่สุด? <span class="q-key">q_4</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> -30 dBm <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> -50 dBm</li><li class="choice-normal"><span class="choice-label">ค.</span> -70 dBm</li><li class="choice-normal"><span class="choice-label">ง.</span> -90 dBm</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="mac address ของ esp32 มีลักษณะเฉพาะอย่างไร? เป็นหมายเลข ip ที่เปลี่ยนไปตาม router เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน เป็นชื่อที่ผู้ใช้ตั้งขึ้นเองได้อิสระ เป็นรหัสผ่านสำหรับเข้าใช้งาน wi-fi">
+        <div class="q-title"><span class="q-num">ข้อ 6</span> MAC Address ของ ESP32 มีลักษณะเฉพาะอย่างไร? <span class="q-key">q_5</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เป็นหมายเลข IP ที่เปลี่ยนไปตาม Router</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เป็นหมายเลขประจำตัวฮาร์ดแวร์ที่ไม่ซ้ำกัน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> เป็นชื่อที่ผู้ใช้ตั้งขึ้นเองได้อิสระ</li><li class="choice-normal"><span class="choice-label">ง.</span> เป็นรหัสผ่านสำหรับเข้าใช้งาน Wi-Fi</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="hostname เริ่มต้นของ esp32 จากโรงงานคือชื่ออะไร? esp32-device arduino-esp32 espressif smart-home-node">
+        <div class="q-title"><span class="q-num">ข้อ 7</span> Hostname เริ่มต้นของ ESP32 จากโรงงานคือชื่ออะไร? <span class="q-key">q_6</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> esp32-device</li><li class="choice-normal"><span class="choice-label">ข.</span> arduino-esp32</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> espressif <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> smart-home-node</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="หากต้องการกำหนด ip address คงที่ (static ip) ให้กับ esp32 ต้องใช้คำสั่งใด? wifi.setip() wifi.localip() wifi.config() wifi.softapconfig()">
+        <div class="q-title"><span class="q-num">ข้อ 8</span> หากต้องการกำหนด IP Address คงที่ (Static IP) ให้กับ ESP32 ต้องใช้คำสั่งใด? <span class="q-key">q_7</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WiFi.setIP()</li><li class="choice-normal"><span class="choice-label">ข.</span> WiFi.localIP()</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WiFi.config() <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> WiFi.softAPConfig()</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="สถานะ (status) ใดที่บ่งบอกว่า esp32 เชื่อมต่อกับเครือข่าย wi-fi สำเร็จแล้ว? wl_idle_status wl_disconnected wl_connected wl_connect_failed">
+        <div class="q-title"><span class="q-num">ข้อ 9</span> สถานะ (Status) ใดที่บ่งบอกว่า ESP32 เชื่อมต่อกับเครือข่าย Wi-Fi สำเร็จแล้ว? <span class="q-key">q_8</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> WL_IDLE_STATUS</li><li class="choice-normal"><span class="choice-label">ข.</span> WL_DISCONNECTED</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WL_CONNECTED <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> WL_CONNECT_FAILED</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ข้อใดคือข้อดีของการใช้ wi-fi events ในการจัดการการเชื่อมต่อใหม่? ทำให้สัญญาณ wi-fi แรงขึ้น ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา ป้องกันการโดนแฮกข้อมูล ช่วยประหยัดหน่วยความจำ flash">
+        <div class="q-title"><span class="q-num">ข้อ 10</span> ข้อใดคือข้อดีของการใช้ Wi-Fi Events ในการจัดการการเชื่อมต่อใหม่? <span class="q-key">q_9</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ทำให้สัญญาณ Wi-Fi แรงขึ้น</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ไม่ต้องเขียนโค้ดตรวจสอบสถานะใน loop() ตลอดเวลา <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ป้องกันการโดนแฮกข้อมูล</li><li class="choice-normal"><span class="choice-label">ง.</span> ช่วยประหยัดหน่วยความจำ Flash</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="คำสั่งใดใช้สำหรับพยายามเชื่อมต่อกับ access point เดิมที่เคยเชื่อมต่อไว้ก่อนหน้า? wifi.reconnect() wifi.retry() wifi.begin() wifi.status()">
+        <div class="q-title"><span class="q-num">ข้อ 11</span> คำสั่งใดใช้สำหรับพยายามเชื่อมต่อกับ Access Point เดิมที่เคยเชื่อมต่อไว้ก่อนหน้า? <span class="q-key">q_10</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> WiFi.reconnect() <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> WiFi.retry()</li><li class="choice-normal"><span class="choice-label">ค.</span> WiFi.begin()</li><li class="choice-normal"><span class="choice-label">ง.</span> WiFi.status()</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="event ใดจะเกิดขึ้นเมื่อ esp32 ในโหมด station หลุดจากการเชื่อมต่อกับ router? arduino_event_wifi_sta_connected arduino_event_wifi_sta_got_ip arduino_event_wifi_sta_disconnected arduino_event_wifi_ready">
+        <div class="q-title"><span class="q-num">ข้อ 12</span> Event ใดจะเกิดขึ้นเมื่อ ESP32 ในโหมด Station หลุดจากการเชื่อมต่อกับ Router? <span class="q-key">q_11</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ARDUINO_EVENT_WIFI_STA_CONNECTED</li><li class="choice-normal"><span class="choice-label">ข.</span> ARDUINO_EVENT_WIFI_STA_GOT_IP</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> ARDUINO_EVENT_WIFI_STA_DISCONNECTED <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> ARDUINO_EVENT_WIFI_READY</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ในการตั้งค่า access point (soft-ap) รหัสผ่านที่กำหนดต้องมีอย่างน้อยกี่ตัวอักษร? 4 ตัวอักษร 6 ตัวอักษร 8 ตัวอักษร 10 ตัวอักษร">
+        <div class="q-title"><span class="q-num">ข้อ 13</span> ในการตั้งค่า Access Point (soft-AP) รหัสผ่านที่กำหนดต้องมีอย่างน้อยกี่ตัวอักษร? <span class="q-key">q_12</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> 4 ตัวอักษร</li><li class="choice-normal"><span class="choice-label">ข.</span> 6 ตัวอักษร</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> 8 ตัวอักษร <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> 10 ตัวอักษร</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="library พื้นฐานที่จำเป็นต้อง include ทุกครั้งเมื่อต้องการใช้งาน wi-fi บน esp32 คืออะไร? esp8266wifi.h wifi.h wificlient.h esp32wifi.h">
+        <div class="q-title"><span class="q-num">ข้อ 14</span> Library พื้นฐานที่จำเป็นต้อง Include ทุกครั้งเมื่อต้องการใช้งาน Wi-Fi บน ESP32 คืออะไร? <span class="q-key">q_13</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ESP8266WiFi.h</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> WiFi.h <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> WiFiClient.h</li><li class="choice-normal"><span class="choice-label">ง.</span> ESP32WiFi.h</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ฟังก์ชัน wifi.localip() ใช้สำหรับทำหน้าที่อะไรในโหมด station? เปลี่ยนหมายเลข ip address อ่านค่า ip address ที่ได้รับจาก router ค้นหาเครือข่าย wi-fi รอบตัว ตรวจสอบความแรงของสัญญาณ">
+        <div class="q-title"><span class="q-num">ข้อ 15</span> ฟังก์ชัน WiFi.localIP() ใช้สำหรับทำหน้าที่อะไรในโหมด Station? <span class="q-key">q_14</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เปลี่ยนหมายเลข IP Address</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> อ่านค่า IP Address ที่ได้รับจาก Router <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ค้นหาเครือข่าย Wi-Fi รอบตัว</li><li class="choice-normal"><span class="choice-label">ง.</span> ตรวจสอบความแรงของสัญญาณ</li></ul>
+      </div>
+    
+      </div>
+    </section>
+  
+
+    <section class="unit-section" id="unit-5" data-unit="unit-5">
+      <div class="unit-header">
+        <div>
+          <h2>6. หน่วยที่ 6: ESP32/ESP8266 Web Server, WebSocket &amp; LittleFS</h2>
           <div class="unit-meta">โฟลเดอร์: <code>exam_webserver/</code> • แท็บ Sheet: <code>Unit7_WebServer_LittleFS</code> • 15 ข้อ (15 คะแนน)</div>
         </div>
       </div>
@@ -1700,7 +1321,7 @@
     <tr>
       <td style="text-align:center; font-weight:700; width:56px;">4</td>
       <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
-      <td style="font-weight:600; color:#065f46;">✅ WebSocket</td>
+      <td style="font-weight:600; color:#065f46;">✅ สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน</td>
     </tr>
   
     <tr>
@@ -1754,7 +1375,7 @@
     <tr>
       <td style="text-align:center; font-weight:700; width:56px;">13</td>
       <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
-      <td style="font-weight:600; color:#065f46;">✅ การเลือกใช้อุปกรณ์ที่มี Optical Isolation (Optocoupler) เพื่อแยกวงจรกำลังไฟสูงออกจากไมโครคอนโทรลเลอร์</td>
+      <td style="font-weight:600; color:#065f46;">✅ AsyncTCP.h</td>
     </tr>
   
     <tr>
@@ -1766,7 +1387,7 @@
     <tr>
       <td style="text-align:center; font-weight:700; width:56px;">15</td>
       <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
-      <td style="font-weight:600; color:#065f46;">✅ วงจรจะเปิด (ตัดกระแสไฟ) ในสถานะปกติ และจะต่อวงจรเมื่อมีสัญญาณสั่งงาน</td>
+      <td style="font-weight:600; color:#065f46;">✅ ws://</td>
     </tr>
   </tbody>
         </table>
@@ -1789,9 +1410,9 @@
         <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> GET ใช้ส่งข้อมูลปริมาณมากเสมอ ส่วน POST ใช้รับข้อมูลเล็กๆ</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> GET ส่งคำขอ/รับข้อมูลผ่าน URL ส่วน POST ส่งข้อมูลภายใน Request Body <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> GET ทำงานได้เฉพาะบน WebSocket เท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> POST ไม่สามารถใช้งานร่วมกับข้อมูลรูปแบบ JSON ได้</li></ul>
       </div>
     
-      <div class="q-card" data-search="เมื่อต้องการให้อุปกรณ์หลายเครื่องที่เปิดหน้าเว็บควบคุม esp32 พร้อมกัน อัปเดตสถานะแบบเรียลไทม์ทันที ควรเลือกใช้เทคโนโลยีใด? http polling manual page refresh websocket static html form">
-        <div class="q-title"><span class="q-num">ข้อ 4</span> เมื่อต้องการให้อุปกรณ์หลายเครื่องที่เปิดหน้าเว็บควบคุม ESP32 พร้อมกัน อัปเดตสถานะแบบเรียลไทม์ทันที ควรเลือกใช้เทคโนโลยีใด? <span class="q-key">q_3</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> HTTP Polling</li><li class="choice-normal"><span class="choice-label">ข.</span> Manual Page Refresh</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> WebSocket <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> Static HTML Form</li></ul>
+      <div class="q-card" data-search="ข้อใดคือข้อเสียหลักของ http polling เมื่อเปรียบเทียบกับการใช้ websocket? ไม่สามารถส่งข้อมูลตัวอักษรภาษาไทยได้ สร้างภาระ (overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน ต้องใช้สาย lan เท่านั้น ไม่รองรับ wi-fi ไม่สามารถทำงานบนเว็บเบราว์เซอร์ได้">
+        <div class="q-title"><span class="q-num">ข้อ 4</span> ข้อใดคือข้อเสียหลักของ HTTP Polling เมื่อเปรียบเทียบกับการใช้ WebSocket? <span class="q-key">q_3</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ไม่สามารถส่งข้อมูลตัวอักษรภาษาไทยได้</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> สร้างภาระ (Overhead) ให้เซิร์ฟเวอร์และโหลดทรัพยากรซ้ำซ้อน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ต้องใช้สาย LAN เท่านั้น ไม่รองรับ Wi-Fi</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่สามารถทำงานบนเว็บเบราว์เซอร์ได้</li></ul>
       </div>
     
       <div class="q-card" data-search="ในการสร้าง asynchronous web server บน esp32 นิยมใช้ไลบรารีใดร่วมกับ arduino ide? wificlientsecure espasyncwebserver softwareserial eeprom.h">
@@ -1834,9 +1455,9 @@
         <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> JSON หรือ URL-encoded <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> Binary Executable</li><li class="choice-normal"><span class="choice-label">ค.</span> HTML File</li><li class="choice-normal"><span class="choice-label">ง.</span> Assembly Code</li></ul>
       </div>
     
-      <div class="q-card" data-search="การใช้งาน relay module ร่วมกับ esp32 ข้อใดคือข้อควรระวังเรื่องฮาร์ดแวร์และความปลอดภัย? ใช้ relay ควบคุมไฟ ac ได้โดยไม่ต้องต่อสายไฟ การเลือกใช้อุปกรณ์ที่มี optical isolation (optocoupler) เพื่อแยกวงจรกำลังไฟสูงออกจากไมโครคอนโทรลเลอร์ ห้ามต่อ relay เข้ากับขา gpio ใดๆ ทั้งสิ้น ต้องจ่ายไฟ 220v ac เข้าขา gpio ของ esp32 โดยตรง">
-        <div class="q-title"><span class="q-num">ข้อ 13</span> การใช้งาน Relay Module ร่วมกับ ESP32 ข้อใดคือข้อควรระวังเรื่องฮาร์ดแวร์และความปลอดภัย? <span class="q-key">q_12</span></div>
-        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ใช้ Relay ควบคุมไฟ AC ได้โดยไม่ต้องต่อสายไฟ</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> การเลือกใช้อุปกรณ์ที่มี Optical Isolation (Optocoupler) เพื่อแยกวงจรกำลังไฟสูงออกจากไมโครคอนโทรลเลอร์ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ห้ามต่อ Relay เข้ากับขา GPIO ใดๆ ทั้งสิ้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ต้องจ่ายไฟ 220V AC เข้าขา GPIO ของ ESP32 โดยตรง</li></ul>
+      <div class="q-card" data-search="library ใดที่จำเป็นต้องใช้ร่วมกับ espasyncwebserver บน esp32 เพื่อสร้าง websocket? asynctcp.h wire.h spi.h servo.h">
+        <div class="q-title"><span class="q-num">ข้อ 13</span> Library ใดที่จำเป็นต้องใช้ร่วมกับ ESPAsyncWebServer บน ESP32 เพื่อสร้าง WebSocket? <span class="q-key">q_12</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> AsyncTCP.h <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> Wire.h</li><li class="choice-normal"><span class="choice-label">ค.</span> SPI.h</li><li class="choice-normal"><span class="choice-label">ง.</span> Servo.h</li></ul>
       </div>
     
       <div class="q-card" data-search="เครื่องมือใดใช้สำหรับอัปโหลดไฟล์จากคอมพิวเตอร์ไปยัง littlefs บน arduino ide 2? littlefs filesystem uploader plugin (.vsix) serial plotter library manager bootloader flasher">
@@ -1844,19 +1465,19 @@
         <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> LittleFS Filesystem Uploader Plugin (.vsix) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> Serial Plotter</li><li class="choice-normal"><span class="choice-label">ค.</span> Library Manager</li><li class="choice-normal"><span class="choice-label">ง.</span> Bootloader Flasher</li></ul>
       </div>
     
-      <div class="q-card" data-search="ข้อใดระบุลักษณะของโหมด normally open (no) บน relay module ได้ถูกต้อง? วงจรจะเปิด (ตัดกระแสไฟ) ในสถานะปกติ และจะต่อวงจรเมื่อมีสัญญาณสั่งงาน วงจรจะปิด (ต่อกระแสไฟ) ตลอดเวลาไม่ว่าจะสั่งงานหรือไม่ ช็อตวงจรลง ground ทันทีที่จ่ายไฟ ใช้งานได้เฉพาะไฟ dc 3.3v เท่านั้น">
-        <div class="q-title"><span class="q-num">ข้อ 15</span> ข้อใดระบุลักษณะของโหมด Normally Open (NO) บน Relay Module ได้ถูกต้อง? <span class="q-key">q_14</span></div>
-        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> วงจรจะเปิด (ตัดกระแสไฟ) ในสถานะปกติ และจะต่อวงจรเมื่อมีสัญญาณสั่งงาน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> วงจรจะปิด (ต่อกระแสไฟ) ตลอดเวลาไม่ว่าจะสั่งงานหรือไม่</li><li class="choice-normal"><span class="choice-label">ค.</span> ช็อตวงจรลง Ground ทันทีที่จ่ายไฟ</li><li class="choice-normal"><span class="choice-label">ง.</span> ใช้งานได้เฉพาะไฟ DC 3.3V เท่านั้น</li></ul>
+      <div class="q-card" data-search="url ของการเชื่อมต่อ websocket (แบบไม่เข้ารหัส) ในฝั่ง client (javascript) จะขึ้นต้นด้วยโปรโตคอลใด? http:// ws:// ftp:// mqtt://">
+        <div class="q-title"><span class="q-num">ข้อ 15</span> URL ของการเชื่อมต่อ WebSocket (แบบไม่เข้ารหัส) ในฝั่ง Client (JavaScript) จะขึ้นต้นด้วยโปรโตคอลใด? <span class="q-key">q_14</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> http://</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ws:// <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ftp://</li><li class="choice-normal"><span class="choice-label">ง.</span> mqtt://</li></ul>
       </div>
     
       </div>
     </section>
   
 
-    <section class="unit-section" id="unit-8" data-unit="unit-8">
+    <section class="unit-section" id="unit-6" data-unit="unit-6">
       <div class="unit-header">
         <div>
-          <h2>9. หน่วยที่ 8: หลักการและการใช้งาน MQTT</h2>
+          <h2>7. หน่วยที่ 7: หลักการและการใช้งาน MQTT</h2>
           <div class="unit-meta">โฟลเดอร์: <code>exam_mqtt/</code> • แท็บ Sheet: <code>Unit8_MQTT_Protocol</code> • 15 ข้อ (15 คะแนน)</div>
         </div>
       </div>
@@ -2036,6 +1657,195 @@
       <div class="q-card" data-search="คำสั่งใดใช้ในการทดสอบ subscribe ติดตาม topic บนเครื่อง local broker ผ่าน terminal? mosquitto_pub -h localhost -t testtopic -m &quot;hello&quot; mosquitto_sub -h localhost -t testtopic -u user -p pass systemctl status mosquitto mosquitto -v">
         <div class="q-title"><span class="q-num">ข้อ 15</span> คำสั่งใดใช้ในการทดสอบ Subscribe ติดตาม Topic บนเครื่อง Local Broker ผ่าน Terminal? <span class="q-key">q_14</span></div>
         <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> mosquitto_pub -h localhost -t testTopic -m &quot;Hello&quot;</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> mosquitto_sub -h localhost -t testTopic -u user -P pass <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> systemctl status mosquitto</li><li class="choice-normal"><span class="choice-label">ง.</span> mosquitto -v</li></ul>
+      </div>
+    
+      </div>
+    </section>
+  
+
+    <section class="unit-section" id="unit-7" data-unit="unit-7">
+      <div class="unit-header">
+        <div>
+          <h2>8. บทนำ/เสริม: ระบบ Internet of Things (IoT)</h2>
+          <div class="unit-meta">โฟลเดอร์: <code>exam_iot_system/</code> • แท็บ Sheet: <code>Unit_IoT_System</code> • 15 ข้อ (15 คะแนน)</div>
+        </div>
+      </div>
+
+      <details class="summary-details" open>
+        <summary>📋 ตารางสรุปเฉลยอย่างเร็ว (15 ข้อ)</summary>
+        <table class="summary-table">
+          <thead>
+            <tr><th>ข้อ</th><th>รหัส</th><th>คำตอบที่ถูกต้อง</th></tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">1</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_0</td>
+      <td style="font-weight:600; color:#065f46;">✅ Kevin Ashton</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">2</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_1</td>
+      <td style="font-weight:600; color:#065f46;">✅ RFID (Radio Frequency Identification)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">3</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_2</td>
+      <td style="font-weight:600; color:#065f46;">✅ เทคโนโลยี 5G</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">4</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_3</td>
+      <td style="font-weight:600; color:#065f46;">✅ การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">5</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_4</td>
+      <td style="font-weight:600; color:#065f46;">✅ การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">6</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_5</td>
+      <td style="font-weight:600; color:#065f46;">✅ เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">7</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_6</td>
+      <td style="font-weight:600; color:#065f46;">✅ เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">8</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_7</td>
+      <td style="font-weight:600; color:#065f46;">✅ Data Processing / Cloud Layer (การประมวลผลข้อมูล)</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">9</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_8</td>
+      <td style="font-weight:600; color:#065f46;">✅ ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">10</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_9</td>
+      <td style="font-weight:600; color:#065f46;">✅ ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">11</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_10</td>
+      <td style="font-weight:600; color:#065f46;">✅ Application Layer</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">12</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_11</td>
+      <td style="font-weight:600; color:#065f46;">✅ MQTT</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">13</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_12</td>
+      <td style="font-weight:600; color:#065f46;">✅ Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">14</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_13</td>
+      <td style="font-weight:600; color:#065f46;">✅ มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic &amp; BLE) ในชิปเดียว</td>
+    </tr>
+  
+    <tr>
+      <td style="text-align:center; font-weight:700; width:56px;">15</td>
+      <td style="text-align:center; font-family:monospace; color:#64748b; width:72px;">q_14</td>
+      <td style="font-weight:600; color:#065f46;">✅ Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์</td>
+    </tr>
+  </tbody>
+        </table>
+      </details>
+
+      <div class="questions-list">
+        
+      <div class="q-card" data-search="ผู้ที่ได้รับการยกย่องว่าทำการบัญญัติศัพท์คำว่า &quot;internet of things&quot; (iot) เป็นครั้งแรกคือใคร? john romkey kevin ashton alan turing tim berners-lee">
+        <div class="q-title"><span class="q-num">ข้อ 1</span> ผู้ที่ได้รับการยกย่องว่าทำการบัญญัติศัพท์คำว่า &quot;Internet of Things&quot; (IoT) เป็นครั้งแรกคือใคร? <span class="q-key">q_0</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> John Romkey</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Kevin Ashton <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Alan Turing</li><li class="choice-normal"><span class="choice-label">ง.</span> Tim Berners-Lee</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="เทคโนโลยีใดที่มีบทบาทสำคัญอย่างมากในยุคเริ่มต้นช่วงปลายทศวรรษ 1990 ในการนำมาใช้ติดตามและระบุเอกลักษณ์ของผลิตภัณฑ์? rfid (radio frequency identification) 5g cellular connection cloud computing platform machine learning engine">
+        <div class="q-title"><span class="q-num">ข้อ 2</span> เทคโนโลยีใดที่มีบทบาทสำคัญอย่างมากในยุคเริ่มต้นช่วงปลายทศวรรษ 1990 ในการนำมาใช้ติดตามและระบุเอกลักษณ์ของผลิตภัณฑ์? <span class="q-key">q_1</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> RFID (Radio Frequency Identification) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> 5G Cellular Connection</li><li class="choice-normal"><span class="choice-label">ค.</span> Cloud Computing Platform</li><li class="choice-normal"><span class="choice-label">ง.</span> Machine Learning Engine</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="เทคโนโลยีการเชื่อมต่อเครือข่ายไร้สายในปัจจุบันยุคใดที่เข้ามาช่วยเพิ่มความเร็ว ความน่าเชื่อถือ และรองรับการเชื่อมต่อของอุปกรณ์ iot จำนวนมหาศาลได้อย่างมีประสิทธิภาพ? เครือข่าย 2g เครือข่าย 3g เทคโนโลยี 5g เครือข่าย dial-up">
+        <div class="q-title"><span class="q-num">ข้อ 3</span> เทคโนโลยีการเชื่อมต่อเครือข่ายไร้สายในปัจจุบันยุคใดที่เข้ามาช่วยเพิ่มความเร็ว ความน่าเชื่อถือ และรองรับการเชื่อมต่อของอุปกรณ์ IoT จำนวนมหาศาลได้อย่างมีประสิทธิภาพ? <span class="q-key">q_2</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> เครือข่าย 2G</li><li class="choice-normal"><span class="choice-label">ข.</span> เครือข่าย 3G</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> เทคโนโลยี 5G <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> เครือข่าย Dial-up</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ข้อใดให้ความหมายของคำว่า internet of things (iot) ได้ถูกต้องที่สุด? การเชื่อมโยงเครือข่ายคอมพิวเตอร์ตั้งโต๊ะภายในองค์กรเข้าด้วยกัน การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้ การติดตั้งโปรแกรมระบบปฏิบัติการใหม่บนเครื่องสมาร์ทโฟน การส่งอีเมลระหว่างผู้ใช้งานผ่านระบบเซิร์ฟเวอร์กลาง">
+        <div class="q-title"><span class="q-num">ข้อ 4</span> ข้อใดให้ความหมายของคำว่า Internet of Things (IoT) ได้ถูกต้องที่สุด? <span class="q-key">q_3</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> การเชื่อมโยงเครือข่ายคอมพิวเตอร์ตั้งโต๊ะภายในองค์กรเข้าด้วยกัน</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> การทำให้สิ่งต่างๆ ฝังเซ็นเซอร์และซอฟต์แวร์สามารถเชื่อมต่อและแลกเปลี่ยนข้อมูลผ่านอินเทอร์เน็ตได้ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> การติดตั้งโปรแกรมระบบปฏิบัติการใหม่บนเครื่องสมาร์ทโฟน</li><li class="choice-normal"><span class="choice-label">ง.</span> การส่งอีเมลระหว่างผู้ใช้งานผ่านระบบเซิร์ฟเวอร์กลาง</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="หลักการทำงานพื้นฐานของระบบ iot ในการสร้างประโยชน์แก่ผู้ใช้งานคือข้อใด? การเก็บบันทึกข้อมูลไว้ในหน่วยความจำของอุปกรณ์โดยไม่ส่งออกนอกพื้นที่ การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ การใช้พลังงานไฟฟ้าจำนวนมากเพื่อขับเคลื่อนระบบให้ทำงานตลอดเวลา การตัดการเชื่อมต่ออินเทอร์เน็ตเพื่อป้องกันข้อมูลรั่วไหล">
+        <div class="q-title"><span class="q-num">ข้อ 5</span> หลักการทำงานพื้นฐานของระบบ IoT ในการสร้างประโยชน์แก่ผู้ใช้งานคือข้อใด? <span class="q-key">q_4</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> การเก็บบันทึกข้อมูลไว้ในหน่วยความจำของอุปกรณ์โดยไม่ส่งออกนอกพื้นที่</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> การรวบรวมข้อมูลจากสภาวะแวดล้อม ส่งผ่านเครือข่าย ประมวลผล และแสดงผลสั่งการเพื่อการตัดสินใจ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> การใช้พลังงานไฟฟ้าจำนวนมากเพื่อขับเคลื่อนระบบให้ทำงานตลอดเวลา</li><li class="choice-normal"><span class="choice-label">ง.</span> การตัดการเชื่อมต่ออินเทอร์เน็ตเพื่อป้องกันข้อมูลรั่วไหล</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ข้อใดจัดเป็นข้อดีสำคัญหลักของการนำระบบ iot มาประยุกต์ใช้งานในชีวิตประจำวันและอุตสาหกรรม? ลดการพึ่งพาระบบอินเทอร์เน็ตในการทำงาน เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน ขจัดปัญหาความเสี่ยงด้านความปลอดภัยของข้อมูลได้ทั้งหมด ไม่จำเป็นต้องมีการบำรุงรักษาอุปกรณ์ตลอดอายุการใช้งาน">
+        <div class="q-title"><span class="q-num">ข้อ 6</span> ข้อใดจัดเป็นข้อดีสำคัญหลักของการนำระบบ IoT มาประยุกต์ใช้งานในชีวิตประจำวันและอุตสาหกรรม? <span class="q-key">q_5</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> ลดการพึ่งพาระบบอินเทอร์เน็ตในการทำงาน</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เพิ่มความสะดวกสบาย ความรวดเร็ว และช่วยลดต้นทุนในการดำเนินงาน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ขจัดปัญหาความเสี่ยงด้านความปลอดภัยของข้อมูลได้ทั้งหมด</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่จำเป็นต้องมีการบำรุงรักษาอุปกรณ์ตลอดอายุการใช้งาน</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="องค์ประกอบหลัก 4 ส่วนของระบบ iot (4 main components) ประกอบด้วยอะไรบ้าง? จอแสดงผล, แป้นพิมพ์, เมาส์, และตัวประมวลผล เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน สายสัญญาณ, ปลั๊กไฟ, ตัวต้านทาน, และทรานซิสเตอร์ ฐานข้อมูล, เว็บเบราว์เซอร์, ระบบอีเมล, และโซเชียลมีเดีย">
+        <div class="q-title"><span class="q-num">ข้อ 7</span> องค์ประกอบหลัก 4 ส่วนของระบบ IoT (4 Main Components) ประกอบด้วยอะไรบ้าง? <span class="q-key">q_6</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> จอแสดงผล, แป้นพิมพ์, เมาส์, และตัวประมวลผล</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> เซ็นเซอร์และอุปกรณ์, การเชื่อมต่อเครือข่าย, การประมวลผลข้อมูล, และแอปพลิเคชัน <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> สายสัญญาณ, ปลั๊กไฟ, ตัวต้านทาน, และทรานซิสเตอร์</li><li class="choice-normal"><span class="choice-label">ง.</span> ฐานข้อมูล, เว็บเบราว์เซอร์, ระบบอีเมล, และโซเชียลมีเดีย</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ในโครงสร้างองค์ประกอบของ iot ส่วนที่ทำหน้าที่เปรียบเสมือน &quot;สมอง&quot; ในการคัดกรอง วิเคราะห์ และจัดเก็บข้อมูลคือส่วนใด? sensing layer (เซ็นเซอร์) connectivity (ระบบเชื่อมต่อ) data processing / cloud layer (การประมวลผลข้อมูล) end nodes (อุปกรณ์ปลายทาง)">
+        <div class="q-title"><span class="q-num">ข้อ 8</span> ในโครงสร้างองค์ประกอบของ IoT ส่วนที่ทำหน้าที่เปรียบเสมือน &quot;สมอง&quot; ในการคัดกรอง วิเคราะห์ และจัดเก็บข้อมูลคือส่วนใด? <span class="q-key">q_7</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Sensing Layer (เซ็นเซอร์)</li><li class="choice-normal"><span class="choice-label">ข.</span> Connectivity (ระบบเชื่อมต่อ)</li><li class="choice-correct">✅ <span class="choice-label">ค.</span> Data Processing / Cloud Layer (การประมวลผลข้อมูล) <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ง.</span> End Nodes (อุปกรณ์ปลายทาง)</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="หากระบบ iot มีเซ็นเซอร์ที่แม่นยำสูง แต่ขาดส่วนการเชื่อมต่อ (connectivity) ที่ดี จะส่งผลกระทบอย่างไร? ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า เซ็นเซอร์จะหยุดทำงานและเสียหายทันที แอปพลิเคชันจะสร้างข้อมูลขึ้นมาเองโดยอัตโนมัติ ระบบประมวลผลจะทำงานได้รวดเร็วขึ้นเป็นสองเท่า">
+        <div class="q-title"><span class="q-num">ข้อ 9</span> หากระบบ IoT มีเซ็นเซอร์ที่แม่นยำสูง แต่ขาดส่วนการเชื่อมต่อ (Connectivity) ที่ดี จะส่งผลกระทบอย่างไร? <span class="q-key">q_8</span></div>
+        <ul class="choice-list"><li class="choice-correct">✅ <span class="choice-label">ก.</span> ข้อมูลจะไม่สามารถถูกส่งไปยังระบบประมวลผลหรือคลาวด์ได้ หรือส่งได้ล่าช้า <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ข.</span> เซ็นเซอร์จะหยุดทำงานและเสียหายทันที</li><li class="choice-normal"><span class="choice-label">ค.</span> แอปพลิเคชันจะสร้างข้อมูลขึ้นมาเองโดยอัตโนมัติ</li><li class="choice-normal"><span class="choice-label">ง.</span> ระบบประมวลผลจะทำงานได้รวดเร็วขึ้นเป็นสองเท่า</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="สถาปัตยกรรม iot ในชั้น sensing layer (หรือ perception layer) มีหน้าที่หลักตามข้อใด? แสดงผลลัพธ์ผ่านหน้าจอแดชบอร์ดให้ผู้ใช้มองเห็น ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว ดักจับไวรัสและป้องกันภัยคุกคามทางไซเบอร์ กำหนดเส้นทางแพ็กเก็ตข้อมูลบนอินเทอร์เน็ต">
+        <div class="q-title"><span class="q-num">ข้อ 10</span> สถาปัตยกรรม IoT ในชั้น Sensing Layer (หรือ Perception Layer) มีหน้าที่หลักตามข้อใด? <span class="q-key">q_9</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> แสดงผลลัพธ์ผ่านหน้าจอแดชบอร์ดให้ผู้ใช้มองเห็น</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> ตรวจวัดและจัดเก็บค่าพารามิเตอร์ทางกายภาพจากสิ่งแวดล้อมรอบตัว <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ดักจับไวรัสและป้องกันภัยคุกคามทางไซเบอร์</li><li class="choice-normal"><span class="choice-label">ง.</span> กำหนดเส้นทางแพ็กเก็ตข้อมูลบนอินเทอร์เน็ต</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ชั้นใดในสถาปัตยกรรม iot 4 ชั้นหลัก ที่ทำหน้าที่เชื่อมโยงผู้ใช้งานและระบบสั่งการเข้ากับข้อมูลที่ประมวลผลแล้ว? sensing layer network layer data processing layer application layer">
+        <div class="q-title"><span class="q-num">ข้อ 11</span> ชั้นใดในสถาปัตยกรรม IoT 4 ชั้นหลัก ที่ทำหน้าที่เชื่อมโยงผู้ใช้งานและระบบสั่งการเข้ากับข้อมูลที่ประมวลผลแล้ว? <span class="q-key">q_10</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Sensing Layer</li><li class="choice-normal"><span class="choice-label">ข.</span> Network Layer</li><li class="choice-normal"><span class="choice-label">ค.</span> Data Processing Layer</li><li class="choice-correct">✅ <span class="choice-label">ง.</span> Application Layer <span class="ans-badge">เฉลย</span></li></ul>
+      </div>
+    
+      <div class="q-card" data-search="โพรโทคอลการสื่อสารในชั้น application layer ชนิดใด ที่นิยมใช้รูปแบบ publish/subscribe มีขนาดส่วนหัว (header) เพียง 2 ไบต์ เหมาะสำหรับอุปกรณ์ iot? http mqtt ftp smtp">
+        <div class="q-title"><span class="q-num">ข้อ 12</span> โพรโทคอลการสื่อสารในชั้น Application Layer ชนิดใด ที่นิยมใช้รูปแบบ Publish/Subscribe มีขนาดส่วนหัว (Header) เพียง 2 ไบต์ เหมาะสำหรับอุปกรณ์ IoT? <span class="q-key">q_11</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> HTTP</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> MQTT <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> FTP</li><li class="choice-normal"><span class="choice-label">ง.</span> SMTP</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="อุปกรณ์ในกลุ่ม actuators มีบทบาทหน้าที่แตกต่างจาก sensors อย่างไรในระบบ iot? actuators ใช้ในการวัดค่าอุณหภูมิ ส่วน sensors ใช้ขับเคลื่อนมอเตอร์ sensors ทำหน้าที่ตรวจจับค่า ส่วน actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง actuators ใช้จัดเก็บบันทึกข้อมูลลงในฐานข้อมูลเท่านั้น ไม่มีความแตกต่างกัน ทำหน้าที่เหมือนกันทุกประการ">
+        <div class="q-title"><span class="q-num">ข้อ 13</span> อุปกรณ์ในกลุ่ม Actuators มีบทบาทหน้าที่แตกต่างจาก Sensors อย่างไรในระบบ IoT? <span class="q-key">q_12</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Actuators ใช้ในการวัดค่าอุณหภูมิ ส่วน Sensors ใช้ขับเคลื่อนมอเตอร์</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Sensors ทำหน้าที่ตรวจจับค่า ส่วน Actuators ทำหน้าที่ตอบสนองเชิงกลหรือสั่งการทำงานตามคำสั่ง <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Actuators ใช้จัดเก็บบันทึกข้อมูลลงในฐานข้อมูลเท่านั้น</li><li class="choice-normal"><span class="choice-label">ง.</span> ไม่มีความแตกต่างกัน ทำหน้าที่เหมือนกันทุกประการ</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="ไมโครคอนโทรลเลอร์รุ่น esp32 มีคุณสมบัติเด่นที่เหนือกว่าบอร์ดรุ่นเก่าอย่าง esp8266 ในเรื่องใด? รองรับการเชื่อมต่อสัญญาณดาวเทียมในตัว มีหน่วยประมวลผล dual-core และรองรับทั้ง wi-fi และ bluetooth (classic &amp; ble) ในชิปเดียว ไม่จำเป็นต้องใช้พลังงานไฟฟ้าในการทำงาน ใช้การประมวลผลภาษาเบสิกเพียงอย่างเดียว">
+        <div class="q-title"><span class="q-num">ข้อ 14</span> ไมโครคอนโทรลเลอร์รุ่น ESP32 มีคุณสมบัติเด่นที่เหนือกว่าบอร์ดรุ่นเก่าอย่าง ESP8266 ในเรื่องใด? <span class="q-key">q_13</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> รองรับการเชื่อมต่อสัญญาณดาวเทียมในตัว</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> มีหน่วยประมวลผล Dual-core และรองรับทั้ง Wi-Fi และ Bluetooth (Classic &amp; BLE) ในชิปเดียว <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> ไม่จำเป็นต้องใช้พลังงานไฟฟ้าในการทำงาน</li><li class="choice-normal"><span class="choice-label">ง.</span> ใช้การประมวลผลภาษาเบสิกเพียงอย่างเดียว</li></ul>
+      </div>
+    
+      <div class="q-card" data-search="บอร์ด raspberry pi จัดเป็นอุปกรณ์คอมพิวเตอร์ประเภทใดในระบบ iot? microcontroller board สถาปัตยกรรม 8-bit single board computer (sbc) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์ passive rfid tag analog sensor module">
+        <div class="q-title"><span class="q-num">ข้อ 15</span> บอร์ด Raspberry Pi จัดเป็นอุปกรณ์คอมพิวเตอร์ประเภทใดในระบบ IoT? <span class="q-key">q_14</span></div>
+        <ul class="choice-list"><li class="choice-normal"><span class="choice-label">ก.</span> Microcontroller Board สถาปัตยกรรม 8-bit</li><li class="choice-correct">✅ <span class="choice-label">ข.</span> Single Board Computer (SBC) ที่สามารถทำงานได้สมบูรณ์เสมือนเครื่องคอมพิวเตอร์ <span class="ans-badge">เฉลย</span></li><li class="choice-normal"><span class="choice-label">ค.</span> Passive RFID Tag</li><li class="choice-normal"><span class="choice-label">ง.</span> Analog Sensor Module</li></ul>
       </div>
     
       </div>
