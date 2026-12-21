@@ -271,7 +271,7 @@ function createDisplayQuizForm() {
       feedback: "ต้องเรียกใช้ display.display(); เพื่อส่งข้อมูลจากบัฟเฟอร์ใน RAM ไปแสดงผลบนหน้าจอจริง"
     },
     {
-      title: "8. ในการใช้งานจอ I2C LCD ร่วมกับ Library LiquidCrystal_I2C คำสั่งใดใช้สำหรับเปิดไฟพ้นหลัง (Backlight)?",
+      title: "8. ในการใช้งานจอ I2C LCD ร่วมกับ Library LiquidCrystal_I2C คำสั่งใดใช้สำหรับเปิดไฟพื้นหลัง (Backlight)?",
       choices: [
         { text: "ก) lcd.init();", correct: false },
         { text: "ข) lcd.backlight();", correct: true },

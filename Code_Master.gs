@@ -381,6 +381,13 @@ function migrateSingleUnitSheet(sheet) {
     createUnitSheetHeaders(sheet);
     return;
   }
+
+  // 🛡️ ป้องกันการเขียนทับข้อมูลหากชีตเป็นโครงสร้างใหม่ (39 คอลัมน์) อยู่แล้ว
+  var colEHeader = sheet.getRange(1, 5).getValue().toString().trim();
+  if (colEHeader.indexOf("ก่อนเรียน") !== -1 || colEHeader.indexOf("Pre-test") !== -1) {
+    Logger.log("⏭️ ข้ามแท็บ " + sheet.getName() + " เนื่องจากเป็นโครงสร้างใหม่ (Pre/Post แยกคอลัมน์) อยู่แล้ว");
+    return;
+  }
   
   var allData = sheet.getRange(2, 1, lastRow - 1, Math.max(lastCol, 22)).getValues();
   var studentMap = {};
@@ -799,10 +806,11 @@ function migrateAndFormatAllUnitSheets() {
   var ss = getTargetSpreadsheet();
   if (!ss) return;
   for (var key in TAB_NAMES) {
+    if (key === "cheatLogs") continue; // ห้ามแปลงแท็บ Cheat_Logs
     var tabName = TAB_NAMES[key];
     var sheet = ss.getSheetByName(tabName);
     if (sheet) {
-      migrateSingleUnitSheet(sheet);
+      checkAndMigrateSheetFormat(sheet);
     }
   }
   setupTTestSheet(ss);
