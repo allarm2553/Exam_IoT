@@ -11,13 +11,13 @@
 
 | ลำดับ | ชื่อชุดแบบทดสอบ | แท็บใน Google Sheet | จำนวนข้อ |
 |:---:|---|---|:---:|
-| 1 | [หน่วยที่ 1: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด](#unit-0) | `Unit5_IDE_PlatformIO` | 15 ข้อ |
-| 2 | [หน่วยที่ 2: Digital Pin, Switch, Relay & DHT Sensor](#unit-1) | `Unit3_DigitalPin_Sensor` | 15 ข้อ |
-| 3 | [หน่วยที่ 3: Analog Pin, ADC & Sensors](#unit-2) | `Unit4_AnalogPin_ADC` | 15 ข้อ |
-| 4 | [หน่วยที่ 4: OLED SSD1306, LCD & I2C Commands](#unit-3) | `Unit6_OLED_LCD_I2C` | 15 ข้อ |
-| 5 | [หน่วยที่ 5: การใช้งาน Wi-Fi บน ESP32](#unit-4) | `Unit1_WiFi_ESP32` | 15 ข้อ |
-| 6 | [หน่วยที่ 6: ESP32/ESP8266 Web Server, WebSocket & LittleFS](#unit-5) | `Unit7_WebServer_LittleFS` | 15 ข้อ |
-| 7 | [หน่วยที่ 7: หลักการและการใช้งาน MQTT](#unit-6) | `Unit8_MQTT_Protocol` | 15 ข้อ |
+| 1 | [หน่วยที่ 1: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด](#unit-0) | `Unit1_IDE_PlatformIO` | 15 ข้อ |
+| 2 | [หน่วยที่ 2: Digital Pin, Switch, Relay & DHT Sensor](#unit-1) | `Unit2_DigitalPin_Sensor` | 15 ข้อ |
+| 3 | [หน่วยที่ 3: Analog Pin, ADC & Sensors](#unit-2) | `Unit3_AnalogPin_ADC` | 15 ข้อ |
+| 4 | [หน่วยที่ 4: OLED SSD1306, LCD & I2C Commands](#unit-3) | `Unit4_OLED_LCD_I2C` | 15 ข้อ |
+| 5 | [หน่วยที่ 5: การใช้งาน Wi-Fi บน ESP32](#unit-4) | `Unit5_WiFi_ESP32` | 15 ข้อ |
+| 6 | [หน่วยที่ 6: ESP32/ESP8266 Web Server, WebSocket & LittleFS](#unit-5) | `Unit6_WebServer_LittleFS` | 15 ข้อ |
+| 7 | [หน่วยที่ 7: หลักการและการใช้งาน MQTT](#unit-6) | `Unit7_MQTT_Protocol` | 15 ข้อ |
 | 8 | [บทนำ/เสริม: ระบบ Internet of Things (IoT)](#unit-7) | `Unit_IoT_System` | 15 ข้อ |
 
 ---
@@ -25,7 +25,7 @@
 <a id="unit-0"></a>
 
 ## 1. หน่วยที่ 1: Arduino IDE, VS Code PlatformIO และการอัปโหลดโค้ด
-- **โฟลเดอร์:** `Install_Setting/` | **แท็บ Google Sheet:** `Unit5_IDE_PlatformIO` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `Install_Setting/` | **แท็บ Google Sheet:** `Unit1_IDE_PlatformIO` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 
@@ -144,7 +144,7 @@
 <a id="unit-1"></a>
 
 ## 2. หน่วยที่ 2: Digital Pin, Switch, Relay & DHT Sensor
-- **โฟลเดอร์:** `exam_digitalpin_digitalsensor/` | **แท็บ Google Sheet:** `Unit3_DigitalPin_Sensor` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `exam_digitalpin_digitalsensor/` | **แท็บ Google Sheet:** `Unit2_DigitalPin_Sensor` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 
@@ -263,7 +263,7 @@
 <a id="unit-2"></a>
 
 ## 3. หน่วยที่ 3: Analog Pin, ADC & Sensors
-- **โฟลเดอร์:** `exam_analogpin_analogsensor/` | **แท็บ Google Sheet:** `Unit4_AnalogPin_ADC` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `exam_analogpin_analogsensor/` | **แท็บ Google Sheet:** `Unit3_AnalogPin_ADC` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 
@@ -382,7 +382,7 @@
 <a id="unit-3"></a>
 
 ## 4. หน่วยที่ 4: OLED SSD1306, LCD & I2C Commands
-- **โฟลเดอร์:** `exam_display/` | **แท็บ Google Sheet:** `Unit6_OLED_LCD_I2C` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `exam_display/` | **แท็บ Google Sheet:** `Unit4_OLED_LCD_I2C` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 
@@ -501,7 +501,7 @@
 <a id="unit-4"></a>
 
 ## 5. หน่วยที่ 5: การใช้งาน Wi-Fi บน ESP32
-- **โฟลเดอร์:** `exam_wifi/` | **แท็บ Google Sheet:** `Unit1_WiFi_ESP32` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `exam_wifi/` | **แท็บ Google Sheet:** `Unit5_WiFi_ESP32` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 
@@ -620,7 +620,7 @@
 <a id="unit-5"></a>
 
 ## 6. หน่วยที่ 6: ESP32/ESP8266 Web Server, WebSocket & LittleFS
-- **โฟลเดอร์:** `exam_webserver/` | **แท็บ Google Sheet:** `Unit7_WebServer_LittleFS` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `exam_webserver/` | **แท็บ Google Sheet:** `Unit6_WebServer_LittleFS` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 
@@ -739,7 +739,7 @@
 <a id="unit-6"></a>
 
 ## 7. หน่วยที่ 7: หลักการและการใช้งาน MQTT
-- **โฟลเดอร์:** `exam_mqtt/` | **แท็บ Google Sheet:** `Unit8_MQTT_Protocol` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
+- **โฟลเดอร์:** `exam_mqtt/` | **แท็บ Google Sheet:** `Unit7_MQTT_Protocol` | **จำนวน:** 15 ข้อ (15 คะแนน) | **เวลาสอบ:** 15 นาที
 
 ### 📋 ตารางสรุปเฉลยอย่างเร็ว
 

@@ -12,16 +12,15 @@ window.EXAM_CONFIG = {
     // สำหรับให้นักเรียนที่ทำแบบทดสอบบน Netlify / Cloud สามารถส่งคะแนนเข้า Google Sheet ได้โดยตรง
     gasWebAppUrl: "https://script.google.com/macros/s/AKfycbwQ7mPb4rS0zDnvBSkCBwulnSpeuV9k_CT6vCbm3bg9vXxwYi43gFvWM-Fi4NpHaFto/exec",
 
-    // 📑 รายชื่อแท็บแยกของแต่ละหน่วยที่จะถูกสร้างขึ้นใน Google Sheet เดียวกัน
+    // 📑 รายชื่อแท็บแยกของแต่ละหน่วยที่จะถูกสร้างขึ้นใน Google Sheet เดียวกัน (เรียงตามโมดูลใหม่ 1-7 + ระบบ IoT)
     sheetTabs: {
-        "exam_wifi": "Unit1_WiFi_ESP32",
-        "exam_websocket": "Unit2_WebSocket_ESP32",
-        "exam_digitalpin_digitalsensor": "Unit3_DigitalPin_Sensor",
-        "exam_analogpin_analogsensor": "Unit4_AnalogPin_ADC",
-        "Install_Setting": "Unit5_IDE_PlatformIO",
-        "exam_display": "Unit6_OLED_LCD_I2C",
-        "exam_webserver": "Unit7_WebServer_LittleFS",
-        "exam_mqtt": "Unit8_MQTT_Protocol",
+        "Install_Setting": "Unit1_IDE_PlatformIO",
+        "exam_digitalpin_digitalsensor": "Unit2_DigitalPin_Sensor",
+        "exam_analogpin_analogsensor": "Unit3_AnalogPin_ADC",
+        "exam_display": "Unit4_OLED_LCD_I2C",
+        "exam_wifi": "Unit5_WiFi_ESP32",
+        "exam_webserver": "Unit6_WebServer_LittleFS",
+        "exam_mqtt": "Unit7_MQTT_Protocol",
         "exam_iot_system": "Unit_IoT_System",
         "cheatLogs": "Cheat_Logs"
     },

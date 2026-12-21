@@ -9,16 +9,15 @@
 // ⚠️ ID ของ Google Sheets (ระบบจะดึงจากตัวแปรนี้ หรือดึงจากชีตปัจจุบันอัตโนมัติ)
 const SPREADSHEET_ID = "1sZSBl5eu_7g8EsL7Qh3k1Uokpe4KYkgw9RE23jnq-hY";
 
-// แผนผังชื่อแท็บของแต่ละหน่วยใน Google Sheet เดียวกัน
+// แผนผังชื่อแท็บของแต่ละหน่วยใน Google Sheet เดียวกัน (เรียงตามลำดับโมดูลใหม่ 1-7 + ระบบ IoT)
 const TAB_NAMES = {
-  "exam_wifi": "Unit1_WiFi_ESP32",
-  "exam_websocket": "Unit2_WebSocket_ESP32",
-  "exam_digitalpin_digitalsensor": "Unit3_DigitalPin_Sensor",
-  "exam_analogpin_analogsensor": "Unit4_AnalogPin_ADC",
-  "Install_Setting": "Unit5_IDE_PlatformIO",
-  "exam_display": "Unit6_OLED_LCD_I2C",
-  "exam_webserver": "Unit7_WebServer_LittleFS",
-  "exam_mqtt": "Unit8_MQTT_Protocol",
+  "Install_Setting": "Unit1_IDE_PlatformIO",
+  "exam_digitalpin_digitalsensor": "Unit2_DigitalPin_Sensor",
+  "exam_analogpin_analogsensor": "Unit3_AnalogPin_ADC",
+  "exam_display": "Unit4_OLED_LCD_I2C",
+  "exam_wifi": "Unit5_WiFi_ESP32",
+  "exam_webserver": "Unit6_WebServer_LittleFS",
+  "exam_mqtt": "Unit7_MQTT_Protocol",
   "exam_iot_system": "Unit_IoT_System",
   "cheatLogs": "Cheat_Logs"
 };
@@ -38,7 +37,7 @@ const TAB_NAMES = {
  *    - เลือกบัญชี Google ของท่าน
  *    - กด "ขั้นสูง" (Advanced) -> กด "ไปที่ ... (ไม่ปลอดภัย)" (Go to ... (unsafe))
  *    - กด "อนุญาต" (Allow)
- * 5. ฟังก์ชันนี้จะทำการเปิดสิทธิ์ พร้อมสร้าง/ตรวจสอบแท็บทั้ง 11 แท็บให้อัตโนมัติทันที
+ * 5. ฟังก์ชันนี้จะทำการเปิดสิทธิ์ พร้อมสร้าง/ตรวจสอบแท็บทั้ง 10 แท็บให้อัตโนมัติทันที
  */
 function checkConnectionAndPermissions() {
   var diag = {
@@ -49,7 +48,7 @@ function checkConnectionAndPermissions() {
     spreadsheetUrl: "",
     tabsStatus: {},
     readyCount: 0,
-    totalRequiredTabs: 11,
+    totalRequiredTabs: 10,
     message: "",
     instructions: ""
   };
@@ -469,7 +468,7 @@ function checkStudentSubmitted(studentId, examType, examMode) {
     var ss = getTargetSpreadsheet();
     if (!ss) return { submitted: false, hasPre: true };
     
-    var tabName = TAB_NAMES[examType] || "Unit1_WiFi_ESP32";
+    var tabName = TAB_NAMES[examType] || "Unit5_WiFi_ESP32";
     var sheet = ss.getSheetByName(tabName);
     if (!sheet) return { submitted: false, hasPre: true };
     
@@ -517,7 +516,7 @@ function processQuiz(params) {
     
     var unitConfig = ALL_ANSWER_KEYS[examType] || ALL_ANSWER_KEYS["exam_wifi"];
     var answerKeys = unitConfig.keys;
-    var tabName = TAB_NAMES[examType] || "Unit1_WiFi_ESP32";
+    var tabName = TAB_NAMES[examType] || "Unit5_WiFi_ESP32";
 
     var studentId = params.studentId ? String(params.studentId).trim() : "ไม่ระบุ ID";
     var studentName = params.studentName ? String(params.studentName).trim() : "ไม่ได้ระบุชื่อ";
@@ -727,13 +726,13 @@ function setupTTestSheet(optionalSs) {
   sheet.getRange(4, 13).setBackground("#d97706"); // สีส้ม การแปลผล
   
   var units = [
-    { id: "Unit 1", tab: "Unit5_IDE_PlatformIO", title: "Arduino IDE & VS Code PlatformIO" },
-    { id: "Unit 2", tab: "Unit3_DigitalPin_Sensor", title: "Digital Pin, Switch, Relay & DHT Sensor" },
-    { id: "Unit 3", tab: "Unit4_AnalogPin_ADC", title: "Analog Pin, ADC & Sensors" },
-    { id: "Unit 4", tab: "Unit6_OLED_LCD_I2C", title: "OLED SSD1306, LCD & I2C Commands" },
-    { id: "Unit 5", tab: "Unit1_WiFi_ESP32", title: "การใช้งาน Wi-Fi บน ESP32" },
-    { id: "Unit 6", tab: "Unit7_WebServer_LittleFS", title: "ESP32 Web Server, WebSocket & LittleFS" },
-    { id: "Unit 7", tab: "Unit8_MQTT_Protocol", title: "หลักการและการใช้งาน MQTT" },
+    { id: "Unit 1", tab: "Unit1_IDE_PlatformIO", title: "Arduino IDE & VS Code PlatformIO" },
+    { id: "Unit 2", tab: "Unit2_DigitalPin_Sensor", title: "Digital Pin, Switch, Relay & DHT Sensor" },
+    { id: "Unit 3", tab: "Unit3_AnalogPin_ADC", title: "Analog Pin, ADC & Sensors" },
+    { id: "Unit 4", tab: "Unit4_OLED_LCD_I2C", title: "OLED SSD1306, LCD & I2C Commands" },
+    { id: "Unit 5", tab: "Unit5_WiFi_ESP32", title: "การใช้งาน Wi-Fi บน ESP32" },
+    { id: "Unit 6", tab: "Unit6_WebServer_LittleFS", title: "ESP32 Web Server, WebSocket & LittleFS" },
+    { id: "Unit 7", tab: "Unit7_MQTT_Protocol", title: "หลักการและการใช้งาน MQTT" },
     { id: "IoT System", tab: "Unit_IoT_System", title: "ระบบ Internet of Things (IoT)" }
   ];
   
@@ -815,6 +814,85 @@ function migrateAndFormatAllUnitSheets() {
   setupTTestSheet(ss);
 }
 
+// เปลี่ยนชื่อแท็บเดิมและจัดเรียงลำดับแท็บตามโมดูลใหม่ (Unit1-Unit7 + IoT System) โดยไม่ลบข้อมูลคะแนนเดิม
+function renameAndReorderTabsToNewModules() {
+  var ss = getTargetSpreadsheet();
+  if (!ss) return;
+
+  var renameMap = [
+    { oldName: "Unit5_IDE_PlatformIO", newName: "Unit1_IDE_PlatformIO" },
+    { oldName: "Unit3_DigitalPin_Sensor", newName: "Unit2_DigitalPin_Sensor" },
+    { oldName: "Unit4_AnalogPin_ADC", newName: "Unit3_AnalogPin_ADC" },
+    { oldName: "Unit6_OLED_LCD_I2C", newName: "Unit4_OLED_LCD_I2C" },
+    { oldName: "Unit1_WiFi_ESP32", newName: "Unit5_WiFi_ESP32" },
+    { oldName: "Unit7_WebServer_LittleFS", newName: "Unit6_WebServer_LittleFS" },
+    { oldName: "Unit8_MQTT_Protocol", newName: "Unit7_MQTT_Protocol" },
+    { oldName: "Unit2_WebSocket_ESP32", newName: "Archive_WebSocket_Old" }
+  ];
+
+  var renamedList = [];
+  for (var i = 0; i < renameMap.length; i++) {
+    var item = renameMap[i];
+    var oldSheet = ss.getSheetByName(item.oldName);
+    var newSheet = ss.getSheetByName(item.newName);
+    if (oldSheet && !newSheet) {
+      oldSheet.setName(item.newName);
+      renamedList.push(item.oldName + " ➜ " + item.newName);
+    }
+  }
+
+  // สร้างแท็บที่ยังขาด (เช่น Unit_IoT_System) โดยไม่แตะข้อมูลเดิม
+  for (var key in TAB_NAMES) {
+    var tName = TAB_NAMES[key];
+    if (!ss.getSheetByName(tName)) {
+      var created = ss.insertSheet(tName);
+      if (key === "cheatLogs") {
+        created.appendRow(["วัน-เวลา", "หน่วยที่สอบ/โหมด", "รหัสประจำตัว", "ห้อง", "ชื่อ-นามสกุล", "พฤติกรรมที่ตรวจพบ", "จำนวนครั้งสะสม"]);
+        created.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#fee2e2");
+      } else {
+        createUnitSheetHeaders(created);
+      }
+    }
+  }
+
+  // อัปเดตแท็บ T_Test_วิจัย ให้ชี้สูตรไปยังชื่อแท็บใหม่
+  setupTTestSheet(ss);
+
+  // จัดเรียงลำดับแท็บด้านล่างให้เรียบร้อยจากซ้ายไปขวา
+  var desiredOrder = [
+    "Unit1_IDE_PlatformIO",
+    "Unit2_DigitalPin_Sensor",
+    "Unit3_AnalogPin_ADC",
+    "Unit4_OLED_LCD_I2C",
+    "Unit5_WiFi_ESP32",
+    "Unit6_WebServer_LittleFS",
+    "Unit7_MQTT_Protocol",
+    "Unit_IoT_System",
+    "T_Test_วิจัย",
+    "Cheat_Logs",
+    "Archive_WebSocket_Old"
+  ];
+
+  var pos = 1;
+  for (var j = 0; j < desiredOrder.length; j++) {
+    var s = ss.getSheetByName(desiredOrder[j]);
+    if (s) {
+      ss.setActiveSheet(s);
+      ss.moveActiveSheet(pos);
+      pos++;
+    }
+  }
+
+  try {
+    var msg = "✅ เปลี่ยนชื่อและจัดเรียงแท็บตามโมดูลใหม่ (Unit1 - Unit7) เรียบร้อยแล้ว!\n"
+            + "ข้อมูลคะแนนเดิมทุกแถวอยู่ครบ 100%\n\n"
+            + (renamedList.length > 0 ? "รายการที่เปลี่ยนชื่อ:\n- " + renamedList.join("\n- ") : "ชื่อแท็บทั้งหมดเป็นเวอร์ชันใหม่อยู่แล้ว (จัดเรียงลำดับและรีเฟรชสูตร t-test ให้แล้ว)");
+    SpreadsheetApp.getUi().alert(msg);
+  } catch (e) {
+    Logger.log("Rename & reorder complete: " + renamedList.join(", "));
+  }
+}
+
 // 1-Click All Setup
 function setupAllResearchTools() {
   migrateAndFormatAllUnitSheets();
@@ -828,6 +906,7 @@ function onOpen() {
     SpreadsheetApp.getUi()
       .createMenu('🎯 ระบบวิจัยในชั้นเรียน (CAR)')
       .addItem('🔍 ตรวจสอบการเชื่อมต่อและสิทธิ์เข้าถึง Sheet', 'checkConnectionAndPermissions')
+      .addItem('🏷️ เปลี่ยนชื่อ & เรียงแท็บตามโมดูลใหม่ (Unit1-Unit7)', 'renameAndReorderTabsToNewModules')
       .addSeparator()
       .addItem('1. ปรับโครงสร้างชีตแยก Pre/Post & รวมแถวนักเรียนทุกหน่วย', 'migrateAndFormatAllUnitSheets')
       .addItem('2. สร้าง / รีเฟรชแท็บ t-test (Paired t-test)', 'setupTTestSheet')
