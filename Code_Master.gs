@@ -741,39 +741,42 @@ function setupTTestSheet(optionalSs) {
     var r = u + 5; // แถว 5 ถึง 12
     var item = units[u];
     var tab = item.tab;
+    var pairedFilterE = "FILTER('" + tab + "'!$E$2:$E, ISNUMBER('" + tab + "'!$E$2:$E), ISNUMBER('" + tab + "'!$F$2:$F))";
+    var pairedFilterF = "FILTER('" + tab + "'!$F$2:$F, ISNUMBER('" + tab + "'!$E$2:$E), ISNUMBER('" + tab + "'!$F$2:$F))";
+    var pairedFilterH = "FILTER('" + tab + "'!$F$2:$F - '" + tab + "'!$E$2:$E, ISNUMBER('" + tab + "'!$E$2:$E), ISNUMBER('" + tab + "'!$F$2:$F))";
     rows.push([
       item.id,
       item.title,
       "=COUNTIFS('" + tab + "'!$E$2:$E, \">=0\", '" + tab + "'!$F$2:$F, \">=0\")",
       15,
       "=IF(C" + r + ">0, ROUND(AVERAGEIFS('" + tab + "'!$E$2:$E, '" + tab + "'!$E$2:$E, \">=0\", '" + tab + "'!$F$2:$F, \">=0\"), 2), 0)",
-      "=IF(C" + r + ">1, ROUND(STDEV('" + tab + "'!$E$2:$E), 2), 0)",
+      "=IF(C" + r + ">1, IFERROR(ROUND(STDEV(" + pairedFilterE + "), 2), 0), 0)",
       "=IF(C" + r + ">0, ROUND(AVERAGEIFS('" + tab + "'!$F$2:$F, '" + tab + "'!$E$2:$E, \">=0\", '" + tab + "'!$F$2:$F, \">=0\"), 2), 0)",
-      "=IF(C" + r + ">1, ROUND(STDEV('" + tab + "'!$F$2:$F), 2), 0)",
+      "=IF(C" + r + ">1, IFERROR(ROUND(STDEV(" + pairedFilterF + "), 2), 0), 0)",
       "=IF(C" + r + ">0, ROUND(G" + r + "-E" + r + ", 2), 0)",
-      "=IF(AND(C" + r + ">1, IFERROR(STDEV('" + tab + "'!$H$2:$H), 0)>0), ROUND(I" + r + " / (STDEV('" + tab + "'!$H$2:$H) / SQRT(C" + r + ")), 3), 0)",
+      "=IF(C" + r + ">1, IFERROR(ROUND(I" + r + " / (STDEV(" + pairedFilterH + ") / SQRT(C" + r + ")), 3), 0), 0)",
       "=IF(C" + r + ">1, C" + r + "-1, 0)",
-      "=IF(C" + r + ">1, IFERROR(ROUND(T.TEST('" + tab + "'!$F$2:$F, '" + tab + "'!$E$2:$E, 2, 1), 4), \"-\"), \"-\")",
+      "=IF(C" + r + ">1, IFERROR(ROUND(T.TEST(" + pairedFilterF + ", " + pairedFilterE + ", 2, 1), 4), IFERROR(ROUND(T.DIST.2T(ABS(J" + r + "), K" + r + "), 4), \"-\")), \"-\")",
       "=IF(C" + r + "<2, \"รอข้อมูลนักเรียนสอบครบทั้งสองครั้ง (N>=2)\", IF(ISNUMBER(L" + r + "), IF(L" + r + "<0.01, \"หลังเรียนสูงกว่าก่อนเรียน อย่างมีนัยสำคัญที่ระดับ .01 (**)\", IF(L" + r + "<0.05, \"หลังเรียนสูงกว่าก่อนเรียน อย่างมีนัยสำคัญที่ระดับ .05 (*)\", \"ผลสัมฤทธิ์ไม่แตกต่างกันอย่างมีนัยสำคัญ\")), \"รอข้อมูล\"))"
     ]);
   }
   
   sheet.getRange(5, 1, rows.length, headers.length).setValues(rows);
   
-  // แถวสรุปภาพรวม (แถวที่ 13)
+  // แถวสรุปภาพรวม (แถวที่ 13) — เฉลี่ยเฉพาะหน่วยที่มีนักเรียนสอบครบแล้ว (C > 0)
   var summaryRow = [
     "รวมเฉลี่ย",
-    "ภาพรวมทุกหน่วยการเรียนรู้ (Unit 1 - 8)",
+    "ภาพรวมทุกหน่วยที่มีผลการสอบ (Unit 1 - 7 + IoT)",
     "=MAX(C5:C12)",
     15,
-    "=ROUND(AVERAGE(E5:E12), 2)",
-    "=ROUND(AVERAGE(F5:F12), 2)",
-    "=ROUND(AVERAGE(G5:G12), 2)",
-    "=ROUND(AVERAGE(H5:H12), 2)",
+    "=IFERROR(ROUND(AVERAGEIFS(E5:E12, C5:C12, \">0\"), 2), 0)",
+    "=IFERROR(ROUND(AVERAGEIFS(F5:F12, C5:C12, \">0\"), 2), 0)",
+    "=IFERROR(ROUND(AVERAGEIFS(G5:G12, C5:C12, \">0\"), 2), 0)",
+    "=IFERROR(ROUND(AVERAGEIFS(H5:H12, C5:C12, \">0\"), 2), 0)",
     "=ROUND(G13-E13, 2)",
     "=IF(AND(C13>1, F13>0), ROUND(I13 / (SQRT((F13^2 + H13^2)/2) / SQRT(C13)), 3), 0)",
     "=IF(C13>1, C13-1, 0)",
-    "\"-\"",
+    "=IF(C13>1, IFERROR(ROUND(T.DIST.2T(ABS(J13), K13), 4), \"-\"), \"-\")",
     "=IF(I13>0, \"ผลสัมฤทธิ์ทางการเรียนหลังเรียนมีพัฒนาการเพิ่มขึ้นในภาพรวม\", \"-\")"
   ];
   sheet.getRange(13, 1, 1, headers.length).setValues([summaryRow]);
